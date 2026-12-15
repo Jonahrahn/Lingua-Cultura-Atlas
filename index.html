@@ -128,6 +128,8 @@
   body.atlas-stats-open #map .leaflet-right { right: var(--stats-w); }
   #map .leaflet-bottom.leaflet-left { margin-bottom: 18px; }
 
+  #map.atlas-map--world-zoom .leaflet-control-scale { display: none; }
+
   #map .leaflet-container {
     filter: saturate(1.07) contrast(1.04) brightness(1.02);
   }
@@ -465,9 +467,8 @@
   .atlas-recent-empty { font-size: 11px; color: var(--text-muted); padding: 0 4px 8px; margin: 0; line-height: 1.45; }
 
   .gloss-inline-row {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin: 4px 16px 10px;
+    padding-top: 0;
     font-size: 11px;
     line-height: 1.5;
     color: var(--text-muted);
@@ -722,35 +723,59 @@
 
   .layer-item:hover { background: var(--bg-hover); }
 
-  /* Round, like the points it stands for on the map. */
+  /* The color swatch doubles as the checkbox: filled with a check when shown, an empty
+     outline in the same color when hidden. Replaces a column of 20+ toggle switches. */
   .layer-color {
-    width: 10px; height: 10px;
-    border-radius: 50%;
+    width: 16px; height: 16px;
+    border-radius: 5px;
     flex-shrink: 0;
     position: relative;
-    margin: 0 2px;
+    background: var(--c);
+    border: 2px solid var(--c);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
   .layer-color::after {
     content: '';
     position: absolute;
-    inset: 2px;
-    border-radius: 2px;
-    background: inherit;
-    opacity: 0;
-    transition: var(--transition);
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid rgba(255, 255, 255, 0.95);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .layer-item.inactive .layer-color::after { display: none; }
+  .layer-item.inactive .layer-color { background: transparent; }
+  .layer-item--script .layer-color { width: 10px; height: 10px; border-radius: 50%; border: none; margin: 4px 3px 0; }
+  .layer-item--script .layer-color::after { display: none; }
+  .layer-toggle { display: none; }
+  .layer-item:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: -2px; }
+
+  .layer-only {
+    display: none;
+    border: 1px solid var(--surface-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    font: 500 11px/1 'Inter', sans-serif;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .layer-only:hover { color: var(--text-primary); border-color: rgba(255, 255, 255, 0.2); }
+  @media (hover: hover) {
+    .layer-item:hover .layer-only, .layer-item:focus-within .layer-only { display: inline-flex; }
+    .layer-item:hover .layer-count, .layer-item:focus-within .layer-count { display: none; }
   }
 
   /* Territory domains: dashed square, matching their outlines on the map */
   .layer-color--terr {
-    width: 13px; height: 10px;
-    margin: 0 1px;
-    border-radius: 3px;
-    border: 1.5px dashed var(--c);
-    background: color-mix(in srgb, var(--c) 30%, transparent);
+    border-style: dashed;
+    background: color-mix(in srgb, var(--c) 70%, transparent);
   }
 
-  .layer-item.inactive .layer-color { opacity: 0.3; }
+  .layer-item.inactive .layer-color { opacity: 0.55; }
   .layer-item.inactive .layer-name { opacity: 0.4; }
 
   .layer-name {
@@ -859,14 +884,11 @@
 
   /* ── Detail Cards ── */
   .detail-card {
-    margin: 10px 14px;
-    background: linear-gradient(165deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.92) 100%);
+    margin: 8px 14px;
+    background: rgba(255, 255, 255, 0.025);
     border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: var(--radius);
+    border-radius: 10px;
     overflow: hidden;
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.38),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
   .detail-card--lect {
@@ -886,36 +908,145 @@
   }
 
   .detail-card-header {
-    padding: 14px 16px;
+    padding: 11px 14px;
     display: flex;
     align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid rgba(45, 59, 79, 0.55);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+    gap: 11px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
+  /* Icons stay quiet: one neutral tile, whatever the inline colour says. */
   .detail-card-icon {
-    width: 40px; height: 40px;
-    border-radius: var(--radius-sm);
+    width: 28px; height: 28px;
+    flex-shrink: 0;
+    border-radius: 7px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--text-secondary) !important;
   }
 
   .detail-card-title {
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 600;
+    color: var(--text-primary);
   }
 
   .detail-card-subtitle {
     font-size: 11px;
     color: var(--text-muted);
-    margin-top: 2px;
+    margin-top: 1px;
   }
 
   .detail-card-body {
-    padding: 14px 16px;
+    padding: 12px 14px 14px;
+  }
+
+  .detail-card--foldable > .detail-card-header { cursor: pointer; user-select: none; transition: background 0.15s ease; }
+  .detail-card--foldable > .detail-card-header:hover { background: rgba(255, 255, 255, 0.035); }
+  .detail-card--foldable > .detail-card-header:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: -2px; }
+  .detail-card-chev { margin-left: auto; font-size: 10px; color: var(--text-muted); transition: transform 0.2s ease; }
+  .detail-card--folded > .detail-card-header { border-bottom-color: transparent; }
+  .detail-card--folded > .detail-card-body { display: none; }
+  .detail-card--folded .detail-card-chev { transform: rotate(-90deg); }
+
+  /* ── Detail hero: name, three figures, actions ── */
+  .detail-hero {
+    padding: 18px 18px 16px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--hero-c) 16%, transparent) 0%, transparent 100%);
+  }
+  .detail-hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: color-mix(in srgb, var(--hero-c) 55%, #ffffff);
+  }
+  .detail-hero-eyebrow i { font-size: 11px; }
+  .detail-hero-title {
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.08;
+    margin: 6px 0 0;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+  .detail-hero-sub { font-size: 12.5px; color: var(--text-secondary); margin: 6px 0 0; line-height: 1.5; }
+  .detail-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .detail-fact {
+    background: rgb(12, 16, 26);
+    padding: 10px 11px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+  }
+  .detail-fact-v {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .detail-fact--long .detail-fact-v { font-size: 13px; line-height: 1.3; }
+  .detail-fact-k {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .detail-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: 12px; }
+  .detail-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 52px;
+    padding: 6px 4px;
+    border-radius: 9px;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font: 500 11.5px 'Inter', -apple-system, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .detail-action:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); }
+  .detail-action:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+  .detail-action i { font-size: 13px; color: color-mix(in srgb, var(--hero-c, #3b82f6) 45%, #ffffff); }
+  .detail-sections { padding-bottom: 8px; }
+  .popup-tag.popup-tag--on {
+    color: var(--text-primary);
+    border-color: color-mix(in srgb, var(--hero-c, #3b82f6) 60%, transparent);
+    background: color-mix(in srgb, var(--hero-c, #3b82f6) 18%, transparent);
+  }
+  .bar-row--on .bar-name { color: var(--text-primary); font-weight: 600; }
+  @media (max-width: 700px) {
+    .detail-hero { padding: 14px 14px 14px; }
+    .detail-hero-title { font-size: 26px; }
   }
 
   .stat-row {
@@ -942,11 +1073,12 @@
   }
 
   .stat-value {
-    font-size: 13px;
-    font-weight: 600;
-    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
     text-align: right;
-    line-height: 1.35;
+    line-height: 1.4;
     color: var(--text-primary);
   }
 
@@ -957,27 +1089,11 @@
     color: var(--text-primary);
   }
 
-  .history-card {
-    border-left: 3px solid var(--gold);
-  }
-
   .history-note {
     font-size: 11px;
     color: var(--text-muted);
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     line-height: 1.5;
-    padding: 10px 12px;
-    border-radius: var(--radius-xs);
-    background: rgba(201, 162, 39, 0.06);
-    border: 1px solid rgba(201, 162, 39, 0.15);
-  }
-
-  .ext-card {
-    border-left: 3px solid var(--accent-cyan);
-  }
-
-  .ref-card {
-    border-left: 3px solid var(--gold);
   }
 
   .ref-list {
@@ -999,10 +1115,6 @@
     margin-top: 10px;
     padding-top: 10px;
     border-top: 1px solid var(--border);
-  }
-
-  .ling-card {
-    border-left: 3px solid var(--accent-cyan);
   }
 
   .ling-capsule {
@@ -1039,13 +1151,14 @@
   }
 
   .ling-badge {
-    font-size: 9px;
-    font-family: 'JetBrains Mono', monospace;
-    padding: 3px 8px;
-    border-radius: 4px;
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border);
-    color: var(--accent-cyan);
+    font-size: 10.5px;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: var(--text-secondary);
   }
 
   .ling-code {
@@ -1059,23 +1172,24 @@
 
   .ling-copy-btn {
     font-family: 'Inter', sans-serif;
-    font-size: 10px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 500;
+    min-height: 28px;
     padding: 4px 10px;
     margin-left: 6px;
     border-radius: var(--radius-xs);
-    border: 1px solid var(--border-light);
-    background: var(--bg-tertiary);
-    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
     cursor: pointer;
     transition: var(--transition);
   }
 
   .ling-copy-btn:hover {
-    background: var(--bg-hover);
-    color: var(--text-primary);
-    border-color: var(--accent-cyan);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.22);
   }
+  .ling-copy-btn:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 
   .ling-grid .ling-span-2 {
     grid-column: 1 / -1;
@@ -1475,24 +1589,24 @@
 
   .bar-value {
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
     color: var(--text-muted);
   }
 
   .bar-track {
-    height: 7px;
-    background: rgba(15, 23, 42, 0.9);
-    border-radius: 4px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
     overflow: hidden;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
   }
 
   .bar-fill {
     height: 100%;
-    border-radius: 4px;
+    border-radius: 3px;
+    opacity: 0.85;
     transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
+  .bar-row--on .bar-fill { opacity: 1; }
 
   /* ── Timeline Slider ── */
   .timeline-container {
@@ -1882,6 +1996,9 @@
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   }
   .leaflet-tooltip-top.atlas-tip::before { border-top-color: var(--surface-border); }
+  .atlas-tip-name { display: block; font-weight: 600; }
+  .atlas-tip-group { display: flex; align-items: center; gap: 5px; color: var(--text-muted); font-size: 11px; font-weight: 500; }
+  .atlas-tip-group i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 
   .popup-tags {
     display: flex;
@@ -2023,6 +2140,72 @@
     line-height: 1.5;
     color: var(--text-secondary);
   }
+
+  /* ── First-visit guide ── */
+  .atlas-intro {
+    position: fixed;
+    left: 16px;
+    bottom: calc(var(--timeline-h) + 16px);
+    z-index: 960;
+    width: min(360px, calc(100vw - 32px));
+    padding: 18px 18px 16px;
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius);
+    box-shadow: var(--surface-shadow);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, left 0.3s ease;
+  }
+  .atlas-intro.show { opacity: 1; transform: none; }
+  body.atlas-sidebar-open .atlas-intro { left: calc(var(--sidebar-w) + 16px); }
+  .atlas-intro-title {
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+  .atlas-intro-steps { list-style: none; display: grid; gap: 9px; margin-bottom: 16px; }
+  .atlas-intro-steps li { display: flex; align-items: center; gap: 11px; font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
+  .atlas-intro-steps strong { color: var(--text-primary); font-weight: 600; }
+  .atlas-intro-key {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--surface-border);
+    color: var(--text-primary);
+    font: 600 13px/1 'Inter', sans-serif;
+  }
+  .atlas-intro-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .atlas-intro-btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--surface-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font: 500 13px/1 'Inter', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .atlas-intro-btn:hover { background: var(--bg-hover); }
+  .atlas-intro-btn--primary { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+  .atlas-intro-btn--primary:hover { background: #2563eb; }
+  .atlas-intro-btn:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .atlas-intro { transition: none; } }
 
   /* ── Legend floating ── */
   .map-legend {
@@ -2288,6 +2471,8 @@
     margin-bottom: 6px;
   }
 
+  .stat-row--family-scripts .script-glyph-row { margin-bottom: 0; gap: 6px; }
+  .script-name-row { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
   .script-glyph-pill {
     display: inline-flex;
     align-items: center;
@@ -2474,12 +2659,35 @@
   .atlas-cluster:hover { transform: scale(1.08); }
   .atlas-cluster--lang { --cluster-ring: #3b82f6; }
   .atlas-cluster--culture { --cluster-ring: #a78bfa; }
+  .atlas-cluster--pie {
+    border: none;
+    background: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    font-family: 'Inter', sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .atlas-cluster-ring {
+    width: 100%;
+    height: 100%;
+    padding: 3px;
+    border-radius: 50%;
+    display: block;
+  }
+  .atlas-cluster-core {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(12, 17, 28, 0.94);
+  }
   .atlas-cluster--unesco { --cluster-ring: #c9a227; border-radius: 30%; }
 
   .ext-ref-list { list-style: none; padding: 0; margin: 0; }
   .ext-ref-list li { margin: 6px 0; }
   .ext-ref-link {
-    color: #5eead4;
+    color: #93b4ff;
     text-decoration: none;
     font-size: 12px;
     font-weight: 500;
@@ -2490,7 +2698,7 @@
   }
 
   .ext-ref-link:hover {
-    color: #99f6e4;
+    color: #c3d4ff;
     text-decoration: underline;
     text-underline-offset: 2px;
   }
@@ -2747,6 +2955,9 @@
   }
 
   @media (max-width: 700px) {
+    .atlas-intro,
+    body.atlas-sidebar-open .atlas-intro { left: 12px; right: 12px; width: auto; bottom: calc(var(--timeline-h) + 66px); }
+    .atlas-intro-title { font-size: 20px; }
     :root { --topbar-h: 100px; --timeline-h: 64px; --sidebar-w: min(86vw, 320px); --stats-w: 100vw; }
     .top-bar {
       flex-wrap: wrap;
@@ -2937,7 +3148,7 @@
   <details class="sidebar-section" id="unescoLayerSection" open>
     <summary class="sidebar-section-title"><i class="fas fa-landmark"></i> World Heritage<i class="fas fa-chevron-down section-chevron" aria-hidden="true"></i></summary>
     <div class="layer-item inactive" id="unescoLayerItem" onclick="toggleUnescoLayer(this)" title="UNESCO list inscriptions (point markers from Wikidata; teaching layer, not an official map). Shortcut: U">
-      <div class="layer-color" style="background:#c9a227"></div>
+      <div class="layer-color" style="--c:#c9a227"></div>
       <span class="layer-name">UNESCO sites</span>
       <span class="layer-count" id="unescoLayerCount">…</span>
       <div class="layer-toggle"></div>
@@ -2990,6 +3201,20 @@
     <div class="correlation-grid" id="correlationGrid"></div>
   </div>
 </div>
+
+<!-- First-visit guide: three ways in, shown once -->
+<section class="atlas-intro" id="atlasIntro" aria-labelledby="atlasIntroTitle" hidden>
+  <h2 class="atlas-intro-title" id="atlasIntroTitle">Explore 50,000 years of languages and cultures</h2>
+  <ul class="atlas-intro-steps">
+    <li><span class="atlas-intro-key" aria-hidden="true"><i class="fas fa-hand-pointer"></i></span><span><strong class="atlas-intro-verb">Click</strong> any dot to open its story.</span></li>
+    <li><span class="atlas-intro-key" aria-hidden="true"><i class="fas fa-clock-rotate-left"></i></span><span><strong>Drag the timeline</strong> to travel back in time.</span></li>
+    <li><span class="atlas-intro-key" aria-hidden="true">/</span><span><strong>Search</strong> for a language, culture, script or place.</span></li>
+  </ul>
+  <div class="atlas-intro-actions">
+    <button type="button" class="atlas-intro-btn atlas-intro-btn--primary" onclick="atlasCloseIntro(); toggleJourney(true)"><i class="fas fa-route" aria-hidden="true"></i> Take a guided tour</button>
+    <button type="button" class="atlas-intro-btn" onclick="atlasCloseIntro()">Start exploring</button>
+  </div>
+</section>
 
 <!-- Legend -->
 <div class="map-legend" id="mapLegend"></div>
@@ -4564,10 +4789,8 @@ function applyAtlasURLFromQuery() {
     if (!hasLect && !hasCultureSite && p.has('lat') && p.has('lng')) {
       const lat = normalizeAtlasLat(parseFloat(p.get('lat')));
       const lng = normalizeAtlasLongitude(parseFloat(p.get('lng')));
-      if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
-        const zRaw = p.has('z') ? parseFloat(p.get('z')) : map.getZoom();
-        const z = Number.isNaN(zRaw) ? 3 : zRaw;
-        map.setView([lat, lng], z);
+      if (Number.isFinite(lat) && Number.isFinite(lng)) {
+        map.setView([lat, lng], atlasUrlZoom(p, map.getZoom(), 0));
       }
     }
   } finally {
@@ -4575,37 +4798,52 @@ function applyAtlasURLFromQuery() {
   }
   if (hasLect) {
     setTimeout(function () {
-      const fam = LANGUAGE_FAMILIES[famKey];
-      if (!fam) return;
+      const fam = atlasOwn(LANGUAGE_FAMILIES, famKey);
+      if (!fam || !Array.isArray(fam.regions)) return;
       const reg = fam.regions.find(function (r) {
         return r.name === lectName;
       });
       if (reg) {
         setMode('language');
-        const zWant = p.has('z') ? parseFloat(p.get('z')) : 5;
-        map.flyTo([reg.lat, reg.lng], Number.isNaN(zWant) ? 5 : Math.max(zWant, 4), { duration: 1.2 });
+        map.flyTo([reg.lat, reg.lng], atlasUrlZoom(p, 5, 4), { duration: 1.2 });
         showStats(reg, fam, 'language');
       }
     }, 220);
   }
   if (hasCultureSite) {
     setTimeout(function () {
-      const rel = CULTURES[cultureKeyParam];
-      if (!rel) return;
+      const rel = atlasOwn(CULTURES, cultureKeyParam);
+      if (!rel || !Array.isArray(rel.centers)) return;
       const c = rel.centers.find(function (x) {
         return x.name === siteName;
       });
       if (c) {
         setMode('culture');
-        const zWant = p.has('z') ? parseFloat(p.get('z')) : 6;
-        map.flyTo([c.lat, c.lng], Number.isNaN(zWant) ? 6 : Math.max(zWant, 4), { duration: 1.2 });
+        map.flyTo([c.lat, c.lng], atlasUrlZoom(p, 6, 4), { duration: 1.2 });
         showStats(c, rel, 'culture');
       }
     }, 280);
   }
 }
 
+/** Own-property lookup, so names like "constructor" from a URL never match. */
+function atlasOwn(obj, key) {
+  return obj && typeof key === 'string' && Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : null;
+}
+
+/** Zoom from a share link, kept finite and inside the map's zoom range. */
+function atlasUrlZoom(p, fallback, floor) {
+  const raw = p.has('z') ? parseFloat(p.get('z')) : fallback;
+  const z = Number.isFinite(raw) ? raw : fallback;
+  const lo = Math.max(map.getMinZoom() || 0, floor || 0);
+  const hi = Number.isFinite(map.getMaxZoom()) ? map.getMaxZoom() : 14;
+  return Math.min(Math.max(z, lo), hi);
+}
+
 const ATLAS_HOME_CENTER = [25, 20];
+/** One world: tiles are only requested inside it, and the map does not pan past it. */
+const ATLAS_WORLD_BOUNDS = L.latLngBounds(L.latLng(-85, -180), L.latLng(85, 180));
+const ATLAS_SIDEBAR_KEY = 'atlasSidebarOpen';
 
 /** Default world view, centered on the part of the map not covered by side panels. */
 function atlasHomeView(animate) {
@@ -4649,13 +4887,32 @@ const AtlasViewControl = L.Control.extend({
 });
 
 /** Cluster bubbles get a ring color per layer so they can be told apart. */
+/**
+ * Cluster bubble drawn as a small donut whose ring shows the colors of the places inside it,
+ * so a bundle of Turkic and Indo-European points looks like both rather than a generic badge.
+ */
 function atlasClusterIcon(kind) {
   return function (cluster) {
     const n = cluster.getChildCount();
-    const size = n < 10 ? 28 : n < 50 ? 32 : 38;
+    const size = n < 4 ? 24 : n < 10 ? 28 : n < 50 ? 32 : 38;
+    const counts = {};
+    cluster.getAllChildMarkers().forEach(function (m) {
+      const c = (m.options && m.options.fillColor) || '#64748b';
+      counts[c] = (counts[c] || 0) + 1;
+    });
+    let at = 0;
+    const stops = Object.keys(counts)
+      .sort(function (a, b) { return counts[b] - counts[a]; })
+      .map(function (c) {
+        const from = at;
+        at += (counts[c] / n) * 360;
+        return c + ' ' + from.toFixed(1) + 'deg ' + at.toFixed(1) + 'deg';
+      })
+      .join(', ');
+    const label = n + ' places here. Click to zoom in.';
     return L.divIcon({
-      html: '<span>' + n + '</span>',
-      className: 'atlas-cluster atlas-cluster--' + kind,
+      html: '<span class="atlas-cluster-ring" style="background:conic-gradient(' + stops + ')" title="' + label + '"><span class="atlas-cluster-core">' + n + '</span></span>',
+      className: 'atlas-cluster atlas-cluster--pie atlas-cluster--' + kind,
       iconSize: L.point(size, size)
     });
   };
@@ -4669,13 +4926,16 @@ function initMap() {
 
   positionTimelineLabels();
 
-  /** One world: no endless east–west panning over map copies; snap longitudes when needed. */
-  const atlasWorldBounds = L.latLngBounds(L.latLng(-85, -180), L.latLng(85, 180));
+  const atlasWorldBounds = ATLAS_WORLD_BOUNDS;
 
-  // Narrow screens: start with the layers panel closed so the map is visible.
-  if (atlasIsNarrow()) {
+  // Layers panel: remember the user's last choice. With no choice yet, start closed unless the
+  // screen is wide enough that the map still gets most of it. Always closed on narrow screens.
+  {
     const sb = document.getElementById('sidebar');
-    if (sb) sb.classList.add('collapsed');
+    let pref = null;
+    try { pref = localStorage.getItem(ATLAS_SIDEBAR_KEY); } catch (e) {}
+    const open = !atlasIsNarrow() && (pref === null ? window.innerWidth >= 1600 : pref === '1');
+    if (sb) sb.classList.toggle('collapsed', !open);
   }
   atlasSyncPanelState();
 
@@ -4693,8 +4953,8 @@ function initMap() {
   try {
     window.atlasMap = map;
   } catch (e) {}
-  // Point markers get their own pane above territory shapes (400) and place labels (450),
-  // so a dot is always clickable even when it sits inside a shaded extent.
+  // Point markers get their own pane above territory shapes (400), so a dot is always
+  // clickable even when it sits inside a shaded extent. Place labels (470) draw on top.
   map.createPane('atlasPoints').style.zIndex = 460;
 
   L.control.zoom({ position: 'topright' }).addTo(map);
@@ -4703,6 +4963,11 @@ function initMap() {
     .scale({ position: 'bottomleft', maxWidth: 140, metric: true, imperial: true, updateWhenIdle: true })
     .addTo(map);
   atlasHomeView(false);
+  const syncScaleVisibility = function () {
+    document.getElementById('map').classList.toggle('atlas-map--world-zoom', map.getZoom() < 5);
+  };
+  map.on('zoomend', syncScaleVisibility);
+  syncScaleVisibility();
 
   setBaseMap(getSavedBaseMapKey());
   buildLayers();
@@ -4865,6 +5130,7 @@ function initMap() {
       }, 80);
     }
     document.body.classList.add('atlas-ready');
+    atlasMaybeShowIntro();
     if (typeof AtlasFeatures !== 'undefined') {
       AtlasFeatures.loadThemePreference();
     }
@@ -4952,13 +5218,16 @@ function setBaseMap(key) {
     opacity: def.opacity != null ? def.opacity : 0.85,
     className: 'atlas-basemap-tile',
     noWrap: true,
+    bounds: ATLAS_WORLD_BOUNDS,
     updateWhenIdle: true,
     keepBuffer: 2
   }).addTo(map);
   if (def.labels) {
     if (!map.getPane('atlasLabels')) {
       const pane = map.createPane('atlasLabels');
-      pane.style.zIndex = 450; // above washes (349/350) + territories (400), below points (460) and markers (600)
+      // Above washes (349/350), territories (400) and point dots (460) so a dot never hides a
+      // place name; below cluster bubbles (markerPane, 600). Clicks pass through (pointer-events none).
+      pane.style.zIndex = 470;
       pane.style.pointerEvents = 'none';
     }
     currentLabelTile = L.tileLayer(def.labels, {
@@ -4968,6 +5237,7 @@ function setBaseMap(key) {
       opacity: 0.8,
       className: 'atlas-label-tile',
       noWrap: true,
+      bounds: ATLAS_WORLD_BOUNDS,
       updateWhenIdle: true
     }).addTo(map);
   }
@@ -5016,6 +5286,12 @@ function atlasSelectPoint(marker) {
   }
 }
 
+/** Hover label for a point: its name, and the family or tradition its color stands for. */
+function atlasTipHtml(name, group, color) {
+  return '<span class="atlas-tip-name">' + escapeRefHtml(name) + '</span>' +
+    '<span class="atlas-tip-group"><i style="background:' + color + '"></i>' + escapeRefHtml(group) + '</span>';
+}
+
 /** Language or culture point. Hover shows its name; click opens the detail panel (wired by the caller). */
 function createCircleMarker(lat, lng, color, radius, opacity, name) {
   const marker = L.circleMarker([lat, lng], Object.assign({
@@ -5058,14 +5334,18 @@ function speakersToNum(s) {
 }
 
 function buildLayers() {
+  // Only bundle points that would truly overlap, and never once zoomed in: the colored
+  // dots are the point of the map, numbered bubbles are a fallback.
   languageClusterGroup = L.markerClusterGroup({
-    maxClusterRadius: 60,
+    maxClusterRadius: 28,
+    disableClusteringAtZoom: 5,
     spiderfyOnMaxZoom: true,
     showCoverageOnHover: false,
     iconCreateFunction: atlasClusterIcon('lang')
   });
   cultureClusterGroup = L.markerClusterGroup({
-    maxClusterRadius: 60,
+    maxClusterRadius: 28,
+    disableClusteringAtZoom: 5,
     spiderfyOnMaxZoom: true,
     showCoverageOnHover: false,
     iconCreateFunction: atlasClusterIcon('culture')
@@ -5076,7 +5356,7 @@ function buildLayers() {
     languageMarkers[family] = [];
     data.regions.forEach(r => {
       const size = atlasPointRadius(speakersToNum(r.speakers));
-      const marker = createCircleMarker(r.lat, r.lng, data.color, size, null, r.name);
+      const marker = createCircleMarker(r.lat, r.lng, data.color, size, null, atlasTipHtml(r.name, family, data.color));
       marker._familyKey = family;
       marker._type = 'language';
       marker._data = r;
@@ -5093,7 +5373,7 @@ function buildLayers() {
     cultureMarkers[cKey] = [];
     data.centers.forEach(c => {
       const size = atlasPointRadius(speakersToNum(c.followers)) + 0.5;
-      const marker = createCircleMarker(c.lat, c.lng, data.color, size, null, c.name);
+      const marker = createCircleMarker(c.lat, c.lng, data.color, size, null, atlasTipHtml(c.name, cKey, data.color));
       marker._cultureKey = cKey;
       marker._type = 'culture';
       marker._data = c;
@@ -5146,10 +5426,12 @@ function buildSidebarLayers() {
     div.dataset.key = name;
     div.dataset.type = 'language';
     div.innerHTML = `
-      <div class="layer-color" style="background:${data.color}"></div>
+      <div class="layer-color" style="--c:${data.color}"></div>
       <span class="layer-name">${name}</span>
       <span class="layer-count">${data.speakers}</span>
+      <button type="button" class="layer-only" tabindex="-1" title="Show only ${name} (click again to show all)">Only</button>
       <div class="layer-toggle"></div>`;
+    div.querySelector('.layer-only').addEventListener('click', e => { e.stopPropagation(); atlasSoloLayer('language', name); });
     if (data.linguistics && data.linguistics.typology) {
       div.title = name + ' — ' + data.linguistics.typology;
     }
@@ -5164,10 +5446,12 @@ function buildSidebarLayers() {
     div.dataset.key = name;
     div.dataset.type = 'culture';
     div.innerHTML = `
-      <div class="layer-color" style="background:${data.color}"></div>
+      <div class="layer-color" style="--c:${data.color}"></div>
       <span class="layer-name">${name}</span>
       <span class="layer-count">${data.followers}</span>
+      <button type="button" class="layer-only" tabindex="-1" title="Show only ${name} (click again to show all)">Only</button>
       <div class="layer-toggle"></div>`;
+    div.querySelector('.layer-only').addEventListener('click', e => { e.stopPropagation(); atlasSoloLayer('culture', name); });
     div.addEventListener('click', () => toggleLayer(name, 'culture', div));
     relContainer.appendChild(div);
   });
@@ -5192,6 +5476,68 @@ function buildSidebarLayers() {
       </div>
       <span class="layer-count">${ws.users}</span>`;
     scriptContainer.appendChild(div);
+  });
+  atlasEnhanceLayerRows();
+}
+
+/**
+ * Layer rows are clickable divs; give them checkbox semantics so they work from the keyboard
+ * (Tab, then Space or Enter) and announce on/off. aria-checked follows the 'inactive' class.
+ */
+function atlasEnhanceLayerRows() {
+  const rows = document.querySelectorAll('#sidebar .layer-item:not(.layer-item--script)');
+  const sync = function (el) { el.setAttribute('aria-checked', el.classList.contains('inactive') ? 'false' : 'true'); };
+  rows.forEach(function (el) {
+    if (el.dataset.enhanced) return;
+    el.dataset.enhanced = '1';
+    el.setAttribute('role', 'checkbox');
+    el.tabIndex = 0;
+    const nameEl = el.querySelector('.layer-name');
+    if (nameEl) el.setAttribute('aria-label', nameEl.textContent.trim());
+    sync(el);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); el.click(); }
+    });
+    new MutationObserver(function () { sync(el); }).observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+}
+
+// ── First-visit guide ──
+const ATLAS_INTRO_KEY = 'atlasIntroSeen';
+
+/** Shows the guide once, on a plain visit (not when a share link already opens something). */
+function atlasMaybeShowIntro() {
+  const el = document.getElementById('atlasIntro');
+  if (!el) return;
+  let seen = null;
+  try { seen = localStorage.getItem(ATLAS_INTRO_KEY); } catch (e) {}
+  const q = new URLSearchParams(window.location.search);
+  const deepLink = ['family', 'lect', 'culture', 'religion', 'site', 'place', 'journey'].some(function (k) { return q.has(k); });
+  if (seen || deepLink) return;
+  if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
+    const verb = el.querySelector('.atlas-intro-verb');
+    if (verb) verb.textContent = 'Tap';
+  }
+  el.hidden = false;
+  requestAnimationFrame(function () { el.classList.add('show'); });
+}
+
+function atlasCloseIntro() {
+  const el = document.getElementById('atlasIntro');
+  try { localStorage.setItem(ATLAS_INTRO_KEY, '1'); } catch (e) {}
+  if (!el || el.hidden) return;
+  el.classList.remove('show');
+  el.hidden = true;
+}
+
+/** Show only one family or culture; when it is already the only one shown, show them all again. */
+function atlasSoloLayer(type, key) {
+  const rows = Array.prototype.slice.call(document.querySelectorAll('.layer-item[data-type="' + type + '"]'));
+  const alreadySolo = rows.every(function (el) { return (el.dataset.key === key) !== el.classList.contains('inactive'); });
+  rows.forEach(function (el) {
+    const want = alreadySolo || el.dataset.key === key;
+    const isOn = !el.classList.contains('inactive');
+    if (isOn !== want) toggleLayer(el.dataset.key, type, el);
   });
 }
 
@@ -5278,8 +5624,14 @@ function escapeRefHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
-function copyAtlasText(text) {
+// Safe argument for an inline handler inside a double-quoted attribute.
+function atlasJsArg(v) {
+  return escapeRefHtml(JSON.stringify(String(v)));
+}
+
+function copyAtlasText(text, toastMsg) {
   const t = String(text);
+  if (typeof showAtlasToast === 'function') showAtlasToast(toastMsg || 'Copied to clipboard');
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(t).catch(function () {});
   } else {
@@ -5368,12 +5720,12 @@ function copyAtlasMarkdown() {
     atlasLastSelection.type === 'language'
       ? buildAtlasMarkdownLanguage(atlasLastSelection)
       : buildAtlasMarkdownCulture(atlasLastSelection);
-  copyAtlasText(md);
+  copyAtlasText(md, 'Markdown copied');
 }
 
 function copyAtlasShareLink() {
   syncAtlasURLToQueryImmediate();
-  copyAtlasText(window.location.href);
+  copyAtlasText(window.location.href, 'Link copied');
 }
 
 function exploreRandom() {
@@ -5503,7 +5855,7 @@ function renderLinguisticsBlock(family) {
     ? '<dt>Glottolog (family)</dt><dd><code class="ling-code">' +
       escapeRefHtml(L.glottocode) +
       '</code> <button type="button" class="ling-copy-btn" onclick="copyAtlasText(' +
-      JSON.stringify(L.glottocode) +
+      atlasJsArg(L.glottocode) +
       ')">Copy</button> <a class="ext-ref-link" href="https://glottolog.org/resource/languoid/id/' +
       encodeURIComponent(L.glottocode) +
       '" target="_blank" rel="noopener noreferrer">Open</a></dd>'
@@ -5650,44 +6002,120 @@ function renderGlossaryTermLinksForText(text) {
   const btns = terms
     .map(function (t) {
       return (
-        '<button type="button" class="gloss-inline-link" onclick="atlasOpenGlossaryTerm(' + JSON.stringify(t) + ')">' + escapeRefHtml(t) + '</button>'
+        '<button type="button" class="gloss-inline-link" onclick="atlasOpenGlossaryTerm(' + atlasJsArg(t) + ')">' + escapeRefHtml(t) + '</button>'
       );
     })
     .join(' · ');
   return '<div class="gloss-inline-row"><span class="gloss-inline-label">Glossary</span> ' + btns + '</div>';
 }
 
-function renderFurtherReadingLanguage(familyName, family, item) {
-  const h = mergeHistoryForLanguage(familyName, family, item);
-  let link = h.length && h[0].url ? h[0] : null;
-  if (!link && family.links && family.links[0] && family.links[0].url) {
-    link = { label: family.links[0].label, url: family.links[0].url };
-  }
-  if (!link) return '';
+function atlasPrimaryReadLink(history, links) {
+  if (history && history.length && history[0].url) return history[0];
+  if (links && links[0] && links[0].url) return { label: links[0].label, url: links[0].url };
+  return null;
+}
+
+function atlasDetailAction(icon, label, onclick, title) {
   return (
-    '<div class="detail-card ref-further-card" style="margin:10px 0 0 0"><div class="detail-card-body" style="padding:12px 14px !important;border-radius:8px;border:1px solid rgba(201,162,39,0.2)">' +
-    '<div class="stat-row" style="border:none;padding:0;margin:0 0 8px 0"><span class="stat-label">Further reading</span></div>' +
-    '<a class="ext-ref-link" style="font-size:13px" href="' +
-    escapeRefHtml(link.url) +
-    '" target="_blank" rel="noopener noreferrer">' +
-    escapeRefHtml(link.label) +
-    ' <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7"></i></a></div></div>'
+    '<button type="button" class="detail-action" onclick="' + onclick + '" title="' + escapeRefHtml(title) + '">' +
+    '<i class="fas ' + icon + '" aria-hidden="true"></i><span>' + escapeRefHtml(label) + '</span></button>'
   );
 }
 
-function renderFurtherReadingCulture(cultureKey, religion) {
-  const h = mergeHistoryForCulture(cultureKey, religion);
-  if (!h.length || !h[0].url) return '';
-  const link = h[0];
+function atlasDetailReadAction(link) {
+  if (!link) return '';
   return (
-    '<div class="detail-card ref-further-card" style="margin:10px 0 0 0"><div class="detail-card-body" style="padding:12px 14px !important;border-radius:8px;border:1px solid rgba(201,162,39,0.2)">' +
-    '<div class="stat-row" style="border:none;padding:0;margin:0 0 8px 0"><span class="stat-label">Further reading</span></div>' +
-    '<a class="ext-ref-link" style="font-size:13px" href="' +
-    escapeRefHtml(link.url) +
-    '" target="_blank" rel="noopener noreferrer">' +
-    escapeRefHtml(link.label) +
-    ' <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7"></i></a></div></div>'
+    '<a class="detail-action" href="' + escapeRefHtml(link.url) + '" target="_blank" rel="noopener noreferrer" title="' +
+    escapeRefHtml(link.label) + ' (opens in a new tab)"><i class="fas fa-book-open" aria-hidden="true"></i><span>Read more</span></a>'
   );
+}
+
+// Top of the detail panel: what it is, three key figures, and the main actions.
+function atlasDetailHero(o) {
+  const facts = (o.facts || [])
+    .filter(function (f) {
+      const v = f && f.v != null ? String(f.v).trim() : '';
+      return v && v !== '-' && v !== '\u2014';
+    })
+    .map(function (f) {
+      const v = String(f.v).trim();
+      return (
+        '<div class="detail-fact' + (v.length > 9 ? ' detail-fact--long' : '') + '"><span class="detail-fact-v">' +
+        escapeRefHtml(v).replace(/([\/,])/g, '$1<wbr>') + '</span><span class="detail-fact-k">' + escapeRefHtml(f.k) + '</span></div>'
+      );
+    });
+  const factCount = facts.length;
+  return (
+    '<section class="detail-hero" style="--hero-c:' + escapeRefHtml(o.color || '#3b82f6') + '">' +
+    '<div class="detail-hero-eyebrow"><i class="fas ' + escapeRefHtml(o.icon || 'fa-circle') + '" aria-hidden="true"></i><span>' + o.eyebrow + '</span></div>' +
+    '<h2 class="detail-hero-title">' + escapeRefHtml(o.title) + '</h2>' +
+    (o.sub ? '<p class="detail-hero-sub">' + o.sub + '</p>' : '') +
+    (factCount ? '<div class="detail-facts" style="grid-template-columns:repeat(' + factCount + ', minmax(0, 1fr))">' + facts.join('') + '</div>' : '') +
+    '<div class="detail-actions">' + o.actions + '</div></section>'
+  );
+}
+
+function atlasDetailCard(key, icon, title, subtitle, body, open) {
+  return (
+    '<div class="detail-card" data-key="' + escapeRefHtml(key) + '"' + (open ? ' data-open="1"' : '') + '>' +
+    '<div class="detail-card-header"><div class="detail-card-icon"><i class="fas ' + icon + '" aria-hidden="true"></i></div>' +
+    '<div><div class="detail-card-title">' + title + '</div>' +
+    (subtitle ? '<div class="detail-card-subtitle">' + subtitle + '</div>' : '') +
+    '</div></div><div class="detail-card-body">' + body + '</div></div>'
+  );
+}
+
+const ATLAS_DETAIL_OPEN_KEY = 'atlasDetailOpen';
+
+function atlasDetailOpenSet() {
+  try {
+    const v = JSON.parse(localStorage.getItem(ATLAS_DETAIL_OPEN_KEY) || '[]');
+    return new Set(Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string'; }).slice(0, 60) : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+// Sections below the hero fold, so the panel reads as a short list of topics.
+// Sections the reader opens (or closes) stay that way for the next place.
+function atlasEnhanceDetailCards(root) {
+  if (!root) return;
+  const remembered = atlasDetailOpenSet();
+  root.querySelectorAll('.detail-card').forEach(function (card) {
+    const head = card.querySelector(':scope > .detail-card-header');
+    const body = card.querySelector(':scope > .detail-card-body');
+    if (!head || !body) return;
+    const titleEl = head.querySelector('.detail-card-title');
+    const key = card.dataset.key || (titleEl ? titleEl.textContent.replace(/:.*$/, '').trim() : '');
+    if (!key) return;
+    const byDefault = card.dataset.open === '1';
+    const open = byDefault ? !remembered.has('!' + key) : remembered.has(key);
+    card.classList.add('detail-card--foldable');
+    card.classList.toggle('detail-card--folded', !open);
+    head.setAttribute('role', 'button');
+    head.tabIndex = 0;
+    head.setAttribute('aria-expanded', String(open));
+    if (!head.querySelector('.detail-card-chev')) {
+      head.insertAdjacentHTML('beforeend', '<i class="fas fa-chevron-down detail-card-chev" aria-hidden="true"></i>');
+    }
+    const toggle = function () {
+      const nowOpen = !card.classList.toggle('detail-card--folded');
+      head.setAttribute('aria-expanded', String(nowOpen));
+      const set = atlasDetailOpenSet();
+      if (byDefault) {
+        if (nowOpen) set.delete('!' + key); else set.add('!' + key);
+      } else if (nowOpen) set.add(key); else set.delete(key);
+      try { localStorage.setItem(ATLAS_DETAIL_OPEN_KEY, JSON.stringify(Array.from(set))); } catch (e) {}
+    };
+    head.addEventListener('click', function (e) {
+      if (e.target.closest('a, button, textarea, input')) return;
+      toggle();
+    });
+    head.addEventListener('keydown', function (e) {
+      if (e.target !== head) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
 }
 
 function atlasRenderRecentList() {
@@ -5720,8 +6148,8 @@ function atlasOpenRecent(idx) {
   const list = AtlasFeatures.getRecentPlaces();
   const r = list[idx];
   if (!r) return;
-  if (r.kind === 'lect' && r.familyKey && LANGUAGE_FAMILIES[r.familyKey]) {
-    const fam = LANGUAGE_FAMILIES[r.familyKey];
+  if (r.kind === 'lect' && atlasOwn(LANGUAGE_FAMILIES, r.familyKey)) {
+    const fam = atlasOwn(LANGUAGE_FAMILIES, r.familyKey);
     const reg = fam.regions.find(function (x) {
       return x.name === r.name;
     });
@@ -5732,8 +6160,8 @@ function atlasOpenRecent(idx) {
     }
     return;
   }
-  if (r.kind === 'culture' && r.cultureKey && CULTURES[r.cultureKey]) {
-    const rel = CULTURES[r.cultureKey];
+  if (r.kind === 'culture' && atlasOwn(CULTURES, r.cultureKey)) {
+    const rel = atlasOwn(CULTURES, r.cultureKey);
     const c = rel.centers.find(function (x) {
       return x.name === r.name;
     });
@@ -5846,11 +6274,11 @@ function renderFamilyScriptsOverview(family) {
     })
     .join(' · ');
   return (
-    '<div class="stat-row stat-row--family-scripts"><span class="stat-label">Family scripts (overview)</span><span class="stat-value"><div class="script-glyph-row">' +
+    '<div class="stat-row stat-row--stack stat-row--family-scripts"><span class="stat-label">Scripts used in this family</span><div class="script-glyph-row">' +
     glyphRow +
-    '</div><div style="font-size:11px;color:var(--text-muted);line-height:1.45">' +
+    '</div><div class="script-name-row">' +
     nameRow +
-    '</div></span></div>'
+    '</div></div>'
   );
 }
 
@@ -5864,97 +6292,81 @@ function showStats(item, parentData, type) {
     const familyName = Object.keys(LANGUAGE_FAMILIES).find(k => LANGUAGE_FAMILIES[k] === family);
     const citation = buildLectCitation(item, familyName, family);
     const isoRow = item.iso
-      ? `<div class="stat-row"><span class="stat-label">ISO 639-3</span><span class="stat-value stat-value--actions"><code class="ling-code">${escapeRefHtml(item.iso)}</code></span></div>`
+      ? `<div class="stat-row"><span class="stat-label">ISO 639-3</span><span class="stat-value stat-value--actions"><code class="ling-code">${escapeRefHtml(item.iso)}</code><button type="button" class="ling-copy-btn" onclick="copyAtlasText(${atlasJsArg(item.iso)}, 'Code copied')">Copy</button></span></div>`
       : '';
     const lectGlott = item.glottocode
-      ? `<div class="stat-row"><span class="stat-label">Glottolog (lect)</span><span class="stat-value stat-value--actions"><code class="ling-code">${escapeRefHtml(item.glottocode)}</code><button type="button" class="ling-copy-btn" onclick="copyAtlasText(${JSON.stringify(item.glottocode)})">Copy</button><a href="https://glottolog.org/resource/languoid/id/${encodeURIComponent(item.glottocode)}" target="_blank" rel="noopener noreferrer" class="ext-ref-link">Open</a></span></div>`
+      ? `<div class="stat-row"><span class="stat-label">Glottolog</span><span class="stat-value stat-value--actions"><code class="ling-code">${escapeRefHtml(item.glottocode)}</code><button type="button" class="ling-copy-btn" onclick="copyAtlasText(${atlasJsArg(item.glottocode)}, 'Code copied')">Copy</button><a href="https://glottolog.org/resource/languoid/id/${encodeURIComponent(item.glottocode)}" target="_blank" rel="noopener noreferrer" class="ext-ref-link">Open</a></span></div>`
       : '';
-    const researchActions = `<div class="stat-row stat-row--research"><span class="stat-label">Research</span><span class="stat-value stat-value--actions stat-value--research-btns"><button type="button" class="ling-copy-btn" onclick="copyAtlasText(${JSON.stringify(citation)})" title="Plain text for notes">Citation</button><button type="button" class="ling-copy-btn" onclick="copyAtlasMarkdown()" title="Markdown for notes or papers">Markdown</button><button type="button" class="ling-copy-btn" onclick="copyAtlasShareLink()" title="URL that reopens this lect">Share link</button></span></div>`;
+    const copyRow = `<div class="stat-row"><span class="stat-label">Copy as</span><span class="stat-value stat-value--actions"><button type="button" class="ling-copy-btn" onclick="copyAtlasText(${atlasJsArg(citation)}, 'Citation copied')">Plain citation</button><button type="button" class="ling-copy-btn" onclick="copyAtlasMarkdown()">Markdown</button></span></div>`;
     const lectNote =
       typeof AtlasFeatures !== 'undefined' ? AtlasFeatures.getLectNote(familyName, item) : '';
     const compareStripTop = typeof atlasRenderCompareStripHtml === 'function' ? atlasRenderCompareStripHtml() : '';
-    const myNotesCard =
-      '<div class="detail-card detail-card--notes"><div class="detail-card-header"><div class="detail-card-icon" style="background:#0ea5e922;color:#0ea5e9"><i class="fas fa-sticky-note"></i></div><div><div class="detail-card-title">My notes</div><div class="detail-card-subtitle">Local to this browser only</div></div></div><div class="detail-card-body"><textarea id="atlasLectNoteField" class="atlas-note-textarea" rows="3" placeholder="Lecture notes, comparisons, exam hints…" onblur="atlasSaveLectNoteFromUI()">' +
-      escapeRefHtml(lectNote) +
-      '</textarea><div class="atlas-compare-actions"><button type="button" class="ling-copy-btn" onclick="atlasCompareAddFromOpenLect()">Add lect to compare (A / B)</button><button type="button" class="ling-copy-btn" onclick="atlasCompareClear()">Clear compare</button></div></div></div>';
-    const mapY = getAtlasTimelineYear();
-    const mapTimelineRows =
-      '<div class="stat-row"><span class="stat-label">Map year</span><span class="stat-value stat-value--human" id="atlasStatsMapYear">' +
-      escapeRefHtml(formatTimelineYearLabel(mapY)) +
-      '</span></div><div class="stat-row"><span class="stat-label">Time period</span><span class="stat-value stat-value--human" id="atlasStatsMapEra">' +
-      escapeRefHtml(getTimelineEraLabel(mapY)) +
-      '</span></div>';
-    const furtherReadL = renderFurtherReadingLanguage(familyName, family, item);
+    const myNotesCard = atlasDetailCard(
+      'notes', 'fa-pen', 'My notes', 'Saved in this browser only',
+      '<textarea id="atlasLectNoteField" class="atlas-note-textarea" rows="3" aria-label="My notes on ' + escapeRefHtml(item.name) + '" placeholder="Lecture notes, comparisons, exam hints…" onblur="atlasSaveLectNoteFromUI()">' +
+        escapeRefHtml(lectNote) + '</textarea>',
+      !!(lectNote && String(lectNote).trim())
+    );
     const glossLing = renderGlossaryTermLinksForText(collectLinguisticsGlossaryText(family));
-    content.innerHTML = compareStripTop + `
-      <div class="detail-card detail-card--lect" style="--lect-accent:${family.color}">
-        <div class="detail-card-header">
-          <div class="detail-card-icon" style="background:${family.color}22;color:${family.color}">
-            <i class="fas ${family.icon}"></i>
-          </div>
-          <div>
-            <div class="detail-card-title">${item.name}</div>
-            <div class="detail-card-subtitle">${item.branch} branch · lect / macro-language</div>
-          </div>
-        </div>
-        <div class="detail-card-body">
-          ${mapTimelineRows}
-          ${furtherReadL}
-          <div class="stat-row"><span class="stat-label">Total Speakers</span><span class="stat-value stat-value--human">${item.speakers}</span></div>
-          <div class="stat-row"><span class="stat-label">Countries</span><span class="stat-value stat-value--human">${item.countries}</span></div>
-          <div class="stat-row"><span class="stat-label">Writing System</span><span class="stat-value stat-value--human">${item.script}</span></div>
-          ${renderFamilyScriptsOverview(family)}
-          ${isoRow}
-          ${researchActions}
-          ${lectGlott}
-          <div class="stat-row"><span class="stat-label">Family Origin</span><span class="stat-value stat-value--human">${family.origin}</span></div>
-          <div class="stat-row"><span class="stat-label">Proto-family date (indicative)</span><span class="stat-value stat-value--human">${formatTimelineYearLabel(family.originYear)}</span></div>
-          ${family.branches && family.branches.length ? `<div class="stat-row stat-row--stack"><span class="stat-label">Branches</span><div class="popup-tags">${family.branches.map(b => `<span class="popup-tag">${escapeRefHtml(b)}</span>`).join('')}</div></div>` : ''}
-        </div>
-      </div>
-      ` + myNotesCard + `
-      ${renderHistoryLinksBlock(mergeHistoryForLanguage(familyName, family, item))}
-      ${renderLinguisticsBlock(family)}
-      ${glossLing}
-      ${renderExternalLinksBlock(family.links)}
-      <div class="detail-card">
-        <div class="detail-card-header">
-          <div class="detail-card-icon" style="background:${family.color}22;color:${family.color}">
-            <i class="fas fa-diagram-project"></i>
-          </div>
-          <div>
-            <div class="detail-card-title">Family: ${Object.keys(LANGUAGE_FAMILIES).find(k => LANGUAGE_FAMILIES[k] === family)}</div>
-            <div class="detail-card-subtitle">${family.speakers} total speakers</div>
-          </div>
-        </div>
-        <div class="detail-card-body">
-          <div class="bar-chart">
-            ${family.regions.sort((a,b) => speakersToNum(b.speakers) - speakersToNum(a.speakers)).map(r => {
-              const max = speakersToNum(family.regions[0].speakers) || 1;
-              const pct = (speakersToNum(r.speakers) / max * 100);
-              return `<div class="bar-row">
-                <div class="bar-label"><span class="bar-name">${r.name}</span><span class="bar-value">${r.speakers}</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${family.color}"></div></div>
-              </div>`;
-            }).join('')}
-          </div>
-        </div>
-      </div>
-      <div class="detail-card">
-        <div class="detail-card-header">
-          <div class="detail-card-icon" style="background:#f59e0b22;color:#f59e0b">
-            <i class="fas fa-link"></i>
-          </div>
-          <div>
-            <div class="detail-card-title">Culture bridges</div>
-            <div class="detail-card-subtitle">Heuristic language–culture pairings (teaching layer)</div>
-          </div>
-        </div>
-        <div class="detail-card-body">
-          ${getCorrelationsForLanguage(Object.keys(LANGUAGE_FAMILIES).find(k => LANGUAGE_FAMILIES[k] === family))}
-        </div>
-      </div>
-      ${renderReferencesBlock(mergeRefs(family, item))}`;
+    const nCountries = String(item.countries).trim();
+    const hero = atlasDetailHero({
+      color: family.color,
+      icon: family.icon,
+      eyebrow: escapeRefHtml(familyName) + ' family · ' + escapeRefHtml(item.branch) + ' branch',
+      title: item.name,
+      facts: [
+        { v: item.speakers, k: 'Speakers' },
+        { v: item.countries, k: nCountries === '1' ? 'Country' : 'Countries' },
+        { v: item.script, k: 'Writing' }
+      ],
+      actions:
+        atlasDetailAction('fa-link', 'Copy link', 'copyAtlasShareLink()', 'Copy a link that reopens this language') +
+        atlasDetailAction('fa-quote-right', 'Cite', 'copyAtlasText(' + atlasJsArg(citation) + ', \'Citation copied\')', 'Copy a plain-text citation') +
+        atlasDetailAction('fa-code-compare', 'Compare', 'atlasCompareAddFromOpenLect()', 'Add to a side-by-side comparison of two languages') +
+        atlasDetailReadAction(atlasPrimaryReadLink(mergeHistoryForLanguage(familyName, family, item), family.links))
+    });
+    const branchChips = family.branches && family.branches.length
+      ? `<div class="stat-row stat-row--stack"><span class="stat-label">Branches</span><div class="popup-tags">${family.branches.map(b => `<span class="popup-tag${b === item.branch ? ' popup-tag--on' : ''}">${escapeRefHtml(b)}</span>`).join('')}</div></div>`
+      : '';
+    const aboutFamily = atlasDetailCard(
+      'about-family', 'fa-diagram-project', 'The ' + escapeRefHtml(familyName) + ' family', escapeRefHtml(family.speakers) + ' speakers worldwide',
+      `<div class="stat-row"><span class="stat-label">Homeland</span><span class="stat-value">${escapeRefHtml(family.origin)}</span></div>
+       <div class="stat-row"><span class="stat-label">Proto-language (approx.)</span><span class="stat-value">${escapeRefHtml(formatTimelineYearLabel(family.originYear))}</span></div>
+       ${branchChips}
+       ${renderFamilyScriptsOverview(family)}`,
+      true
+    );
+    const researchCard = atlasDetailCard('research', 'fa-flask', 'For researchers', 'Codes and citation formats', isoRow + lectGlott + copyRow, false);
+    const sortedRegions = family.regions.slice().sort((a, b) => speakersToNum(b.speakers) - speakersToNum(a.speakers));
+    const maxRegion = speakersToNum(sortedRegions[0] && sortedRegions[0].speakers) || 1;
+    const regionsCard = atlasDetailCard(
+      'family-regions', 'fa-chart-simple', 'Languages in this family', sortedRegions.length + ' on the map, by speakers',
+      '<div class="bar-chart">' + sortedRegions.map(r => {
+        const pct = Math.max(2, speakersToNum(r.speakers) / maxRegion * 100);
+        return `<div class="bar-row${r.name === item.name ? ' bar-row--on' : ''}">
+          <div class="bar-label"><span class="bar-name">${escapeRefHtml(r.name)}</span><span class="bar-value">${escapeRefHtml(r.speakers)}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${family.color}"></div></div>
+        </div>`;
+      }).join('') + '</div>',
+      false
+    );
+    const bridgesCard = atlasDetailCard('bridges', 'fa-link', 'Culture bridges', 'Teaching pairings of language and culture',
+      getCorrelationsForLanguage(familyName), false);
+    content.innerHTML = compareStripTop + hero +
+      '<div class="detail-sections">' +
+      aboutFamily +
+      renderHistoryLinksBlock(mergeHistoryForLanguage(familyName, family, item)) +
+      renderLinguisticsBlock(family) +
+      glossLing +
+      regionsCard +
+      bridgesCard +
+      researchCard +
+      myNotesCard +
+      renderExternalLinksBlock(family.links) +
+      renderReferencesBlock(mergeRefs(family, item)) +
+      '</div>';
+    content.style.setProperty('--hero-c', family.color);
+    atlasEnhanceDetailCards(content);
     atlasLastSelection = { type: 'language', familyKey: familyName, item: item, family: family };
     syncAtlasURLToQueryImmediate();
     if (typeof AtlasFeatures !== 'undefined' && AtlasFeatures.pushRecentPlace) {
@@ -5965,68 +6377,45 @@ function showStats(item, parentData, type) {
     const religion = parentData;
     const cultureKey = Object.keys(CULTURES).find(k => CULTURES[k] === religion);
     const relCit = buildCultureCitation(item, cultureKey, religion);
-    const researchRel = `<div class="stat-row stat-row--research"><span class="stat-label">Research</span><span class="stat-value stat-value--actions stat-value--research-btns"><button type="button" class="ling-copy-btn" onclick="copyAtlasText(${JSON.stringify(relCit)})" title="Plain text for notes">Citation</button><button type="button" class="ling-copy-btn" onclick="copyAtlasMarkdown()" title="Markdown for notes">Markdown</button><button type="button" class="ling-copy-btn" onclick="copyAtlasShareLink()" title="URL that reopens this place">Share link</button></span></div>`;
-    const mapYc = getAtlasTimelineYear();
-    const mapTimelineRowsC =
-      '<div class="stat-row"><span class="stat-label">Map year</span><span class="stat-value stat-value--human" id="atlasStatsMapYear">' +
-      escapeRefHtml(formatTimelineYearLabel(mapYc)) +
-      '</span></div><div class="stat-row"><span class="stat-label">Time period</span><span class="stat-value stat-value--human" id="atlasStatsMapEra">' +
-      escapeRefHtml(getTimelineEraLabel(mapYc)) +
-      '</span></div>';
-    const furtherReadC = renderFurtherReadingCulture(cultureKey, religion);
-    content.innerHTML = `
-      <div class="detail-card detail-card--lect" style="--lect-accent:${religion.color}">
-        <div class="detail-card-header">
-          <div class="detail-card-icon" style="background:${religion.color}22;color:${religion.color}">
-            <i class="fas ${religion.icon}"></i>
-          </div>
-          <div>
-            <div class="detail-card-title">${item.name}</div>
-            <div class="detail-card-subtitle">${item.denom}</div>
-          </div>
-        </div>
-        <div class="detail-card-body">
-          ${mapTimelineRowsC}
-          ${furtherReadC}
-          <div class="stat-row"><span class="stat-label">Local reach (marker)</span><span class="stat-value stat-value--human">${item.followers}</span></div>
-          <div class="stat-row"><span class="stat-label">Global reach (summary)</span><span class="stat-value stat-value--human">${religion.followers} (${religion.percent})</span></div>
-          <div class="stat-row"><span class="stat-label">Emergence (conventional)</span><span class="stat-value stat-value--human">${religion.founded}</span></div>
-          <div class="stat-row"><span class="stat-label">Key figures / origin</span><span class="stat-value stat-value--human">${religion.founder}</span></div>
-          <div class="stat-row"><span class="stat-label">Classical / high registers</span><span class="stat-value stat-value--human">${religion.holyLang.join(', ')}</span></div>
-          <div class="stat-row"><span class="stat-label">Canonical &amp; reference texts</span><span class="stat-value stat-value--human">${religion.holyBooks.join(', ')}</span></div>
-          ${researchRel}
-        </div>
-      </div>
-      ${renderHistoryLinksBlock(mergeHistoryForCulture(cultureKey, religion))}
-      <div class="detail-card">
-        <div class="detail-card-header">
-          <div class="detail-card-icon" style="background:${religion.color}22;color:${religion.color}">
-            <i class="fas fa-chart-pie"></i>
-          </div>
-          <div>
-            <div class="detail-card-title">Major expressions</div>
-            <div class="detail-card-subtitle">${religion.denominations.length} named currents / branches</div>
-          </div>
-        </div>
-        <div class="detail-card-body">
-          ${religion.denominations.map(d => `<div class="stat-row"><span class="stat-label">${d}</span><span class="stat-value" style="color:${religion.color}"><i class="fas fa-circle" style="font-size:6px"></i></span></div>`).join('')}
-        </div>
-      </div>
-      <div class="detail-card">
-        <div class="detail-card-header">
-          <div class="detail-card-icon" style="background:#3b82f622;color:#3b82f6">
-            <i class="fas fa-language"></i>
-          </div>
-          <div>
-            <div class="detail-card-title">Language bridges</div>
-            <div class="detail-card-subtitle">Heuristic language–family pairings (teaching layer)</div>
-          </div>
-        </div>
-        <div class="detail-card-body">
-          ${getCorrelationsForCulture(cultureKey)}
-        </div>
-      </div>
-      ${renderReferencesBlock(religion.references || [])}`;
+    const cultHero = atlasDetailHero({
+      color: religion.color,
+      icon: religion.icon,
+      eyebrow: escapeRefHtml(cultureKey) + (item.denom && item.denom !== '-' ? ' · ' + escapeRefHtml(item.denom) : ''),
+      title: item.name,
+      facts: [
+        { v: item.followers, k: 'Here' },
+        { v: religion.followers, k: 'Worldwide' },
+        { v: religion.founded, k: 'Emerged' }
+      ],
+      actions:
+        atlasDetailAction('fa-link', 'Copy link', 'copyAtlasShareLink()', 'Copy a link that reopens this place') +
+        atlasDetailAction('fa-quote-right', 'Cite', 'copyAtlasText(' + atlasJsArg(relCit) + ', \'Citation copied\')', 'Copy a plain-text citation') +
+        atlasDetailReadAction(atlasPrimaryReadLink(mergeHistoryForCulture(cultureKey, religion), null))
+    });
+    const aboutCulture = atlasDetailCard(
+      'about-culture', religion.icon || 'fa-landmark', 'About ' + escapeRefHtml(cultureKey),
+      religion.percent ? escapeRefHtml(religion.percent) + ' of the world' : '',
+      `<div class="stat-row"><span class="stat-label">Key figures / origin</span><span class="stat-value">${escapeRefHtml(religion.founder)}</span></div>
+       <div class="stat-row"><span class="stat-label">Classical languages</span><span class="stat-value">${escapeRefHtml(religion.holyLang.join(', '))}</span></div>
+       <div class="stat-row"><span class="stat-label">Key texts</span><span class="stat-value">${escapeRefHtml(religion.holyBooks.join(', '))}</span></div>
+       <div class="stat-row stat-row--stack"><span class="stat-label">Major branches</span><div class="popup-tags">${religion.denominations.map(d => `<span class="popup-tag${d === item.denom ? ' popup-tag--on' : ''}">${escapeRefHtml(d)}</span>`).join('')}</div></div>`,
+      true
+    );
+    const cultBridges = atlasDetailCard('bridges', 'fa-language', 'Language bridges', 'Teaching pairings of culture and language family',
+      getCorrelationsForCulture(cultureKey), false);
+    const cultResearch = atlasDetailCard('research', 'fa-flask', 'For researchers', 'Citation formats',
+      `<div class="stat-row"><span class="stat-label">Copy as</span><span class="stat-value stat-value--actions"><button type="button" class="ling-copy-btn" onclick="copyAtlasText(${atlasJsArg(relCit)}, 'Citation copied')">Plain citation</button><button type="button" class="ling-copy-btn" onclick="copyAtlasMarkdown()">Markdown</button></span></div>`,
+      false);
+    content.innerHTML = cultHero +
+      '<div class="detail-sections">' +
+      aboutCulture +
+      renderHistoryLinksBlock(mergeHistoryForCulture(cultureKey, religion)) +
+      cultBridges +
+      cultResearch +
+      renderReferencesBlock(religion.references || []) +
+      '</div>';
+    content.style.setProperty('--hero-c', religion.color);
+    atlasEnhanceDetailCards(content);
     atlasLastSelection = { type: 'culture', cultureKey: cultureKey, item: item, culture: religion };
     syncAtlasURLToQueryImmediate();
     if (typeof AtlasFeatures !== 'undefined' && AtlasFeatures.pushRecentPlace) {
@@ -6509,7 +6898,7 @@ function atlasRenderCompareStripHtml() {
     );
   };
   return (
-    '<div class="detail-card compare-two-summary"><div class="detail-card-header"><div class="detail-card-icon" style="background:#6366f122;color:#6366f1"><i class="fas fa-code-compare"></i></div><div><div class="detail-card-title">Compare (two lects)</div><div class="detail-card-subtitle">Saved in this browser</div></div></div><div class="detail-card-body"><div class="compare-strip">' +
+    '<div class="detail-card compare-two-summary" data-key="compare" data-open="1"><div class="detail-card-header"><div class="detail-card-icon" style="background:#6366f122;color:#6366f1"><i class="fas fa-code-compare"></i></div><div><div class="detail-card-title">Compare (two lects)</div><div class="detail-card-subtitle">Saved in this browser</div></div></div><div class="detail-card-body"><div class="compare-strip">' +
     cell(c.a) +
     cell(c.b) +
     '</div><button type="button" class="ling-copy-btn" onclick="atlasCompareClear()">Clear compare</button></div></div>'
@@ -7074,7 +7463,8 @@ function handleSearch(query) {
     results = AtlasFeatures.applyTypeFilters(results);
   }
   results = results.slice(0, ATLAS_SEARCH_RESULT_LIMIT);
-  if (typeof AtlasFeatures !== 'undefined') {
+  atlasSearchResultsShown = results;
+  if (typeof AtlasFeatures !== 'undefined' && results.length) {
     try {
       AtlasFeatures.pushSearchHistory(rawQ);
     } catch (e) {}
@@ -7084,15 +7474,15 @@ function handleSearch(query) {
     resultsEl.innerHTML = '<div style="padding:12px 14px;font-size:12px;color:var(--text-muted)">No results found</div>';
   } else {
     resultsEl.innerHTML = results
-      .map(function (r) {
+      .map(function (r, i) {
         const timeLine = r.timeSpan
           ? '<div class="search-result-time">' + escapeRefHtml(r.timeSpan) + '</div>'
           : '';
         const col = r.color || '#64748b';
         const icn = r.icon || 'fa-circle';
         return (
-          '<div class="search-result-item" onclick="handleSearchClick(' +
-          JSON.stringify(r).replace(/"/g, '&quot;') +
+          '<div class="search-result-item" onclick="atlasPickSearchResult(' +
+          i +
           ')"><div class="search-result-icon" style="background:' +
           col +
           '22;color:' +
@@ -7111,6 +7501,13 @@ function handleSearch(query) {
       .join('');
   }
   resultsEl.classList.add('show');
+}
+
+// Results stay in memory; each row only carries its index.
+var atlasSearchResultsShown = [];
+function atlasPickSearchResult(i) {
+  const r = atlasSearchResultsShown[i];
+  if (r) handleSearchClick(r);
 }
 
 function handleSearchClick(result) {
@@ -7473,13 +7870,18 @@ function setSidebarOpen(open) {
 
 function toggleSidebar() {
   const sb = document.getElementById('sidebar');
-  setSidebarOpen(sb.classList.contains('collapsed'));
+  const open = sb.classList.contains('collapsed');
+  setSidebarOpen(open);
+  if (!atlasIsNarrow()) {
+    try { localStorage.setItem(ATLAS_SIDEBAR_KEY, open ? '1' : '0'); } catch (e) {}
+  }
 }
 
 /** Opens the detail panel (used by marker clicks, search, random, share links). */
 function openStatsPanel() {
   const sp = document.getElementById('statsPanel');
   if (!sp) return;
+  atlasCloseIntro();
   sp.classList.remove('collapsed');
   if (atlasIsNarrow()) {
     const sb = document.getElementById('sidebar');

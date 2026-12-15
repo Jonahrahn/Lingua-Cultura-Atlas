@@ -11,8 +11,43 @@
     bookmarks: 'atlasBookmarks',
     notes: 'atlasLectNote:',
     compare: 'atlasCompareLects',
+    recent: 'atlasRecentPlaces',
     theme: 'atlasHighContrast'
   };
+
+  // Stored lists can be edited by hand or by an older version: read them defensively.
+  function readList(key, keep, max) {
+    var v;
+    try {
+      v = JSON.parse(localStorage.getItem(key) || '[]');
+    } catch (e) {
+      return [];
+    }
+    if (!Array.isArray(v)) return [];
+    return v.filter(keep).slice(0, max);
+  }
+
+  function isPlainObject(x) {
+    return !!x && typeof x === 'object' && !Array.isArray(x);
+  }
+
+  function isRecent(x) {
+    return isPlainObject(x) && typeof x.kind === 'string' && typeof x.name === 'string';
+  }
+
+  function isHistoryItem(x) {
+    return typeof x === 'string' && x.length >= 2 && x.length <= MAX_QUERY;
+  }
+
+  function isBookmark(x) {
+    return isPlainObject(x) && typeof x.label === 'string';
+  }
+
+  function isCompareSlot(x) {
+    return isPlainObject(x) && typeof x.name === 'string' && typeof x.familyKey === 'string';
+  }
+
+  var MAX_QUERY = 80;
 
   var DEFAULT_FILTERS = { lang: true, cult: true, script: true, territory: true, unesco: true, meta: true, other: true };
 
@@ -101,12 +136,7 @@
 
   function pushRecentPlace(entry) {
     if (!entry || !entry.kind) return;
-    var list = [];
-    try {
-      list = JSON.parse(localStorage.getItem(LS.recent) || '[]');
-    } catch (e) {
-      list = [];
-    }
+    var list = getRecentPlaces();
     var k = entry.kind + '|' + (entry.familyKey || entry.cultureKey || '') + '|' + (entry.name || '');
     list = list.filter(function (x) {
       if (!x) return true;
@@ -121,22 +151,14 @@
   }
 
   function getRecentPlaces() {
-    try {
-      return JSON.parse(localStorage.getItem(LS.recent) || '[]');
-    } catch (e) {
-      return [];
-    }
+    return readList(LS.recent, isRecent, 8);
   }
 
   function pushSearchHistory(q) {
     if (!q || String(q).trim().length < 2) return;
     var t = String(q).trim();
-    var list = [];
-    try {
-      list = JSON.parse(localStorage.getItem(LS.history) || '[]');
-    } catch (e) {
-      list = [];
-    }
+    if (t.length > MAX_QUERY) return;
+    var list = getSearchHistory();
     list = list.filter(function (x) {
       return x !== t;
     });
@@ -148,11 +170,7 @@
   }
 
   function getSearchHistory() {
-    try {
-      return JSON.parse(localStorage.getItem(LS.history) || '[]');
-    } catch (e) {
-      return [];
-    }
+    return readList(LS.history, isHistoryItem, 12);
   }
 
   function noteKey(familyKey, lect) {
@@ -176,11 +194,14 @@
   }
 
   function getCompare() {
+    var v = null;
     try {
-      return JSON.parse(localStorage.getItem(LS.compare) || 'null') || { a: null, b: null };
+      v = JSON.parse(localStorage.getItem(LS.compare) || 'null');
     } catch (e) {
-      return { a: null, b: null };
+      v = null;
     }
+    if (!isPlainObject(v)) v = {};
+    return { a: isCompareSlot(v.a) ? v.a : null, b: isCompareSlot(v.b) ? v.b : null };
   }
 
   function setCompareSlot(slot, familyKey, item) {
@@ -211,11 +232,7 @@
   }
 
   function getBookmarks() {
-    try {
-      return JSON.parse(localStorage.getItem(LS.bookmarks) || '[]');
-    } catch (e) {
-      return [];
-    }
+    return readList(LS.bookmarks, isBookmark, 24);
   }
 
   function saveBookmark(label) {
