@@ -64,6 +64,8 @@
 
   function makeMarkerStyle() {
     return {
+      // Shares the main atlas point pane when it exists, so sites stay clickable above shaded extents.
+      pane: mapInstance && mapInstance.getPane('atlasPoints') ? 'atlasPoints' : 'overlayPane',
       radius: 5,
       fillColor: GOLD,
       color: '#0a0e17',
@@ -122,7 +124,17 @@
           chunkedLoading: true,
           removeOutsideVisibleBounds: true,
           disableClusteringAtZoom: 9,
-          maxZoom: 18
+          maxZoom: 18,
+          // Gold, rounded-square bubbles so heritage clusters read differently from language/culture ones.
+          iconCreateFunction: function (c) {
+            const n = c.getChildCount();
+            const size = n < 10 ? 28 : n < 100 ? 34 : 40;
+            return L.divIcon({
+              html: '<span>' + n + '</span>',
+              className: 'atlas-cluster atlas-cluster--unesco',
+              iconSize: L.point(size, size)
+            });
+          }
         });
         markerRefs.length = 0;
         L.geoJSON(fc, {
