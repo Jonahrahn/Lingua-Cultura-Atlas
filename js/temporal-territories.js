@@ -375,11 +375,25 @@
         return r.json();
       })
       .then(function (data) {
-        fc = data;
         loadError = null;
         loadState = 'ok';
         geoLayer.clearLayers();
-        geoLayer.addData(data);
+        // Add features one at a time: a single malformed geometry used to make
+        // L.GeoJSON throw and silently drop every territory on the map.
+        const good = [];
+        (data && data.features ? data.features : []).forEach(function (f) {
+          try {
+            geoLayer.addData(f);
+            good.push(f);
+          } catch (err) {
+            console.warn(
+              '[TemporalTerritories] skipped feature',
+              f && f.properties ? f.properties.id || f.properties.name : '?',
+              err && err.message ? err.message : err
+            );
+          }
+        });
+        fc = Object.assign({}, data, { features: good });
         geoLayer.eachLayer(function (layer) {
           const feature = layer.feature;
           layer._terrArea = featureArea(feature);
@@ -432,13 +446,17 @@
       );
     }
     if (loadError) {
+      const isFile = typeof location !== 'undefined' && location.protocol === 'file:';
+      const why = isFile
+        ? 'this page was opened as <code>file://</code>, so the browser could not load GeoJSON. ' +
+          'Run <code>python3 serve_local.py</code> and open ' +
+          '<a href="http://127.0.0.1:8766/" target="_blank" rel="noopener" style="color:var(--accent-cyan)">http://127.0.0.1:8766/</a>.'
+        : 'the territory data could not be loaded (' + escapeHtml(loadError) + '). Try reloading the page.';
       return (
         '<div class="legend-title">Territories</div>' +
         '<div class="legend-item legend-item--territory-error" style="font-size:11px;color:var(--text-muted);line-height:1.45">' +
-        '<span class="territory-error-icon" aria-hidden="true">!</span><span><strong>Extents unavailable</strong> — ' +
-        'served this page as <code>file://</code>, so the browser could not load GeoJSON. ' +
-        'Run <code>python3 serve_local.py</code> and open ' +
-        '<a href="http://127.0.0.1:8766/" target="_blank" rel="noopener" style="color:var(--accent-cyan)">http://127.0.0.1:8766/</a>.' +
+        '<span class="territory-error-icon" aria-hidden="true">!</span><span><strong>Extents unavailable</strong>: ' +
+        why +
         '</span></div>'
       );
     }
