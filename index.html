@@ -70,6 +70,13 @@
     --timeline-h: 72px;
     --sidebar-w: 320px;
     --stats-w: 360px;
+    /* One surface style for floating UI: popups, legend, menus, panels */
+    --surface: rgba(13, 18, 29, 0.96);
+    --surface-border: rgba(255, 255, 255, 0.08);
+    --surface-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    /* Fixed app chrome: header, timeline, side panels */
+    --chrome: rgba(9, 13, 22, 0.94);
+    --chrome-border: rgba(255, 255, 255, 0.07);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -165,16 +172,6 @@
     vector-effect: non-scaling-stroke;
     transition: fill-opacity 0.28s ease, stroke-opacity 0.28s ease, opacity 0.28s ease, filter 0.28s ease;
   }
-  .leaflet-overlay-pane path.terr-poly--history {
-    filter: drop-shadow(0 0 1.5px rgba(2, 8, 16, 0.5)) drop-shadow(0 0 10px rgba(14, 165, 233, 0.2));
-  }
-  .leaflet-overlay-pane path.terr-poly--archaeology {
-    filter: drop-shadow(0 0 1.5px rgba(2, 8, 16, 0.5)) drop-shadow(0 0 10px rgba(245, 158, 11, 0.22));
-  }
-  .leaflet-overlay-pane path.terr-poly--linguistic {
-    filter: drop-shadow(0 0 1.5px rgba(2, 8, 16, 0.5)) drop-shadow(0 0 10px rgba(168, 85, 247, 0.2));
-  }
-
   @media (prefers-reduced-motion: reduce) {
     body::before {
       animation: none !important;
@@ -215,14 +212,11 @@
     position: fixed;
     top: 0; left: 0; right: 0;
     height: var(--topbar-h);
-    background: linear-gradient(180deg, rgba(12, 16, 28, 0.97) 0%, rgba(5, 8, 16, 0.94) 100%);
-    backdrop-filter: blur(28px) saturate(1.35);
-    -webkit-backdrop-filter: blur(28px) saturate(1.35);
-    border-bottom: 1px solid rgba(45, 59, 79, 0.85);
-    box-shadow:
-      0 1px 0 var(--gold-dim),
-      0 0 48px rgba(59, 130, 246, 0.09),
-      0 16px 48px rgba(0, 0, 0, 0.4);
+    background: var(--chrome);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--chrome-border);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
     z-index: 1000;
     display: flex;
     align-items: center;
@@ -270,18 +264,7 @@
     justify-content: center;
     font-size: 16px;
     color: #f8fafc;
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.12) inset,
-      0 0 28px rgba(99, 102, 241, 0.45),
-      0 4px 16px rgba(0, 0, 0, 0.35);
-    transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1), box-shadow 0.35s ease;
-  }
-  .logo:hover .logo-icon {
-    transform: scale(1.06) rotate(-3deg);
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.16) inset,
-      0 0 36px rgba(59, 130, 246, 0.55),
-      0 6px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
   }
 
   /* ── Mode Tabs ── */
@@ -311,16 +294,9 @@
   .mode-tab.active {
     background: var(--accent-blue);
     color: white;
-    box-shadow: 0 2px 8px rgba(59,130,246,0.3);
   }
-  .mode-tab.active[data-mode="culture"] {
-    background: var(--accent-purple);
-    box-shadow: 0 2px 8px rgba(139,92,246,0.3);
-  }
-  .mode-tab.active[data-mode="compare"] {
-    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 4px 20px rgba(99, 102, 241, 0.45);
-  }
+  .mode-tab.active[data-mode="culture"] { background: var(--accent-purple); }
+  .mode-tab.active[data-mode="compare"] { background: #6366f1; }
 
   .mode-tab:focus-visible {
     outline: 2px solid var(--accent-blue);
@@ -396,10 +372,12 @@
     top: calc(100% + 6px);
     left: 0;
     width: max(100%, min(460px, calc(100vw - 24px)));
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--surface-border);
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow);
+    box-shadow: var(--surface-shadow);
     z-index: 2000;
     overflow: hidden;
     display: none;
@@ -607,7 +585,7 @@
   .search-result-item {
     padding: 10px 14px;
     cursor: pointer;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--surface-border);
     transition: var(--transition);
     display: flex;
     align-items: center;
@@ -687,14 +665,11 @@
     left: 0;
     bottom: var(--timeline-h);
     width: var(--sidebar-w);
-    background: linear-gradient(180deg, rgba(14, 20, 34, 0.94) 0%, rgba(8, 12, 22, 0.9) 100%);
-    backdrop-filter: blur(28px) saturate(1.25);
-    -webkit-backdrop-filter: blur(28px) saturate(1.25);
-    border-right: 1px solid rgba(45, 59, 79, 0.75);
-    box-shadow:
-      4px 0 40px rgba(0, 0, 0, 0.35),
-      inset -1px 0 0 rgba(255, 255, 255, 0.04),
-      0 0 60px rgba(59, 130, 246, 0.04);
+    background: var(--chrome);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid var(--chrome-border);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
     z-index: 900;
     overflow-y: auto;
     overflow-x: hidden;
@@ -709,7 +684,7 @@
 
   .sidebar-section {
     padding: 12px 14px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--chrome-border);
   }
 
   .sidebar-section-title {
@@ -729,11 +704,11 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 10px;
+    padding: 7px 10px;
     border-radius: var(--radius-xs);
     cursor: pointer;
     transition: var(--transition);
-    margin-bottom: 2px;
+    margin-bottom: 1px;
   }
 
   .layer-item--script {
@@ -747,11 +722,13 @@
 
   .layer-item:hover { background: var(--bg-hover); }
 
+  /* Round, like the points it stands for on the map. */
   .layer-color {
-    width: 14px; height: 14px;
-    border-radius: 4px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
     flex-shrink: 0;
     position: relative;
+    margin: 0 2px;
   }
 
   .layer-color::after {
@@ -762,6 +739,15 @@
     background: inherit;
     opacity: 0;
     transition: var(--transition);
+  }
+
+  /* Territory domains: dashed square, matching their outlines on the map */
+  .layer-color--terr {
+    width: 13px; height: 10px;
+    margin: 0 1px;
+    border-radius: 3px;
+    border: 1.5px dashed var(--c);
+    background: color-mix(in srgb, var(--c) 30%, transparent);
   }
 
   .layer-item.inactive .layer-color { opacity: 0.3; }
@@ -780,11 +766,11 @@
   .layer-count {
     font-size: 11px;
     color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
   }
 
   .layer-toggle {
-    width: 32px; height: 18px;
+    width: 30px; height: 17px;
     border-radius: 9px;
     background: var(--bg-tertiary);
     border: 1px solid var(--border);
@@ -810,7 +796,7 @@
 
   .layer-item:not(.inactive) .layer-toggle::after {
     background: white;
-    transform: translateX(14px);
+    transform: translateX(13px);
   }
 
   /* ── Stats Panel (right) ── */
@@ -820,11 +806,11 @@
     right: 0;
     bottom: var(--timeline-h);
     width: var(--stats-w);
-    background: linear-gradient(200deg, rgba(17, 24, 39, 0.94) 0%, rgba(10, 14, 23, 0.92) 55%, rgba(8, 12, 20, 0.96) 100%);
-    backdrop-filter: blur(24px) saturate(1.15);
-    -webkit-backdrop-filter: blur(24px) saturate(1.15);
-    border-left: 1px solid rgba(255, 255, 255, 0.07);
-    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.35);
+    background: var(--chrome);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-left: 1px solid var(--chrome-border);
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.25);
     z-index: 900;
     overflow-y: auto;
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -942,6 +928,8 @@
   }
 
   .stat-row:last-child { border-bottom: none; }
+  .stat-row--stack { flex-direction: column; gap: 8px; }
+  .stat-row--stack .popup-tags { margin-top: 0; }
 
   .stat-label {
     font-size: 12px;
@@ -1513,30 +1501,26 @@
     left: 0;
     right: 0;
     height: var(--timeline-h);
-    background: linear-gradient(0deg, rgba(5, 9, 18, 0.98) 0%, rgba(12, 18, 32, 0.95) 42%, rgba(17, 24, 39, 0.88) 100%);
-    backdrop-filter: blur(28px) saturate(1.25);
-    -webkit-backdrop-filter: blur(28px) saturate(1.25);
-    border-top: 1px solid rgba(45, 59, 79, 0.9);
-    box-shadow:
-      0 -1px 0 var(--gold-dim),
-      0 -4px 40px rgba(59, 130, 246, 0.08),
-      0 -12px 40px rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    background: var(--chrome);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--chrome-border);
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
     z-index: 1000;
     display: flex;
     align-items: center;
-    padding: 0 24px;
+    padding: 0 24px 0 16px;
     gap: 16px;
   }
 
   .timeline-readout {
-    text-align: center;
-    min-width: 128px;
+    text-align: left;
+    min-width: 116px;
     flex-shrink: 0;
   }
 
   .timeline-play {
-    width: 40px; height: 40px;
+    width: 38px; height: 38px;
     border-radius: 50%;
     border: none;
     background: var(--accent-blue);
@@ -1550,18 +1534,16 @@
     flex-shrink: 0;
   }
 
-  .timeline-play:hover {
-    background: #2563eb;
-    transform: scale(1.05);
-    box-shadow: 0 0 24px rgba(59, 130, 246, 0.45);
-  }
+  .timeline-play:hover { background: #2563eb; }
+  .timeline-play:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
 
   .timeline-track-wrap {
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
+    padding-top: 6px;
   }
 
   /* Inset by half the thumb width so each tick sits under the thumb position for its year. */
@@ -1575,8 +1557,9 @@
   .timeline-label {
     position: absolute;
     top: 0;
-    font-size: 10px;
-    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-family: 'Inter', sans-serif;
+    font-variant-numeric: tabular-nums;
     color: var(--text-muted);
     transform: translateX(-50%);
     white-space: nowrap;
@@ -1595,27 +1578,40 @@
   }
   .timeline-label:first-child { transform: translateX(-9px); }
   .timeline-label:last-child { transform: translateX(calc(-100% + 9px)); }
+  /* Small tick above each label, lined up with its year on the track. */
+  .timeline-label::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 1px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .timeline-label:first-child::before { left: 9px; }
+  .timeline-label:last-child::before { left: calc(100% - 9px); }
 
   .timeline-slider {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 8px;
+    height: 4px;
     margin: 0;
-    background: linear-gradient(90deg, #1e293b 0%, rgba(59, 130, 246, 0.22) 48%, rgba(201, 162, 39, 0.12) 100%);
-    border-radius: 5px;
+    /* --fill is kept in step with the thumb by atlasSyncTimelineFill() */
+    background: linear-gradient(90deg, var(--accent-blue) 0 var(--fill, 100%), rgba(255, 255, 255, 0.12) var(--fill, 100%) 100%);
+    border-radius: 4px;
     outline: none;
     cursor: pointer;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
   }
+  .timeline-slider:focus-visible { outline: 2px solid #93c5fd; outline-offset: 6px; }
 
   .timeline-slider::-moz-range-thumb {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: linear-gradient(145deg, #60a5fa, var(--accent-blue));
-    border: 3px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 0 0 1px var(--gold-dim), 0 4px 14px rgba(59, 130, 246, 0.45);
+    background: #f8fafc;
+    border: 4px solid var(--accent-blue);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
     cursor: grab;
   }
 
@@ -1624,9 +1620,9 @@
     appearance: none;
     width: 18px; height: 18px;
     border-radius: 50%;
-    background: linear-gradient(145deg, #60a5fa, var(--accent-blue));
-    border: 3px solid rgba(255,255,255,0.95);
-    box-shadow: 0 0 0 1px var(--gold-dim), 0 4px 14px rgba(59,130,246,0.45);
+    background: #f8fafc;
+    border: 4px solid var(--accent-blue);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
     cursor: grab;
     transition: transform 0.15s;
   }
@@ -1636,34 +1632,28 @@
   }
 
   .timeline-year {
-    font-size: 22px;
-    font-weight: 700;
-    font-family: 'JetBrains Mono', monospace;
+    font-size: 19px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
     white-space: nowrap;
-    text-align: center;
-    background: linear-gradient(92deg, #7dd3fc 0%, var(--accent-blue) 38%, #a78bfa 72%, #eab308 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.25));
+    color: var(--text-primary);
+    line-height: 1.2;
   }
 
   .timeline-era {
     font-size: 11px;
     color: var(--text-muted);
-    text-align: center;
     white-space: nowrap;
   }
 
   /* ── Popup Styles ── */
   .leaflet-popup-content-wrapper {
-    background: linear-gradient(165deg, #1e293b 0%, #0f172a 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 14px !important;
-    box-shadow:
-      0 24px 50px rgba(0, 0, 0, 0.55),
-      0 0 0 1px rgba(59, 130, 246, 0.12),
-      0 0 40px rgba(99, 102, 241, 0.06) !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--surface-border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--surface-shadow) !important;
     color: var(--text-primary) !important;
     padding: 0 !important;
   }
@@ -1816,14 +1806,24 @@
   }
 
   .leaflet-popup-tip {
-    background: #0f172a !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--surface-border) !important;
+    box-shadow: none !important;
   }
+  .leaflet-container a.leaflet-popup-close-button {
+    top: 8px !important;
+    right: 8px !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 6px;
+    font: 18px/22px 'Inter', sans-serif !important;
+    color: var(--text-muted) !important;
+  }
+  .leaflet-container a.leaflet-popup-close-button:hover { background: var(--bg-hover); color: var(--text-primary) !important; }
 
   .popup-header {
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--border);
+    padding: 14px 40px 12px 16px;
+    border-bottom: 1px solid var(--surface-border);
     display: flex;
     align-items: center;
     gap: 10px;
@@ -1839,8 +1839,9 @@
   }
 
   .popup-title {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
+    line-height: 1.3;
   }
 
   .popup-subtitle {
@@ -1856,12 +1857,31 @@
   .popup-stat {
     display: flex;
     justify-content: space-between;
-    padding: 6px 0;
+    align-items: baseline;
+    gap: 16px;
+    padding: 7px 0;
     font-size: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   }
+  .popup-stat:last-child { border-bottom: none; }
 
-  .popup-stat-label { color: var(--text-secondary); }
-  .popup-stat-value { font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .popup-stat-label { color: var(--text-muted); flex-shrink: 0; }
+  .popup-stat-value { font-weight: 500; color: var(--text-primary); text-align: right; font-size: 12px; line-height: 1.4; }
+  /* Long values (typology, sources) sit under their label instead of squeezing beside it. */
+  .popup-stat--stack { flex-direction: column; align-items: stretch; gap: 3px; }
+  .popup-stat--stack .popup-stat-value { text-align: left; font-weight: 400; color: var(--text-secondary); line-height: 1.5; }
+
+  /* Name on hover for map points */
+  .leaflet-tooltip.atlas-tip {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    color: var(--text-primary);
+    font: 500 12px/1.3 'Inter', sans-serif;
+    padding: 4px 8px;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+  .leaflet-tooltip-top.atlas-tip::before { border-top-color: var(--surface-border); }
 
   .popup-tags {
     display: flex;
@@ -1872,10 +1892,10 @@
 
   .popup-tag {
     font-size: 10px;
-    padding: 3px 8px;
+    padding: 2px 8px;
     border-radius: 20px;
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--surface-border);
     color: var(--text-secondary);
     font-weight: 500;
   }
@@ -1886,21 +1906,36 @@
     bottom: calc(var(--timeline-h) + 12px);
     left: 50%;
     transform: translateX(-50%);
-    background: linear-gradient(165deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
-    backdrop-filter: blur(28px) saturate(1.2);
-    -webkit-backdrop-filter: blur(28px) saturate(1.2);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 10px 14px 14px 18px;
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius);
+    padding: 10px 12px 14px 16px;
     z-index: 950;
     display: none;
     min-width: 460px;
     max-width: min(92vw, 620px);
-    box-shadow:
-      0 24px 60px rgba(0, 0, 0, 0.55),
-      0 0 0 1px rgba(99, 102, 241, 0.15),
-      0 0 80px rgba(59, 130, 246, 0.08);
+    box-shadow: var(--surface-shadow);
   }
+
+  /* Small fold/unfold button for floating cards */
+  .panel-fold-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+  }
+  .panel-fold-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .panel-fold-btn:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+  .panel-fold-btn i { transition: transform 0.2s ease; transform: rotate(180deg); }
 
   .correlation-panel.show { display: block; }
   .correlation-head {
@@ -1911,12 +1946,15 @@
   }
   .correlation-head .correlation-title { margin-bottom: 0; }
   .correlation-body { margin-top: 10px; }
-  .correlation-panel--collapsed { min-width: 0; padding-bottom: 10px; }
-  .correlation-panel--collapsed .correlation-body { display: none; }
-  .correlation-panel--collapsed #correlationCollapseBtn i { transform: none; }
+  .correlation-panel--collapsed,
+  .correlation-panel--tucked { min-width: 0; padding-bottom: 10px; }
+  .correlation-panel--collapsed .correlation-body,
+  .correlation-panel--tucked .correlation-body { display: none; }
+  .correlation-panel--collapsed #correlationCollapseBtn i,
+  .correlation-panel--tucked #correlationCollapseBtn i { transform: none; }
 
   .correlation-blurb {
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.45;
     color: var(--text-muted);
     margin: 0 0 10px;
@@ -1924,81 +1962,48 @@
   }
 
   .correlation-title {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    font-size: 12px;
+    font-weight: 600;
     margin-bottom: 12px;
     display: flex;
     align-items: center;
     gap: 8px;
-    background: linear-gradient(90deg, #94a3b8, #e2e8f0, #a5b4fc);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--text-primary);
   }
+  .correlation-title i { color: var(--text-muted); }
 
   .correlation-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    gap: 8px;
   }
 
   .corr-item {
     text-align: center;
-    padding: 8px 8px;
-    background: linear-gradient(160deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    padding: 10px 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    border: 1px solid var(--surface-border);
+    transition: border-color 0.2s ease;
   }
 
-  .corr-item:hover {
-    transform: translateY(-2px);
-    border-color: rgba(99, 102, 241, 0.25);
-  }
-
-  .corr-item--high {
-    box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  }
-
-  .corr-item--mid {
-    box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  }
-
-  .corr-item--low {
-    box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  }
+  .corr-item:hover { border-color: rgba(255, 255, 255, 0.16); }
 
   .corr-value {
     font-size: 18px;
-    font-weight: 800;
-    font-family: 'JetBrains Mono', monospace;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
   }
 
-  .corr-item--high .corr-value {
-    color: #34d399;
-    text-shadow: 0 0 24px rgba(16, 185, 129, 0.35);
-  }
-
-  .corr-item--mid .corr-value {
-    color: #60a5fa;
-    text-shadow: 0 0 24px rgba(59, 130, 246, 0.3);
-  }
-
-  .corr-item--low .corr-value {
-    color: #fbbf24;
-    text-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
-  }
+  .corr-item--high .corr-value { color: #34d399; }
+  .corr-item--mid .corr-value { color: #60a5fa; }
+  .corr-item--low .corr-value { color: #fbbf24; }
 
   .corr-label {
-    font-size: 10px;
-    color: var(--text-muted);
-    margin-top: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 4px;
     line-height: 1.35;
   }
 
@@ -2026,80 +2031,174 @@
     right: 12px;
     transition: right 0.3s ease;
     z-index: 950;
-    min-width: 200px;
-    max-width: min(320px, 42vw);
-    box-shadow:
-      0 20px 56px rgba(0, 0, 0, 0.5),
-      0 0 0 1px rgba(59, 130, 246, 0.1),
-      0 0 32px rgba(99, 102, 241, 0.06);
+    width: 248px;
+    max-width: calc(100vw - 24px);
   }
 
   .map-legend.stats-open { right: calc(var(--stats-w) + 12px); }
 
   .map-legend-card {
-    background: linear-gradient(165deg, rgba(26, 36, 54, 0.96) 0%, rgba(12, 18, 30, 0.98) 100%);
-    backdrop-filter: blur(28px) saturate(1.2);
-    -webkit-backdrop-filter: blur(28px) saturate(1.2);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 14px;
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius);
+    box-shadow: var(--surface-shadow);
     overflow: hidden;
   }
 
   .map-legend-toolbar {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 10px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(8, 12, 22, 0.5);
+    padding: 9px 10px 9px 12px;
+    border: none;
+    border-bottom: 1px solid var(--surface-border);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
   }
+  .map-legend-toolbar:hover { background: rgba(255, 255, 255, 0.03); }
+  .map-legend-toolbar:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: -2px; }
 
   .map-legend-toolbar-title {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.9px;
-    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
   }
+  .map-legend-toolbar-title i { color: var(--text-muted); font-size: 12px; }
 
   .map-legend-collapse-btn {
-    border: none;
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text-secondary);
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    cursor: pointer;
+    color: var(--text-muted);
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: var(--transition);
-  }
-
-  .map-legend-collapse-btn:hover {
-    background: rgba(59, 130, 246, 0.18);
-    color: var(--text-primary);
+    font-size: 11px;
   }
 
   .map-legend-body {
-    padding: 12px 16px 14px;
-    max-height: min(34vh, 300px);
+    padding: 10px 12px 12px;
+    max-height: min(42vh, 380px);
     overflow-y: auto;
   }
 
-  .map-legend--collapsed .map-legend-body {
-    display: none;
-  }
-
-  .map-legend--collapsed {
-    min-width: auto;
-  }
+  .map-legend--collapsed .map-legend-body,
+  .map-legend--yield .map-legend-body,
+  .map-legend--tucked .map-legend-body { display: none; }
+  .map-legend--yield, .map-legend--tucked { width: auto; }
+  .map-legend--yield .map-legend-toolbar,
+  .map-legend--tucked .map-legend-toolbar { border-bottom: none; }
+  .map-legend--collapsed { width: auto; }
+  .map-legend--collapsed .map-legend-toolbar { border-bottom: none; }
 
   /* Legend grows upward: chevron points down to fold it, up to open it. */
   .map-legend-collapse-btn i { transition: transform 0.2s ease; transform: rotate(180deg); }
-  .map-legend--collapsed .map-legend-collapse-btn i {
-    transform: none;
+  .map-legend--collapsed .map-legend-collapse-btn i,
+  .map-legend--yield .map-legend-collapse-btn i,
+  .map-legend--tucked .map-legend-collapse-btn i { transform: none; }
+
+  /* Visual key swatches: each mimics the mark it explains. */
+  .legend-key { display: grid; gap: 7px; }
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.3;
+  }
+  .lg-sw {
+    flex-shrink: 0;
+    width: 18px;
+    height: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lg-sw--wash {
+    border-radius: 5px;
+    background: linear-gradient(110deg, rgba(56, 189, 248, 0.5), rgba(167, 139, 250, 0.5) 55%, rgba(244, 114, 182, 0.45));
+  }
+  .lg-sw--point::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #60a5fa;
+    box-shadow: 0 0 0 1.25px #f8fafc;
+  }
+  .lg-sw--gold::before { background: #c9a227; box-shadow: 0 0 0 1.25px #1f2937; }
+  .lg-sw--cluster {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #64748b;
+    background: rgba(12, 17, 28, 0.92);
+    color: var(--text-primary);
+    font-size: 9px;
+    font-weight: 600;
+  }
+  .lg-sw--terr {
+    border-radius: 3px;
+    border: 1.5px dashed var(--c);
+    background: color-mix(in srgb, var(--c) 32%, transparent);
+  }
+  .lg-sw--sm { width: 12px; height: 10px; }
+  .legend-domains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: -2px 0 0 28px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .legend-domain { display: inline-flex; align-items: center; gap: 5px; }
+
+  .legend-section {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--surface-border);
+  }
+  .legend-title-year { color: var(--text-secondary); font-weight: 500; text-transform: none; letter-spacing: 0; margin-left: 4px; }
+  .legend-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
+  .legend-link {
+    width: calc(100% + 12px);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 6px;
+    margin: 0 -6px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font: 12px/1.3 'Inter', sans-serif;
+    text-align: left;
+    cursor: pointer;
+  }
+  .legend-link:hover, .legend-link:focus-visible { background: var(--bg-hover); color: var(--text-primary); outline: none; }
+  .legend-link .lg-sw { width: 12px; height: 10px; }
+  .legend-link-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .legend-empty { font-size: 11px; color: var(--text-muted); margin-top: 4px; line-height: 1.45; }
+  .legend-inline-link {
+    border: none;
+    background: none;
+    padding: 0;
+    color: var(--accent-cyan);
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .legend-item--territory-error {
@@ -2108,6 +2207,7 @@
     gap: 8px;
   }
 
+  .legend-item--territory-error { font-size: 11px; color: var(--text-muted); line-height: 1.45; }
   .territory-error-icon {
     flex-shrink: 0;
     width: 18px;
@@ -2125,12 +2225,12 @@
   }
 
   .legend-note--compact {
-    font-size: 10px;
+    font-size: 11px;
     color: var(--text-muted);
     line-height: 1.45;
-    margin: 6px 0 0;
-    padding-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin: 10px 0 0;
+    padding-top: 9px;
+    border-top: 1px solid var(--surface-border);
   }
 
   .layer-item--script .layer-item-main {
@@ -2245,12 +2345,10 @@
   }
 
   .legend-dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
     flex-shrink: 0;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(0, 0, 0, 0.25);
   }
 
   /* ── Loading Spinner ── */
@@ -2364,14 +2462,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at 35% 30%, rgba(30, 41, 59, 0.96), rgba(10, 14, 23, 0.96));
+    background: rgba(12, 17, 28, 0.92);
     border: 2px solid var(--cluster-ring, #64748b);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cluster-ring, #64748b) 22%, transparent), 0 6px 18px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cluster-ring, #64748b) 16%, transparent), 0 3px 10px rgba(0, 0, 0, 0.4);
     color: var(--text-primary);
     font-family: 'JetBrains Mono', monospace;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 11px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
     transition: transform 0.15s ease;
   }
   .atlas-cluster:hover { transform: scale(1.08); }
@@ -2460,10 +2557,12 @@
     max-height: calc(100vh - var(--topbar-h) - 24px);
     overflow-y: auto;
     padding: 6px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--surface-border);
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--surface-shadow);
     z-index: 2100;
     display: none;
   }
@@ -2668,8 +2767,10 @@
     .timeline-era { display: none; }
     .timeline-label--minor,
     .timeline-label--mid { display: none; }
-    .map-legend { left: 12px; max-width: none; min-width: 0; }
-    .map-legend.map-legend--collapsed { left: auto; }
+    .map-legend { left: 12px; width: auto; }
+    .map-legend.map-legend--collapsed,
+    .map-legend.map-legend--yield,
+    .map-legend.map-legend--tucked { left: auto; }
     .map-legend.stats-open { right: 12px; }
     body.atlas-sidebar-open .map-legend,
     body.atlas-stats-open .map-legend,
@@ -2811,19 +2912,19 @@
     <summary class="sidebar-section-title"><i class="fas fa-monument"></i> Historical territories<i class="fas fa-chevron-down section-chevron" aria-hidden="true"></i></summary>
     <p class="sidebar-note">Shading follows the timeline (ca. 50k BCE to present). Illustrative extents, not survey boundaries. Click a shaded area for details.</p>
     <div class="layer-item" data-territory-domain="history" onclick="toggleTerritoryDomain('history', this)">
-      <div class="layer-color" style="background:#0ea5e9"></div>
+      <div class="layer-color layer-color--terr" style="--c:#0ea5e9"></div>
       <span class="layer-name">History</span>
       <span class="layer-count">empires</span>
       <div class="layer-toggle"></div>
     </div>
     <div class="layer-item" data-territory-domain="archaeology" onclick="toggleTerritoryDomain('archaeology', this)">
-      <div class="layer-color" style="background:#f59e0b"></div>
+      <div class="layer-color layer-color--terr" style="--c:#f59e0b"></div>
       <span class="layer-name">Archaeology</span>
       <span class="layer-count">cultures</span>
       <div class="layer-toggle"></div>
     </div>
     <div class="layer-item" data-territory-domain="linguistic" onclick="toggleTerritoryDomain('linguistic', this)">
-      <div class="layer-color" style="background:#a855f7"></div>
+      <div class="layer-color layer-color--terr" style="--c:#a855f7"></div>
       <span class="layer-name">Linguistic</span>
       <span class="layer-count">areas</span>
       <div class="layer-toggle"></div>
@@ -2882,7 +2983,7 @@
 <div class="correlation-panel" id="correlationPanel">
   <div class="correlation-head">
     <div class="correlation-title"><i class="fas fa-link"></i> Language–culture bridges</div>
-    <button type="button" class="map-legend-collapse-btn" id="correlationCollapseBtn" onclick="toggleCorrelationCollapse()" aria-expanded="true" aria-controls="correlationBody" title="Collapse or expand"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
+    <button type="button" class="panel-fold-btn" id="correlationCollapseBtn" onclick="toggleCorrelationCollapse()" aria-expanded="true" aria-controls="correlationBody" title="Collapse or expand"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
   </div>
   <div class="correlation-body" id="correlationBody">
     <p class="correlation-blurb">Illustrative co-occurrence scores from curated pairs, not statistical inference on census data.</p>
@@ -4327,6 +4428,7 @@ function setTimelineSliderToYear(y, skipUpdate) {
   const el = document.getElementById('timelineSlider');
   if (el) {
     el.value = String(Math.round(yearToT(y) * TIMELINE_SLIDER_MAX));
+    atlasSyncTimelineFill();
   }
   if (!skipUpdate && typeof updateTimeline === 'function') {
     updateTimeline(y);
@@ -4337,6 +4439,14 @@ function setTimelineSliderToYear(y, skipUpdate) {
 function updateTimelineFromSlider() {
   const y = getAtlasTimelineYear();
   updateTimeline(y);
+}
+
+/** Paints the slider track up to the thumb. */
+function atlasSyncTimelineFill() {
+  const el = document.getElementById('timelineSlider');
+  if (!el) return;
+  const pct = (parseFloat(el.value) / parseFloat(el.max || TIMELINE_SLIDER_MAX)) * 100;
+  el.style.setProperty('--fill', (Number.isFinite(pct) ? pct : 100).toFixed(2) + '%');
 }
 
 window.getAtlasTimelineYear = getAtlasTimelineYear;
@@ -4542,7 +4652,7 @@ const AtlasViewControl = L.Control.extend({
 function atlasClusterIcon(kind) {
   return function (cluster) {
     const n = cluster.getChildCount();
-    const size = n < 10 ? 30 : n < 50 ? 36 : 42;
+    const size = n < 10 ? 28 : n < 50 ? 32 : 38;
     return L.divIcon({
       html: '<span>' + n + '</span>',
       className: 'atlas-cluster atlas-cluster--' + kind,
@@ -4583,6 +4693,9 @@ function initMap() {
   try {
     window.atlasMap = map;
   } catch (e) {}
+  // Point markers get their own pane above territory shapes (400) and place labels (450),
+  // so a dot is always clickable even when it sits inside a shaded extent.
+  map.createPane('atlasPoints').style.zIndex = 460;
 
   L.control.zoom({ position: 'topright' }).addTo(map);
   new AtlasViewControl().addTo(map);
@@ -4845,7 +4958,7 @@ function setBaseMap(key) {
   if (def.labels) {
     if (!map.getPane('atlasLabels')) {
       const pane = map.createPane('atlasLabels');
-      pane.style.zIndex = 450; // above washes (349/350) + territories (400), below markers (600)
+      pane.style.zIndex = 450; // above washes (349/350) + territories (400), below points (460) and markers (600)
       pane.style.pointerEvents = 'none';
     }
     currentLabelTile = L.tileLayer(def.labels, {
@@ -4874,16 +4987,57 @@ function setBaseMap(key) {
 //  LAYER BUILDING
 // ═══════════════════════════════════════════════════════════════
 
-function createCircleMarker(lat, lng, color, radius, popupContent, opacity) {
-  const marker = L.circleMarker([lat, lng], {
+/** Point size from a speaker/follower count (millions): log scale, 4px (tiny) to ~11px (huge). */
+function atlasPointRadius(millions) {
+  return Math.round((4 + Math.log10(1 + Math.max(0, millions || 0)) * 2.2) * 10) / 10;
+}
+
+/** Solid dot with a thin light outline: reads on dark, light and colored washes alike. */
+function atlasPointStyle(opacity) {
+  const o = opacity != null ? opacity : markerOpacity;
+  return { opacity: Math.min(1, o + 0.05), fillOpacity: o };
+}
+
+/** The point whose details are open in the side panel (drawn with a thicker ring). */
+let atlasSelectedPoint = null;
+
+function atlasPointWeight(marker, hover) {
+  if (marker === atlasSelectedPoint) return 3;
+  return hover ? 2.5 : 1.25;
+}
+
+function atlasSelectPoint(marker) {
+  const prev = atlasSelectedPoint;
+  atlasSelectedPoint = marker || null;
+  if (prev && prev !== marker) prev.setStyle({ weight: atlasPointWeight(prev, false) });
+  if (marker) {
+    marker.setStyle({ weight: atlasPointWeight(marker, false) });
+    if (marker._map) marker.bringToFront();
+  }
+}
+
+/** Language or culture point. Hover shows its name; click opens the detail panel (wired by the caller). */
+function createCircleMarker(lat, lng, color, radius, opacity, name) {
+  const marker = L.circleMarker([lat, lng], Object.assign({
+    pane: 'atlasPoints',
     radius: radius,
     fillColor: color,
-    color: color,
-    weight: 2,
-    opacity: opacity || markerOpacity,
-    fillOpacity: (opacity || markerOpacity) * 0.6
+    color: '#f8fafc',
+    weight: 1.25
+  }, atlasPointStyle(opacity)));
+  if (name) {
+    marker.bindTooltip(name, { direction: 'top', offset: L.point(0, -radius - 2), className: 'atlas-tip', opacity: 1 });
+  }
+  marker.on('mouseover', function () {
+    marker.setStyle({ weight: atlasPointWeight(marker, true) });
+    marker.bringToFront();
   });
-  marker.bindPopup(popupContent, { maxWidth: 320 });
+  marker.on('mouseout', function () {
+    marker.setStyle({ weight: atlasPointWeight(marker, false) });
+  });
+  marker.on('click', function () {
+    atlasSelectPoint(marker);
+  });
   return marker;
 }
 
@@ -4921,36 +5075,8 @@ function buildLayers() {
   Object.entries(LANGUAGE_FAMILIES).forEach(([family, data]) => {
     languageMarkers[family] = [];
     data.regions.forEach(r => {
-      const size = Math.max(6, Math.min(20, Math.sqrt(speakersToNum(r.speakers)) * 1.5));
-      const ling = data.linguistics;
-      const typLine = ling
-        ? `<div class="popup-stat"><span class="popup-stat-label">Typology</span><span class="popup-stat-value">${ling.typology}</span></div>`
-        : '';
-      const isoLine = r.iso
-        ? `<div class="popup-stat"><span class="popup-stat-label">ISO 639-3</span><span class="popup-stat-value">${r.iso}</span></div>`
-        : '';
-      const popup = `
-        <div class="popup-header">
-          <div class="popup-icon" style="background:${data.color}22;color:${data.color}">
-            <i class="fas ${data.icon}"></i>
-          </div>
-          <div>
-            <div class="popup-title">${r.name}</div>
-            <div class="popup-subtitle">${family} → ${r.branch}</div>
-          </div>
-        </div>
-        <div class="popup-body">
-          <div class="popup-stat"><span class="popup-stat-label">Total Speakers</span><span class="popup-stat-value">${r.speakers}</span></div>
-          <div class="popup-stat"><span class="popup-stat-label">Countries</span><span class="popup-stat-value">${r.countries}</span></div>
-          <div class="popup-stat"><span class="popup-stat-label">Writing System</span><span class="popup-stat-value">${r.script}</span></div>
-          ${isoLine}
-          ${typLine}
-          <div class="popup-stat"><span class="popup-stat-label">Family Origin</span><span class="popup-stat-value">${data.origin}</span></div>
-          <div class="popup-tags">
-            ${data.branches.map(b => `<span class="popup-tag">${b}</span>`).join('')}
-          </div>
-        </div>`;
-      const marker = createCircleMarker(r.lat, r.lng, data.color, size, popup);
+      const size = atlasPointRadius(speakersToNum(r.speakers));
+      const marker = createCircleMarker(r.lat, r.lng, data.color, size, null, r.name);
       marker._familyKey = family;
       marker._type = 'language';
       marker._data = r;
@@ -4966,28 +5092,8 @@ function buildLayers() {
   Object.entries(CULTURES).forEach(([cKey, data]) => {
     cultureMarkers[cKey] = [];
     data.centers.forEach(c => {
-      const size = Math.max(7, Math.min(18, Math.sqrt(speakersToNum(c.followers)) * 1.2 + 4));
-      const popup = `
-        <div class="popup-header">
-          <div class="popup-icon" style="background:${data.color}22;color:${data.color}">
-            <i class="fas ${data.icon}"></i>
-          </div>
-          <div>
-            <div class="popup-title">${c.name}</div>
-            <div class="popup-subtitle">${cKey} — ${c.denom}</div>
-          </div>
-        </div>
-        <div class="popup-body">
-          <div class="popup-stat"><span class="popup-stat-label">Local reach (summary)</span><span class="popup-stat-value">${c.followers}</span></div>
-          <div class="popup-stat"><span class="popup-stat-label">Current / branch</span><span class="popup-stat-value">${c.denom}</span></div>
-          <div class="popup-stat"><span class="popup-stat-label">Global reach (summary)</span><span class="popup-stat-value">${data.followers}</span></div>
-          <div class="popup-stat"><span class="popup-stat-label">Emergence (conventional)</span><span class="popup-stat-value">${data.founded}</span></div>
-          <div class="popup-stat"><span class="popup-stat-label">Classical / high registers</span><span class="popup-stat-value">${data.holyLang.join(', ')}</span></div>
-          <div class="popup-tags">
-            ${data.denominations.slice(0,5).map(d => `<span class="popup-tag">${d}</span>`).join('')}
-          </div>
-        </div>`;
-      const marker = createCircleMarker(c.lat, c.lng, data.color, size, popup);
+      const size = atlasPointRadius(speakersToNum(c.followers)) + 0.5;
+      const marker = createCircleMarker(c.lat, c.lng, data.color, size, null, c.name);
       marker._cultureKey = cKey;
       marker._type = 'culture';
       marker._data = c;
@@ -5676,8 +5782,15 @@ function setMapLegendCollapsedUI(collapsed) {
   const el = document.getElementById('mapLegend');
   if (!el) return;
   el.classList.toggle('map-legend--collapsed', collapsed);
-  const btn = el.querySelector('.map-legend-collapse-btn');
-  if (btn) btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  atlasSyncLegendAria(el);
+}
+
+/** aria-expanded reflects whether the legend body is actually showing. */
+function atlasSyncLegendAria(el) {
+  const btn = el && el.querySelector('.map-legend-toolbar');
+  if (!btn) return;
+  const folded = ['map-legend--collapsed', 'map-legend--yield', 'map-legend--tucked'].some(function (c) { return el.classList.contains(c); });
+  btn.setAttribute('aria-expanded', folded ? 'false' : 'true');
 }
 
 function persistMapLegendCollapsed(collapsed) {
@@ -5689,6 +5802,13 @@ function persistMapLegendCollapsed(collapsed) {
 
 function toggleMapLegendCollapse() {
   const el = document.getElementById('mapLegend');
+  if (el && (el.classList.contains('map-legend--yield') || el.classList.contains('map-legend--tucked'))) {
+    // Folded for an open popup or detail panel: a click brings it back open.
+    el.classList.remove('map-legend--yield', 'map-legend--tucked');
+    el.dataset.peek = '1';
+    persistMapLegendCollapsed(false);
+    return;
+  }
   const collapsed = el && el.classList.contains('map-legend--collapsed');
   persistMapLegendCollapsed(!collapsed);
 }
@@ -5789,6 +5909,7 @@ function showStats(item, parentData, type) {
           ${lectGlott}
           <div class="stat-row"><span class="stat-label">Family Origin</span><span class="stat-value stat-value--human">${family.origin}</span></div>
           <div class="stat-row"><span class="stat-label">Proto-family date (indicative)</span><span class="stat-value stat-value--human">${formatTimelineYearLabel(family.originYear)}</span></div>
+          ${family.branches && family.branches.length ? `<div class="stat-row stat-row--stack"><span class="stat-label">Branches</span><div class="popup-tags">${family.branches.map(b => `<span class="popup-tag">${escapeRefHtml(b)}</span>`).join('')}</div></div>` : ''}
         </div>
       </div>
       ` + myNotesCard + `
@@ -5946,15 +6067,27 @@ const CORRELATION_COLLAPSE_KEY = 'atlasBridgesCollapsed';
 function toggleCorrelationCollapse(force) {
   const panel = document.getElementById('correlationPanel');
   if (!panel) return;
+  if (force === undefined && panel.classList.contains('correlation-panel--tucked')) {
+    // Folded for the detail panel: a click opens it again until that panel closes.
+    panel.classList.remove('correlation-panel--tucked');
+    panel.dataset.peek = '1';
+    force = false;
+  }
   const collapsed = force === undefined ? !panel.classList.contains('correlation-panel--collapsed') : !!force;
   panel.classList.toggle('correlation-panel--collapsed', collapsed);
-  const btn = document.getElementById('correlationCollapseBtn');
-  if (btn) btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  atlasSyncCorrelationAria(panel);
   if (force === undefined) {
     try {
       localStorage.setItem(CORRELATION_COLLAPSE_KEY, collapsed ? '1' : '0');
     } catch (e) {}
   }
+}
+
+function atlasSyncCorrelationAria(panel) {
+  const btn = document.getElementById('correlationCollapseBtn');
+  if (!btn || !panel) return;
+  const folded = panel.classList.contains('correlation-panel--collapsed') || panel.classList.contains('correlation-panel--tucked');
+  btn.setAttribute('aria-expanded', folded ? 'false' : 'true');
 }
 
 function buildCorrelations() {
@@ -5980,55 +6113,80 @@ function buildCorrelations() {
 //  LEGEND
 // ═══════════════════════════════════════════════════════════════
 
+function atlasLegendRow(swatch, text) {
+  return '<div class="legend-row">' + swatch + '<span>' + text + '</span></div>';
+}
+
 function buildLegend() {
   const legend = document.getElementById('mapLegend');
   if (!legend) return;
   const statsOpen = legend.classList.contains('stats-open');
+  const yielding = legend.classList.contains('map-legend--yield');
+  const tucked = legend.classList.contains('map-legend--tucked');
   const collapsed = getMapLegendCollapsed();
 
-  let bodyHtml = '';
-  if (currentMode === 'language') {
-    bodyHtml +=
-      '<p class="legend-note" style="font-size:11px;color:var(--text-secondary);line-height:1.5;margin:0 0 10px 0">Washes show broad family reach; points are lect markers. <strong>Color key:</strong> <em>Language families</em> in the left panel — writing samples under <em>Writing systems</em>.</p>';
-  } else if (currentMode === 'culture') {
-    bodyHtml +=
-      '<p class="legend-note" style="font-size:11px;color:var(--text-secondary);line-height:1.5;margin:0 0 10px 0">Washes: heartlands &amp; long-run spread; points are anchor sites. <strong>Color key:</strong> <em>World cultures</em> in the left panel. Wash strength tracks the timeline vs. each tradition&rsquo;s conventional founding.</p>';
-  } else {
-    bodyHtml +=
-      '<p class="legend-note" style="font-size:11px;color:var(--text-secondary);line-height:1.5;margin:0 0 10px 0">Compare mode shows both language and culture layers. Use the sidebar lists for the full color legend; samples for major scripts are under <em>Writing systems</em>.</p>';
-  }
+  // 1. A visual key: what each kind of mark on the map means.
+  const reach = currentMode === 'language' ? 'Family reach, tinted by family'
+    : currentMode === 'culture' ? 'Tradition heartland and spread'
+    : 'Family or tradition reach';
+  const point = currentMode === 'language' ? 'Language (bigger = more speakers)'
+    : currentMode === 'culture' ? 'Culture anchor site'
+    : 'Language or culture site';
+  let key =
+    atlasLegendRow('<span class="lg-sw lg-sw--wash" aria-hidden="true"></span>', reach) +
+    atlasLegendRow('<span class="lg-sw lg-sw--point" aria-hidden="true"></span>', point) +
+    atlasLegendRow('<span class="lg-sw lg-sw--cluster" aria-hidden="true">4</span>', 'Group of places, click to zoom in');
 
-  if (typeof TemporalTerritories !== 'undefined' && typeof TemporalTerritories.getLegendHtml === 'function') {
-    const terrHtml = TemporalTerritories.getLegendHtml();
-    if (terrHtml) {
-      if (bodyHtml) bodyHtml += '<div style="height:8px"></div>';
-      bodyHtml += terrHtml;
-    }
+  const terrReady = typeof TemporalTerritories !== 'undefined' && TemporalTerritories.isLoaded && TemporalTerritories.isLoaded();
+  if (terrReady && TemporalTerritories.DOMAIN_COLORS) {
+    const dc = TemporalTerritories.DOMAIN_COLORS;
+    key += '<div class="legend-row legend-row--domains"><span class="lg-sw lg-sw--terr" style="--c:' + dc.history.fill + '" aria-hidden="true"></span><span>Historical extent:</span></div>' +
+      '<div class="legend-domains">' +
+      [['history', 'Empires and states'], ['archaeology', 'Archaeology'], ['linguistic', 'Language areas']].map(function (d) {
+        return '<span class="legend-domain"><span class="lg-sw lg-sw--terr lg-sw--sm" style="--c:' + dc[d[0]].fill + '" aria-hidden="true"></span>' + d[1] + '</span>';
+      }).join('') +
+      '</div>';
   }
-
   if (typeof UnescoHeritage !== 'undefined' && UnescoHeritage.isVisible && UnescoHeritage.isVisible()) {
-    if (bodyHtml) bodyHtml += '<div style="height:8px"></div>';
-    bodyHtml +=
-      '<div class="legend-title">UNESCO World Heritage</div>' +
-      '<div class="legend-item"><div class="legend-dot" style="background:#c9a227"></div>Site anchors (clustered)</div>' +
-      '<div class="legend-note" style="font-size:10px;color:var(--text-muted);margin-top:4px;line-height:1.45">Wikidata list ids and coordinates (not official boundaries). Links open whc.unesco.org.</div>';
+    key += atlasLegendRow('<span class="lg-sw lg-sw--point lg-sw--gold" aria-hidden="true"></span>', 'UNESCO World Heritage site');
+  }
+
+  let bodyHtml = '<div class="legend-key">' + key + '</div>';
+
+  // 2. Which historical extents are drawn for the current year (click one to zoom).
+  if (typeof TemporalTerritories !== 'undefined' && typeof TemporalTerritories.getLegendHtml === 'function') {
+    const terrHtml = TemporalTerritories.getLegendHtml(6);
+    if (terrHtml) bodyHtml += '<div class="legend-section">' + terrHtml + '</div>';
   }
 
   bodyHtml +=
-    '<p class="legend-note legend-note--compact">Shaded extents are illustrative teaching aids; cite primary scholarship for boundary work.</p>';
+    '<p class="legend-note legend-note--compact">Shapes are simplified teaching aids, not exact borders. <button type="button" class="legend-inline-link" onclick="toggleMethodology(true)">How this map is made</button></p>';
 
-  legend.className = ('map-legend' + (statsOpen ? ' stats-open' : '') + (collapsed ? ' map-legend--collapsed' : '')).trim();
+  legend.className = 'map-legend' + (statsOpen ? ' stats-open' : '') + (collapsed ? ' map-legend--collapsed' : '') + (yielding ? ' map-legend--yield' : '') + (tucked ? ' map-legend--tucked' : '');
   legend.innerHTML =
     '<div class="map-legend-card">' +
-    '<div class="map-legend-toolbar">' +
-    '<span class="map-legend-toolbar-title">Map legend</span>' +
-    '<button type="button" class="map-legend-collapse-btn" aria-expanded="' +
-    (collapsed ? 'false' : 'true') +
-    '" title="Collapse or expand" onclick="toggleMapLegendCollapse()"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>' +
-    '</div>' +
+    '<button type="button" class="map-legend-toolbar" aria-expanded="' + (collapsed || yielding || tucked ? 'false' : 'true') +
+    '" title="Show or hide the legend" onclick="toggleMapLegendCollapse()">' +
+    '<span class="map-legend-toolbar-title"><i class="fas fa-circle-info" aria-hidden="true"></i>Legend</span>' +
+    '<span class="map-legend-collapse-btn" aria-hidden="true"><i class="fas fa-chevron-up"></i></span>' +
+    '</button>' +
     '<div class="map-legend-body">' +
     bodyHtml +
     '</div></div>';
+
+  if (!legend.dataset.wired) {
+    legend.dataset.wired = '1';
+    if (typeof map !== 'undefined' && map) {
+      map.on('popupopen', function () { legend.classList.add('map-legend--yield'); atlasSyncLegendAria(legend); });
+      map.on('popupclose', function () { legend.classList.remove('map-legend--yield'); atlasSyncLegendAria(legend); });
+    }
+    legend.addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-terr-id]');
+      if (btn && typeof TemporalTerritories !== 'undefined' && TemporalTerritories.flyToTerritory) {
+        TemporalTerritories.flyToTerritory(btn.getAttribute('data-terr-id'));
+      }
+    });
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -6105,6 +6263,7 @@ function updateTimeline(year) {
 
   yearEl.textContent = formatTimelineYearLabel(year);
   eraEl.textContent = getTimelineEraLabel(year);
+  atlasSyncTimelineFill();
 
   // Filter markers by approximate founding/origin date (cluster membership + sidebar toggles)
   allMarkers.forEach(m => {
@@ -6239,6 +6398,7 @@ function atlasGeolocate() {
       const lng = pos.coords.longitude;
       if (!atlasGeoMarker) {
         atlasGeoMarker = L.circleMarker([lat, lng], {
+          pane: 'atlasPoints',
           radius: 8,
           fillColor: '#22d3ee',
           color: '#fff',
@@ -7050,9 +7210,32 @@ function handleSearchClick(result) {
 
   if (result.data && result.data.lat) {
     map.flyTo([result.data.lat, result.data.lng], 6, { duration: 1.2 });
-    if (result.family) showStats(result.data, result.family, 'language');
-    if (result.culture) showStats(result.data, result.culture, 'culture');
+    // Results reach here as JSON copies (they are serialized into onclick), so look up
+    // the live objects: the detail panel matches families and cultures by identity.
+    const hit = atlasResolveSearchPoint(result);
+    if (hit) {
+      showStats(hit.item, hit.parent, hit.type);
+      atlasSelectPoint(hit.marker);
+    }
   }
+}
+
+/** Finds the live point, its parent family/culture and its marker for a lect or culture-site search result. */
+function atlasResolveSearchPoint(result) {
+  const d = result.data;
+  const same = function (x) { return x.name === d.name && x.lat === d.lat && x.lng === d.lng; };
+  const groups = result.family ? LANGUAGE_FAMILIES : result.culture ? CULTURES : null;
+  if (!groups) return null;
+  const type = result.family ? 'language' : 'culture';
+  for (const key of Object.keys(groups)) {
+    const list = type === 'language' ? groups[key].regions : groups[key].centers;
+    const item = list && list.find(same);
+    if (item) {
+      const marker = allMarkers.find(function (m) { return m._data === item; }) || null;
+      return { item: item, parent: groups[key], type: type, marker: marker };
+    }
+  }
+  return null;
 }
 
 function toggleMethodology(show) {
@@ -7254,7 +7437,20 @@ function atlasSyncPanelState() {
   const bStats = document.getElementById('btnStats');
   if (bStats) bStats.classList.toggle('active', statsOpen);
   const legend = document.getElementById('mapLegend');
-  if (legend) legend.classList.toggle('stats-open', statsOpen);
+  if (legend) {
+    legend.classList.toggle('stats-open', statsOpen);
+    // The legend folds down while the detail panel is open (the map is narrower then),
+    // unless the user opens it again; that choice lasts until the panel closes.
+    if (!statsOpen) delete legend.dataset.peek;
+    legend.classList.toggle('map-legend--tucked', statsOpen && !legend.dataset.peek);
+    atlasSyncLegendAria(legend);
+  }
+  const corr = document.getElementById('correlationPanel');
+  if (corr) {
+    if (!statsOpen) delete corr.dataset.peek;
+    corr.classList.toggle('correlation-panel--tucked', statsOpen && !corr.dataset.peek);
+    atlasSyncCorrelationAria(corr);
+  }
   if (typeof L !== 'undefined' && L.Popup) {
     const narrow = atlasIsNarrow();
     const sideW = sideOpen && !narrow && sb ? sb.offsetWidth : 0;
@@ -7300,6 +7496,7 @@ function toggleStats() {
   }
   sp.classList.add('collapsed');
   atlasSyncPanelState();
+  atlasSelectPoint(null);
   atlasLastSelection = null;
   syncAtlasURLToQueryImmediate();
 }
@@ -7386,7 +7583,7 @@ function toggleFullscreen() {
 
 function setMarkerOpacity(val) {
   markerOpacity = val;
-  allMarkers.forEach(m => m.setStyle({ opacity: val, fillOpacity: val * 0.6 }));
+  allMarkers.forEach(m => m.setStyle(atlasPointStyle(val)));
   if (typeof UnescoHeritage !== 'undefined' && typeof UnescoHeritage.setMarkerOpacity === 'function') {
     UnescoHeritage.setMarkerOpacity(val);
   }

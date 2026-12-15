@@ -13,11 +13,12 @@
     linguistic: { fill: '#a855f7', stroke: '#e9d5ff' }
   };
 
-  /** Per-domain fill caps, stroke: softer edges, tint-specific glows via terr-poly--* in CSS */
+  /** Per-domain fill caps and a thin dashed outline: these are schematic extents, so they
+   *  should read as soft overlays rather than hard borders. */
   const TERR_SHADE = {
-    history: { fillCap: 0.52, fillMult: 1.32, weight: 1.45, strokeOp: 0.78 },
-    archaeology: { fillCap: 0.5, fillMult: 1.28, weight: 1.55, strokeOp: 0.82 },
-    linguistic: { fillCap: 0.48, fillMult: 1.3, weight: 1.4, strokeOp: 0.76 }
+    history: { fillCap: 0.42, fillMult: 1.3, weight: 1, strokeOp: 0.5 },
+    archaeology: { fillCap: 0.42, fillMult: 1.28, weight: 1, strokeOp: 0.5 },
+    linguistic: { fillCap: 0.4, fillMult: 1.3, weight: 1, strokeOp: 0.45 }
   };
 
   const HIDDEN = {
@@ -153,7 +154,7 @@
       escapeHtml(p.description || '') +
       '</p>' +
       buildSymbolismBlock(p) +
-      '<div class="popup-stat" style="margin-top:10px"><span class="popup-stat-label">Sources</span><span class="popup-stat-value" style="white-space:normal">' +
+      '<div class="popup-stat popup-stat--stack" style="margin-top:6px"><span class="popup-stat-label">Sources</span><span class="popup-stat-value">' +
       escapeHtml(p.sources || '—') +
       '</span></div>' +
       buildPopupHistoryLinks(p) +
@@ -290,6 +291,7 @@
           color: col.stroke,
           weight: spec.weight,
           opacity: spec.strokeOp,
+          dashArray: '4 4',
           fillOpacity: fillOp,
           lineJoin: 'round',
           lineCap: 'round'
@@ -441,8 +443,8 @@
     maxItems = maxItems || 14;
     if (loadState === 'pending') {
       return (
-        '<div class="legend-title">Territories</div>' +
-        '<div class="legend-item" style="font-size:11px;color:var(--text-muted)">Loading extents…</div>'
+        '<div class="legend-title">Historical extents</div>' +
+        '<div class="legend-empty">Loading…</div>'
       );
     }
     if (loadError) {
@@ -453,37 +455,29 @@
           '<a href="http://127.0.0.1:8766/" target="_blank" rel="noopener" style="color:var(--accent-cyan)">http://127.0.0.1:8766/</a>.'
         : 'the territory data could not be loaded (' + escapeHtml(loadError) + '). Try reloading the page.';
       return (
-        '<div class="legend-title">Territories</div>' +
-        '<div class="legend-item legend-item--territory-error" style="font-size:11px;color:var(--text-muted);line-height:1.45">' +
+        '<div class="legend-title">Historical extents</div>' +
+        '<div class="legend-item legend-item--territory-error">' +
         '<span class="territory-error-icon" aria-hidden="true">!</span><span><strong>Extents unavailable</strong>: ' +
         why +
         '</span></div>'
       );
     }
     const active = getActiveSummaries(currentYear);
+    const title = '<div class="legend-title">Historical extents <span class="legend-title-year">' + formatYear(currentYear) + '</span></div>';
     if (!active.length) {
-      return (
-        '<div class="legend-title">Territories (' + formatYear(currentYear) + ')</div>' +
-        '<div class="legend-item" style="font-size:11px;color:var(--text-muted)">No shaded extents for this year.</div>'
-      );
+      return title + '<div class="legend-empty">None shown for this year.</div>';
     }
-    let html =
-      '<div class="legend-title">Territories (' + formatYear(currentYear) + ')</div>';
-    const slice = active.slice(0, maxItems);
-    slice.forEach(function (item) {
+    let html = title + '<ul class="legend-list">';
+    active.slice(0, maxItems).forEach(function (item) {
       const col = (DOMAIN_COLORS[item.domain] || DOMAIN_COLORS.history).fill;
       html +=
-        '<div class="legend-item"><div class="legend-dot" style="background:' +
-        col +
-        '"></div>' +
-        escapeHtml(item.name) +
-        '</div>';
+        '<li><button type="button" class="legend-link" data-terr-id="' + escapeHtml(item.id) + '" title="Zoom to ' + escapeHtml(item.name) + '">' +
+        '<span class="lg-sw lg-sw--terr" style="--c:' + col + '"></span>' +
+        '<span class="legend-link-text">' + escapeHtml(item.name) + '</span></button></li>';
     });
+    html += '</ul>';
     if (active.length > maxItems) {
-      html +=
-        '<div class="legend-item" style="font-size:11px;color:var(--text-muted)">+ ' +
-        (active.length - maxItems) +
-        ' more (click map for details)</div>';
+      html += '<div class="legend-empty">+ ' + (active.length - maxItems) + ' more. Click the map to see what covers a spot.</div>';
     }
     return html;
   }

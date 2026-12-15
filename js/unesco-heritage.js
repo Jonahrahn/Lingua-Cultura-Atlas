@@ -64,6 +64,8 @@
 
   function makeMarkerStyle() {
     return {
+      // Shares the main atlas point pane when it exists, so sites stay clickable above shaded extents.
+      pane: mapInstance && mapInstance.getPane('atlasPoints') ? 'atlasPoints' : 'overlayPane',
       radius: 5,
       fillColor: GOLD,
       color: '#0a0e17',
