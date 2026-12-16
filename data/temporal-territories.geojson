@@ -12,12 +12,12 @@
         "domain": "history",
         "startYear": -221,
         "endYear": -206,
-        "description": "Very coarse box over the Qin core and conquered Chinese states. Illustrative only.",
+        "description": "Rough outline of the Qin state after it conquered the other Chinese states in 221 BCE. The dynasty lasted only 15 years.",
         "sources": "Cambridge History of China; standard chronology (approximate extent).",
         "wikipedia": "https://en.wikipedia.org/wiki/Qin_dynasty",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Flag_map_of_the_Qing_dynasty_%281820%29.svg/330px-Flag_map_of_the_Qing_dynasty_%281820%29.svg.png",
-        "imageCaption": "Flag map of the Qing dynasty (1820).svg (Wikimedia).",
-        "symbolism": "Monuments, regalia, or map imagery paired with the extent for teaching; see description and sources for nuance."
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Terracotta_Army%2C_View_of_Pit_1.jpg/330px-Terracotta_Army%2C_View_of_Pit_1.jpg",
+        "imageCaption": "Terracotta Army, Pit 1, from the tomb of the first Qin emperor (Wikimedia Commons).",
+        "symbolism": "The first emperor standardized writing, coins, weights and measures across China, and was buried with an army of life-size clay soldiers."
       },
       "geometry": {
         "type": "Polygon",

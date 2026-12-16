@@ -169,10 +169,17 @@
     const col = (DOMAIN_COLORS[domain] || DOMAIN_COLORS.history).fill;
     const label =
       domain === 'history'
-        ? 'Political / imperial (schematic)'
+        ? 'State or empire'
         : domain === 'archaeology'
-          ? 'Archaeological horizon'
-          : 'Linguistic area';
+          ? 'Archaeological culture'
+          : 'Language area';
+    // How much to trust the shape depends on the kind of evidence behind it.
+    const certainty =
+      domain === 'history'
+        ? 'Documented in written sources. Borders are simplified.'
+        : domain === 'archaeology'
+          ? 'Known from excavated sites. Dates and edges are estimates.'
+          : 'Reconstructed from language evidence. Dates are debated.';
     const headIcon = domain === 'archaeology' ? 'fa-monument' : domain === 'linguistic' ? 'fa-comments' : 'fa-landmark';
     return (
       '<div class="popup-header">' +
@@ -196,8 +203,8 @@
       ' – ' +
       formatYear(p.endYear) +
       '</span></div>' +
-      '<div class="popup-stat"><span class="popup-stat-label">Domain</span><span class="popup-stat-value">' +
-      escapeHtml(domain) +
+      '<div class="popup-stat popup-stat--stack territory-certainty"><span class="popup-stat-label">How sure is this?</span><span class="popup-stat-value">' +
+      certainty +
       '</span></div>' +
       '<p class="territory-popup-desc">' +
       escapeHtml(p.description || '') +
@@ -505,7 +512,7 @@
     maxItems = maxItems || 14;
     if (loadState === 'pending') {
       return (
-        '<div class="legend-title">Historical extents</div>' +
+        '<div class="legend-title">Historical regions</div>' +
         '<div class="legend-empty">Loading…</div>'
       );
     }
@@ -517,15 +524,15 @@
           '<a href="http://127.0.0.1:8766/" target="_blank" rel="noopener" style="color:var(--accent-cyan)">http://127.0.0.1:8766/</a>.'
         : 'the territory data could not be loaded (' + escapeHtml(loadError) + '). Try reloading the page.';
       return (
-        '<div class="legend-title">Historical extents</div>' +
+        '<div class="legend-title">Historical regions</div>' +
         '<div class="legend-item legend-item--territory-error">' +
-        '<span class="territory-error-icon" aria-hidden="true">!</span><span><strong>Extents unavailable</strong>: ' +
+        '<span class="territory-error-icon" aria-hidden="true">!</span><span><strong>Historical regions unavailable</strong>: ' +
         why +
         '</span></div>'
       );
     }
     const active = getActiveSummaries(currentYear);
-    const title = '<div class="legend-title">Historical extents <span class="legend-title-year">' + formatYear(currentYear) + '</span></div>';
+    const title = '<div class="legend-title">Historical regions <span class="legend-title-year">' + formatYear(currentYear) + '</span></div>';
     if (!active.length) {
       return title + '<div class="legend-empty">None shown for this year.</div>';
     }
@@ -568,7 +575,7 @@
           territoryId: p.id,
           name: p.name,
           timeSpan: timeSpan,
-          detail: dom + ' · temporal extent',
+          detail: dom + ' · historical region',
           color: col,
           icon: 'fa-map-location-dot'
         });
