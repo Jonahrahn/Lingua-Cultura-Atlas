@@ -178,7 +178,7 @@ function atlasRenderCompareStripHtml() {
     );
   };
   return (
-    '<div class="detail-card compare-two-summary" data-key="compare" data-open="1"><div class="detail-card-header"><div class="detail-card-icon" style="background:#6366f122;color:#6366f1"><i class="fas fa-code-compare"></i></div><div><div class="detail-card-title">Compare (two lects)</div><div class="detail-card-subtitle">Saved in this browser</div></div></div><div class="detail-card-body"><div class="compare-strip">' +
+    '<div class="detail-card compare-two-summary" data-key="compare" data-open="1"><div class="detail-card-header"><div class="detail-card-icon" style="background:#6366f122;color:#6366f1"><i class="fas fa-code-compare"></i></div><div><div class="detail-card-title">Compare two languages</div><div class="detail-card-subtitle">Saved in this browser</div></div></div><div class="detail-card-body"><div class="compare-strip">' +
     cell(c.a) +
     cell(c.b) +
     '</div><button type="button" class="ling-copy-btn" onclick="atlasCompareClear()">Clear compare</button></div></div>'
@@ -187,7 +187,7 @@ function atlasRenderCompareStripHtml() {
 
 function atlasCompareAddFromOpenLect() {
   if (typeof AtlasFeatures === 'undefined' || !atlasLastSelection || atlasLastSelection.type !== 'language') {
-    showAtlasToast('Open a language lect in the detail panel first');
+    showAtlasToast('Open a language first, then add it to Compare');
     return;
   }
   const c = AtlasFeatures.getCompare();
@@ -202,7 +202,7 @@ function atlasCompareAddFromOpenLect() {
   } else {
     AtlasFeatures.setCompareSlot('a', fk, it);
     AtlasFeatures.setCompareSlot('b', null, null);
-    showAtlasToast('Replaced slot A; B cleared. Add a second lect for side-by-side.');
+    showAtlasToast('Replaced slot A; B cleared. Add a second language to compare.');
   }
   showStats(it, atlasLastSelection.family, 'language');
 }
@@ -397,7 +397,7 @@ function handleSearch(query) {
       if (r.glottocode && m(r.glottocode)) {
         results.push({
           name: r.name + ' · ' + r.glottocode,
-          detail: family + ' · Glottolog lect ID',
+          detail: family + ' · Glottolog ID',
           color: data.color,
           icon: data.icon,
           type: 'language',
@@ -408,7 +408,7 @@ function handleSearch(query) {
       if (r.script && m(r.script)) {
         results.push({
           name: r.name + ' — ' + r.script,
-          detail: family + ' · lect writing system / orthography',
+          detail: family + ' · writing system',
           color: data.color,
           icon: 'fa-pen-nib',
           type: 'language',
@@ -959,7 +959,7 @@ function toggleJourney(show) {
   if (btn) btn.classList.toggle('active', on);
 }
 
-function showAtlasToast(msg) {
+function showAtlasToast(msg, ms) {
   const el = document.getElementById('atlasToast');
   if (!el) return;
   el.textContent = msg;
@@ -967,7 +967,7 @@ function showAtlasToast(msg) {
   clearTimeout(window._atlasToastT);
   window._atlasToastT = setTimeout(function () {
     el.classList.remove('show');
-  }, 2200);
+  }, ms || 2200);
 }
 
 function copyAtlasViewNow() {

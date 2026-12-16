@@ -1083,4 +1083,12 @@ function setMode(mode) {
   applyMode();
   scheduleAtlasURLSync();
   refreshMapViewChip();
+  if (mode === 'compare') {
+    let seen = false;
+    try { seen = localStorage.getItem('atlasCompareHintSeen') === '1'; } catch (e) {}
+    if (!seen) {
+      showAtlasToast('Compare shows languages and cultures together. The bridges card lists which ones tend to go hand in hand.', 6000);
+      try { localStorage.setItem('atlasCompareHintSeen', '1'); } catch (e) {}
+    }
+  }
 }

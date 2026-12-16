@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0a0f1a">
-<meta name="description" content="Interactive atlas of language families, world cultures, and historical territories—with citations and time control.">
-<title>Lingua Cultura Atlas — Lexicon, Culture &amp; Historical Extent</title>
+<meta name="description" content="An interactive map of how the world's languages and cultures spread over 50,000 years, with historical regions, guided tours and citations.">
+<title>Lingua Cultura Atlas · Languages and cultures across 50,000 years</title>
 <link rel="preconnect" href="https://unpkg.com" crossorigin />
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
@@ -45,18 +45,18 @@
     <div class="logo-icon"><i class="fas fa-globe-americas"></i></div>
     <div class="logo-text">
       <span class="logo-title">Lingua Cultura Atlas</span>
-      <span class="logo-tagline">Lexicon · Culture · History</span>
+      <span class="logo-tagline">Languages &amp; cultures through time</span>
     </div>
   </div>
 
   <div class="mode-tabs" role="group" aria-label="Map mode">
-    <button type="button" class="mode-tab active" data-mode="language" onclick="setMode('language')" title="Language families and lects">
+    <button type="button" class="mode-tab active" data-mode="language" onclick="setMode('language')" title="Where each language family and its languages are spoken">
       <i class="fas fa-language"></i><span class="mode-tab-label">Languages</span>
     </button>
-    <button type="button" class="mode-tab" data-mode="culture" onclick="setMode('culture')" title="World cultures and anchor sites">
+    <button type="button" class="mode-tab" data-mode="culture" onclick="setMode('culture')" title="Major cultures and religions, with key places">
       <i class="fas fa-masks-theater"></i><span class="mode-tab-label">Cultures</span>
     </button>
-    <button type="button" class="mode-tab" data-mode="compare" onclick="setMode('compare')" title="Both layers, with language–culture bridges">
+    <button type="button" class="mode-tab" data-mode="compare" onclick="setMode('compare')" title="Languages and cultures together, with notes on how they connect">
       <i class="fas fa-code-compare"></i><span class="mode-tab-label">Compare</span>
     </button>
   </div>
@@ -157,7 +157,7 @@
 
   <details class="sidebar-section" id="territoryLayers" open>
     <summary class="sidebar-section-title"><i class="fas fa-monument"></i> Historical territories<i class="fas fa-chevron-down section-chevron" aria-hidden="true"></i></summary>
-    <p class="sidebar-note">Shading follows the timeline (ca. 50k BCE to present). Illustrative extents, not survey boundaries. Click a shaded area for details.</p>
+    <p class="sidebar-note">Shading follows the timeline (ca. 50k BCE to present). Shapes are approximate, not exact borders. Click a shaded area for details.</p>
     <div class="layer-item" data-territory-domain="history" onclick="toggleTerritoryDomain('history', this)">
       <div class="layer-color layer-color--terr" style="--c:#0ea5e9"></div>
       <span class="layer-name">History</span>
@@ -260,6 +260,11 @@
 </div>
 
 <!-- Timeline -->
+<!-- One line of historical context for the current year -->
+<aside class="year-note" id="atlasYearNote" aria-label="What was happening at this time">
+  <i class="fas fa-landmark-dome" aria-hidden="true"></i><span id="atlasYearNoteText"></span>
+</aside>
+
 <div class="timeline-container">
   <button type="button" class="timeline-play" id="timelinePlay" onclick="toggleTimeline()" aria-label="Play timeline" title="Play through time">
     <i class="fas fa-play"></i>
@@ -372,13 +377,13 @@
       <tr><td><kbd class="atlas-kbd">?</kbd></td><td>Open this sheet</td></tr>
       <tr><td><kbd class="atlas-kbd">G</kbd></td><td>Glossary of linguistic terms</td></tr>
       <tr><td><kbd class="atlas-kbd">Esc</kbd></td><td>Close search / overlays</td></tr>
-      <tr><td><kbd class="atlas-kbd">R</kbd></td><td>Random lect or culture anchor — flies the map &amp; opens detail</td></tr>
+      <tr><td><kbd class="atlas-kbd">R</kbd></td><td>Random language or culture place: flies there and opens its details</td></tr>
       <tr><td><kbd class="atlas-kbd">J</kbd></td><td>Open Atlas Journeys (guided tours with year + view)</td></tr>
       <tr><td><kbd class="atlas-kbd">U</kbd></td><td>Toggle UNESCO World Heritage markers</td></tr>
       <tr><td><kbd class="atlas-kbd">Alt</kbd> + <kbd class="atlas-kbd">←</kbd> <kbd class="atlas-kbd">→</kbd></td><td>Step timeline (hold Shift for larger steps)</td></tr>
       <tr><td colspan="2" style="font-size:11px;color:var(--text-muted);padding-top:8px">Click empty map (not a marker) for <strong>Field notebook</strong>: territories active this year, nearest lect markers, nearest culture anchors.</td></tr>
     </table>
-    <p style="font-size:11px;color:var(--text-muted);margin-top:16px;line-height:1.5">Share links include year, map position, and (when a detail card is open) the selected lect or place — paste into notes or chat to reopen the same view.</p>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:16px;line-height:1.5">Share links include year, map position, and (when a detail card is open) the selected language or place — paste into notes or chat to reopen the same view.</p>
   </div>
 </div>
 

@@ -42,7 +42,7 @@ function buildLectCitation(item, familyName, family) {
   const parts = [item.name];
   if (item.iso) parts.push('ISO 639-3 ' + item.iso);
   parts.push(familyName);
-  if (item.glottocode) parts.push('Glottolog lect ' + item.glottocode);
+  if (item.glottocode) parts.push('Glottolog ' + item.glottocode);
   if (family.linguistics && family.linguistics.glottocode) {
     parts.push('family ' + family.linguistics.glottocode);
   }
@@ -70,7 +70,7 @@ function buildAtlasMarkdownLanguage(sel) {
     lines.push('- **Family script inventory:** ' + family.scripts.join(', '));
   }
   if (item.iso) lines.push('- **ISO 639-3:** `' + item.iso + '`');
-  if (item.glottocode) lines.push('- **Glottolog (lect):** `' + item.glottocode + '`');
+  if (item.glottocode) lines.push('- **Glottolog:** `' + item.glottocode + '`');
   lines.push('- **Family origin:** ' + family.origin);
   lines.push('');
   if (L) {
@@ -514,7 +514,7 @@ function atlasRenderRecentList() {
   if (!el) return;
   const list = AtlasFeatures.getRecentPlaces();
   if (!list.length) {
-    el.innerHTML = '<p class="atlas-recent-empty">Open a lect or culture place to list it here.</p>';
+    el.innerHTML = '<p class="atlas-recent-empty">Open a language or culture place to list it here.</p>';
     return;
   }
   el.innerHTML = list
@@ -919,7 +919,7 @@ function buildLegend() {
   const terrReady = typeof TemporalTerritories !== 'undefined' && TemporalTerritories.isLoaded && TemporalTerritories.isLoaded();
   if (terrReady && TemporalTerritories.DOMAIN_COLORS) {
     const dc = TemporalTerritories.DOMAIN_COLORS;
-    key += '<div class="legend-row legend-row--domains"><span class="lg-sw lg-sw--terr" style="--c:' + dc.history.fill + '" aria-hidden="true"></span><span>Historical extent:</span></div>' +
+    key += '<div class="legend-row legend-row--domains"><span class="lg-sw lg-sw--terr" style="--c:' + dc.history.fill + '" aria-hidden="true"></span><span>Historical regions:</span></div>' +
       '<div class="legend-domains">' +
       [['history', 'Empires and states'], ['archaeology', 'Archaeology'], ['linguistic', 'Language areas']].map(function (d) {
         return '<span class="legend-domain"><span class="lg-sw lg-sw--terr lg-sw--sm" style="--c:' + dc[d[0]].fill + '" aria-hidden="true"></span>' + d[1] + '</span>';

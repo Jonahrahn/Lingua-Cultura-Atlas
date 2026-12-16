@@ -111,11 +111,11 @@
       html += '</ul>';
     } else {
       html +=
-        '<div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">No temporal territory polygon here for this year.</div>';
+        '<div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">No historical region covers this spot in this year.</div>';
     }
 
     html +=
-      '<div style="font-size:11px;font-weight:600;color:var(--text-secondary);margin:10px 0 4px">Nearest lect markers</div><ul style="margin:0;padding-left:18px;font-size:12px;line-height:1.45">';
+      '<div style="font-size:11px;font-weight:600;color:var(--text-secondary);margin:10px 0 4px">Nearest languages</div><ul style="margin:0;padding-left:18px;font-size:12px;line-height:1.45">';
     lects.forEach(function (x) {
       html +=
         '<li>' +
@@ -129,7 +129,7 @@
     html += '</ul>';
 
     html +=
-      '<div style="font-size:11px;font-weight:600;color:var(--text-secondary);margin:10px 0 4px">Nearest culture anchors</div><ul style="margin:0;padding-left:18px;font-size:12px;line-height:1.45">';
+      '<div style="font-size:11px;font-weight:600;color:var(--text-secondary);margin:10px 0 4px">Nearest culture places</div><ul style="margin:0;padding-left:18px;font-size:12px;line-height:1.45">';
     places.forEach(function (x) {
       html +=
         '<li>' +
@@ -143,7 +143,7 @@
     html += '</ul>';
 
     html +=
-      '<p style="font-size:10px;color:var(--text-muted);margin-top:10px;line-height:1.4">Great-circle distances to markers. Polygons are illustrative.</p></div>';
+      '<p style="font-size:10px;color:var(--text-muted);margin-top:10px;line-height:1.4">Straight-line distances to each marker. Shapes are approximate.</p></div>';
     return html;
   }
 
