@@ -176,18 +176,23 @@
     openNotebookAt(e.latlng.lat, e.latlng.lng);
   }
 
+  // A shared tour link opens the tour at its stop. An unknown tour id falls back
+  // to the first tour, so the panel never shows an empty step.
   function applyFromQueryParam(jid, st) {
     const j = journeys.find(function (x) {
       return x.id === jid;
     });
-    if (!j || !j.steps || !j.steps.length) return;
-    currentJourneyId = jid;
-    stepIndex = Math.max(0, Math.min(parseInt(st, 10) || 0, j.steps.length - 1));
-    const sel = document.getElementById('journeySelect');
-    if (sel) sel.value = jid;
-    renderJourneyStep();
-    applyStep();
-    notifyJourneyChange();
+    if (!j || !j.steps || !j.steps.length) {
+      if (journeys.length) {
+        currentJourneyId = journeys[0].id;
+        stepIndex = 0;
+        const sel = document.getElementById('journeySelect');
+        if (sel) sel.value = currentJourneyId;
+        renderJourneyStep();
+      }
+      return;
+    }
+    openJourneyWithStep(jid, st, true);
   }
 
   function searchJourneys(qq) {

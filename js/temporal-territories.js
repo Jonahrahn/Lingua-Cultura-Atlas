@@ -21,13 +21,62 @@
     linguistic: { fillCap: 0.4, fillMult: 1.3, weight: 1, strokeOp: 0.45 }
   };
 
+  // fill/stroke false (not just opacity 0): an invisible SVG path with a fill still
+  // catches clicks, which opened popups for extents not drawn in the current year.
   const HIDDEN = {
+    fill: false,
+    stroke: false,
     fillOpacity: 0,
     opacity: 0,
     weight: 0,
     color: '#000',
     fillColor: '#000'
   };
+
+  /** Most extents in the data are plain lat/lng boxes. Drawn as-is they read as rendering
+   *  glitches, so each box is drawn (and hit-tested) as a rounded zone of the same size. */
+  function boxOfRing(ring) {
+    if (!ring || ring.length < 4 || ring.length > 5) return null;
+    const xs = ring.map(function (pt) { return pt[0]; });
+    const ys = ring.map(function (pt) { return pt[1]; });
+    const x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+    const y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    const isBox = ring.every(function (pt) {
+      return (pt[0] === x0 || pt[0] === x1) && (pt[1] === y0 || pt[1] === y1);
+    });
+    return isBox && x1 > x0 && y1 > y0 ? [x0, y0, x1, y1] : null;
+  }
+
+  function roundedZone(box, grow) {
+    const a = ((box[2] - box[0]) / 2) * (1 + grow);
+    const b = ((box[3] - box[1]) / 2) * (1 + grow);
+    const cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2;
+    const n = 3.4; // superellipse exponent: 2 = ellipse, higher = squarer
+    const steps = 72;
+    const out = [];
+    for (let i = 0; i < steps; i++) {
+      const t = (i / steps) * Math.PI * 2;
+      const c = Math.cos(t), sn = Math.sin(t);
+      out.push([
+        Math.round((cx + a * Math.sign(c) * Math.pow(Math.abs(c), 2 / n)) * 1e4) / 1e4,
+        Math.round((cy + b * Math.sign(sn) * Math.pow(Math.abs(sn), 2 / n)) * 1e4) / 1e4
+      ]);
+    }
+    out.push(out[0].slice());
+    return [out];
+  }
+
+  function softenBoxGeometry(geom) {
+    if (!geom || !geom.coordinates) return geom;
+    const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : null;
+    if (!polys || !polys.length) return geom;
+    const boxes = polys.map(function (poly) { return poly.length === 1 ? boxOfRing(poly[0]) : null; });
+    if (boxes.some(function (bx) { return !bx; })) return geom;
+    if (boxes.length === 1) return { type: 'Polygon', coordinates: roundedZone(boxes[0], 0) };
+    // Several touching boxes: grow each a little so the rounded parts overlap instead of
+    // leaving a seam (the layer fills with the nonzero rule, so overlaps are not holes).
+    return { type: 'MultiPolygon', coordinates: boxes.map(function (bx) { return roundedZone(bx, 0.06); }) };
+  }
 
   let mapInstance = null;
   let geoLayer = null;
@@ -285,20 +334,24 @@
         const spec = TERR_SHADE[domain];
         const fillBase = baseFillOpacity * regionOpacityMultiplier;
         const fillOp = Math.min(spec.fillCap, fillBase * spec.fillMult);
-        layer.setStyle({
-          className: 'terr-poly-path terr-poly--' + domain,
+        layer._terrStyle = {
+          fill: true,
+          stroke: true,
           fillColor: col.fill,
           color: col.stroke,
           weight: spec.weight,
           opacity: spec.strokeOp,
           dashArray: '4 4',
           fillOpacity: fillOp,
+          fillRule: 'nonzero',
           lineJoin: 'round',
           lineCap: 'round'
-        });
+        };
+        layer.setStyle(layer._terrStyle);
         layer._terrArea = featureArea(feature);
         layers.push(layer);
       } else {
+        layer._terrStyle = null;
         layer.setStyle(HIDDEN);
       }
     });
@@ -363,6 +416,14 @@
           maxHeight: 480
         });
         layer._terrArea = featureArea(feature);
+        // Hover firms up the outline so it is clear the zone can be clicked.
+        layer.on('mouseover', function () {
+          if (!layer._terrStyle) return;
+          layer.setStyle({ weight: 2, opacity: 0.9, dashArray: null, fillOpacity: Math.min(0.5, layer._terrStyle.fillOpacity + 0.08) });
+        });
+        layer.on('mouseout', function () {
+          if (layer._terrStyle) layer.setStyle(layer._terrStyle);
+        });
       }
     }).addTo(map);
 
@@ -383,7 +444,8 @@
         // Add features one at a time: a single malformed geometry used to make
         // L.GeoJSON throw and silently drop every territory on the map.
         const good = [];
-        (data && data.features ? data.features : []).forEach(function (f) {
+        (data && data.features ? data.features : []).forEach(function (raw) {
+          const f = raw && raw.geometry ? Object.assign({}, raw, { geometry: softenBoxGeometry(raw.geometry) }) : raw;
           try {
             geoLayer.addData(f);
             good.push(f);

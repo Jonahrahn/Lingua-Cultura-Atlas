@@ -11,8 +11,43 @@
     bookmarks: 'atlasBookmarks',
     notes: 'atlasLectNote:',
     compare: 'atlasCompareLects',
+    recent: 'atlasRecentPlaces',
     theme: 'atlasHighContrast'
   };
+
+  // Stored lists can be edited by hand or by an older version: read them defensively.
+  function readList(key, keep, max) {
+    var v;
+    try {
+      v = JSON.parse(localStorage.getItem(key) || '[]');
+    } catch (e) {
+      return [];
+    }
+    if (!Array.isArray(v)) return [];
+    return v.filter(keep).slice(0, max);
+  }
+
+  function isPlainObject(x) {
+    return !!x && typeof x === 'object' && !Array.isArray(x);
+  }
+
+  function isRecent(x) {
+    return isPlainObject(x) && typeof x.kind === 'string' && typeof x.name === 'string';
+  }
+
+  function isHistoryItem(x) {
+    return typeof x === 'string' && x.length >= 2 && x.length <= MAX_QUERY;
+  }
+
+  function isBookmark(x) {
+    return isPlainObject(x) && typeof x.label === 'string';
+  }
+
+  function isCompareSlot(x) {
+    return isPlainObject(x) && typeof x.name === 'string' && typeof x.familyKey === 'string';
+  }
+
+  var MAX_QUERY = 80;
 
   var DEFAULT_FILTERS = { lang: true, cult: true, script: true, territory: true, unesco: true, meta: true, other: true };
 
@@ -101,12 +136,7 @@
 
   function pushRecentPlace(entry) {
     if (!entry || !entry.kind) return;
-    var list = [];
-    try {
-      list = JSON.parse(localStorage.getItem(LS.recent) || '[]');
-    } catch (e) {
-      list = [];
-    }
+    var list = getRecentPlaces();
     var k = entry.kind + '|' + (entry.familyKey || entry.cultureKey || '') + '|' + (entry.name || '');
     list = list.filter(function (x) {
       if (!x) return true;
@@ -121,22 +151,14 @@
   }
 
   function getRecentPlaces() {
-    try {
-      return JSON.parse(localStorage.getItem(LS.recent) || '[]');
-    } catch (e) {
-      return [];
-    }
+    return readList(LS.recent, isRecent, 8);
   }
 
   function pushSearchHistory(q) {
     if (!q || String(q).trim().length < 2) return;
     var t = String(q).trim();
-    var list = [];
-    try {
-      list = JSON.parse(localStorage.getItem(LS.history) || '[]');
-    } catch (e) {
-      list = [];
-    }
+    if (t.length > MAX_QUERY) return;
+    var list = getSearchHistory();
     list = list.filter(function (x) {
       return x !== t;
     });
@@ -148,11 +170,7 @@
   }
 
   function getSearchHistory() {
-    try {
-      return JSON.parse(localStorage.getItem(LS.history) || '[]');
-    } catch (e) {
-      return [];
-    }
+    return readList(LS.history, isHistoryItem, 12);
   }
 
   function noteKey(familyKey, lect) {
@@ -176,11 +194,14 @@
   }
 
   function getCompare() {
+    var v = null;
     try {
-      return JSON.parse(localStorage.getItem(LS.compare) || 'null') || { a: null, b: null };
+      v = JSON.parse(localStorage.getItem(LS.compare) || 'null');
     } catch (e) {
-      return { a: null, b: null };
+      v = null;
     }
+    if (!isPlainObject(v)) v = {};
+    return { a: isCompareSlot(v.a) ? v.a : null, b: isCompareSlot(v.b) ? v.b : null };
   }
 
   function setCompareSlot(slot, familyKey, item) {
@@ -211,11 +232,7 @@
   }
 
   function getBookmarks() {
-    try {
-      return JSON.parse(localStorage.getItem(LS.bookmarks) || '[]');
-    } catch (e) {
-      return [];
-    }
+    return readList(LS.bookmarks, isBookmark, 24);
   }
 
   function saveBookmark(label) {
@@ -225,7 +242,7 @@
       typeof global.getAtlasTimelineYear === 'function' ? global.getAtlasTimelineYear() : 2025;
     var c = theMap.getCenter();
     var z = theMap.getZoom();
-    var mode = global.currentMode || 'language';
+    var mode = typeof global.atlasGetMode === 'function' ? global.atlasGetMode() : 'language';
     var entry = {
       id: Date.now(),
       label: String(label).slice(0, 80),
@@ -254,16 +271,30 @@
     } catch (e) {}
   }
 
+  // Only follow links back into this site; a stored "javascript:" or foreign URL is ignored.
+  function sameSiteHref(h) {
+    if (!h || !global.location) return null;
+    try {
+      var u = new URL(String(h), global.location.href);
+      if ((u.protocol === 'https:' || u.protocol === 'http:') && u.origin === global.location.origin) return u.href;
+    } catch (e) {}
+    return null;
+  }
+
   function loadBookmark(b) {
     if (!b) return;
     var theMap = global.atlasMap || global.map;
-    if (b.href && global.location) {
-      try {
-        global.location.href = b.href;
-        return;
-      } catch (e) {}
+    var href = sameSiteHref(b.href);
+    if (href) {
+      global.location.href = href;
+      return;
     }
     if (!theMap) return;
+    var lat = Number(b.lat), lng = Number(b.lng), z = Number(b.z), year = Number(b.year);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    if (!Number.isFinite(z)) z = 4;
+    z = Math.min(Math.max(z, theMap.getMinZoom() || 0), theMap.getMaxZoom() || 14);
+    b = { lat: lat, lng: lng, z: z, year: Number.isFinite(year) ? year : 2025, mode: b.mode };
     if (typeof global.setTimelineSliderToYear === 'function') {
       global.setTimelineSliderToYear(b.year, false);
     } else {
@@ -273,7 +304,7 @@
         if (global.updateTimeline) global.updateTimeline(b.year);
       }
     }
-    if (global.setMode) global.setMode(b.mode || 'language');
+    if (global.setMode) global.setMode(b.mode === 'culture' || b.mode === 'compare' ? b.mode : 'language');
     theMap.setView([b.lat, b.lng], b.z || 4, { animation: true });
   }
 
