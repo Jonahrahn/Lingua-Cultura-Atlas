@@ -3126,3 +3126,4 @@ html.atlas-embed .year-note { top: 56px; }
   body.atlas-tour-open .map-legend,
   body.atlas-tour-open .year-note { display: none; }
 }
+.detail-card-text { font-size: 13px; line-height: 1.55; color: var(--text-secondary); margin: 2px 0 4px; }

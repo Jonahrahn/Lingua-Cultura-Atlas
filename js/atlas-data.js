@@ -673,6 +673,8 @@ const LANGUAGE_FAMILIES = {
     color: '#c084fc', icon: 'fa-puzzle-piece',
     speakers: '~1.2M', branches: ['Basque', 'Ainu', 'Burushaski', 'Other isolates'],
     scripts: ['Latin', 'Various'],
+    // Not a family: each isolate has no proven relatives. Grouped only so they share a color.
+    isolates: true,
     origin: 'Non-Indo-European refugia / independent histories', originYear: -5000,
     references: [
       'Campbell, L. (2013). Historical Linguistics: An Introduction. MIT Press (isolates & classification).',

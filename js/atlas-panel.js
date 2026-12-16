@@ -705,7 +705,7 @@ function showStats(item, parentData, type) {
     const hero = atlasDetailHero({
       color: family.color,
       icon: family.icon,
-      eyebrow: escapeRefHtml(familyName) + ' family · ' + escapeRefHtml(item.branch) + ' branch',
+      eyebrow: family.isolates ? 'Language isolate · no known relatives' : escapeRefHtml(familyName) + ' family · ' + escapeRefHtml(item.branch) + ' branch',
       title: item.name,
       facts: [
         { v: item.speakers, k: 'Speakers' },
@@ -721,7 +721,13 @@ function showStats(item, parentData, type) {
     const branchChips = family.branches && family.branches.length
       ? `<div class="stat-row stat-row--stack"><span class="stat-label">Branches</span><div class="popup-tags">${family.branches.map(b => `<span class="popup-tag${b === item.branch ? ' popup-tag--on' : ''}">${escapeRefHtml(b)}</span>`).join('')}</div></div>`
       : '';
-    const aboutFamily = atlasDetailCard(
+    const aboutFamily = family.isolates ? atlasDetailCard(
+      'about-family', 'fa-diagram-project', 'What is a language isolate?', 'Why ' + escapeRefHtml(item.name) + ' stands alone',
+      '<p class="detail-card-text">An isolate is a language, or a tiny group of close dialects, with no proven relatives. ' +
+        'So there is no larger family tree or shared ancestor to show for ' + escapeRefHtml(item.name) + '. ' +
+        'Basque, Ainu and Burushaski share a color here only to keep the map readable.</p>',
+      true
+    ) : atlasDetailCard(
       'about-family', 'fa-diagram-project', 'The ' + escapeRefHtml(familyName) + ' family', escapeRefHtml(family.speakers) + ' speakers worldwide',
       `<div class="stat-row"><span class="stat-label">Homeland</span><span class="stat-value">${escapeRefHtml(family.origin)}</span></div>
        <div class="stat-row"><span class="stat-label">Proto-language (approx.)</span><span class="stat-value">${escapeRefHtml(formatTimelineYearLabel(family.originYear))}</span></div>
