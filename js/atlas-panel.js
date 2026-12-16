@@ -921,7 +921,7 @@ function buildLegend() {
     const dc = TemporalTerritories.DOMAIN_COLORS;
     key += '<div class="legend-row legend-row--domains"><span class="lg-sw lg-sw--terr" style="--c:' + dc.history.fill + '" aria-hidden="true"></span><span>Historical regions:</span></div>' +
       '<div class="legend-domains">' +
-      [['history', 'Empires and states'], ['archaeology', 'Archaeology'], ['linguistic', 'Language areas']].map(function (d) {
+      [['history', 'States and empires'], ['archaeology', 'Ancient cultures'], ['linguistic', 'Language areas']].map(function (d) {
         return '<span class="legend-domain"><span class="lg-sw lg-sw--terr lg-sw--sm" style="--c:' + dc[d[0]].fill + '" aria-hidden="true"></span>' + d[1] + '</span>';
       }).join('') +
       '</div>';

@@ -2155,9 +2155,10 @@ body.atlas-sidebar-open .atlas-intro { left: calc(var(--sidebar-w) + 16px); }
   font-size: 22px;
   font-weight: 600;
   line-height: 1.15;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   color: var(--text-primary);
 }
+.atlas-intro-lead { font-size: 13px; line-height: 1.5; color: var(--text-secondary); margin: -4px 0 14px; }
 .atlas-intro-steps { list-style: none; display: grid; gap: 9px; margin-bottom: 16px; }
 .atlas-intro-steps li { display: flex; align-items: center; gap: 11px; font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
 .atlas-intro-steps strong { color: var(--text-primary); font-weight: 600; }
@@ -3068,3 +3069,6 @@ body.atlas-sidebar-open.atlas-stats-open .year-note {
   body.atlas-sidebar-open .year-note { display: none; }
 }
 .territory-certainty .popup-stat-value { font-weight: 500; color: var(--text-secondary); }
+
+.methodology-panel p + p,
+.arch-symbol-panel p + p { margin-top: 10px; }

@@ -104,9 +104,9 @@
         <div class="more-menu-group">Explore</div>
         <button type="button" role="menuitem" class="more-menu-item" id="btnStats" onclick="toggleStats()"><i class="fas fa-chart-bar"></i><span>Detail panel</span></button>
         <button type="button" role="menuitem" class="more-menu-item" id="btnFieldCenter" onclick="atlasNotebookAtCenter()"><i class="fas fa-crosshairs"></i><span>Field notebook at map center</span></button>
-        <button type="button" role="menuitem" class="more-menu-item" id="btnArchaeology" onclick="toggleArchaeologyDisplay(true)"><i class="fas fa-monument"></i><span>Archaeology &amp; symbolism</span></button>
+        <button type="button" role="menuitem" class="more-menu-item" id="btnArchaeology" onclick="toggleArchaeologyDisplay(true)"><i class="fas fa-monument"></i><span>Ancient art &amp; writing</span></button>
         <div class="more-menu-group">Reference</div>
-        <button type="button" role="menuitem" class="more-menu-item" id="btnMethodology" onclick="toggleMethodology(true)"><i class="fas fa-book-open"></i><span>Sources &amp; methodology</span></button>
+        <button type="button" role="menuitem" class="more-menu-item" id="btnMethodology" onclick="toggleMethodology(true)"><i class="fas fa-book-open"></i><span>How this map was made</span></button>
         <button type="button" role="menuitem" class="more-menu-item" id="btnGlossary" onclick="atlasToggleGlossary(true)"><i class="fas fa-book"></i><span>Glossary</span><kbd class="atlas-kbd">G</kbd></button>
         <button type="button" role="menuitem" class="more-menu-item" id="btnShortcuts" onclick="toggleShortcuts(true)"><i class="fas fa-keyboard"></i><span>Keyboard shortcuts</span><kbd class="atlas-kbd">?</kbd></button>
         <div class="more-menu-group">Display</div>
@@ -118,7 +118,7 @@
 </header>
 
 <div class="file-protocol-banner" id="fileProtocolBanner" role="alert">
-  <span><strong>Open over HTTP</strong> — This page was loaded as <code>file://</code>, so GeoJSON data cannot load. In a terminal: <code>cd</code> to this project, run <code>python3 serve_local.py</code>, then open <code>http://127.0.0.1:8766/</code></span>
+  <span><strong>Open over HTTP:</strong> this page was loaded as <code>file://</code>, so GeoJSON data cannot load. In a terminal: <code>cd</code> to this project, run <code>python3 serve_local.py</code>, then open <code>http://127.0.0.1:8766/</code></span>
   <button type="button" onclick="document.getElementById('fileProtocolBanner').remove()" aria-label="Dismiss">&times;</button>
 </div>
 
@@ -156,28 +156,28 @@
   </details>
 
   <details class="sidebar-section" id="territoryLayers" open>
-    <summary class="sidebar-section-title"><i class="fas fa-monument"></i> Historical territories<i class="fas fa-chevron-down section-chevron" aria-hidden="true"></i></summary>
+    <summary class="sidebar-section-title"><i class="fas fa-monument"></i> Historical regions<i class="fas fa-chevron-down section-chevron" aria-hidden="true"></i></summary>
     <p class="sidebar-note">Shading follows the timeline (ca. 50k BCE to present). Shapes are approximate, not exact borders. Click a shaded area for details.</p>
     <div class="layer-item" data-territory-domain="history" onclick="toggleTerritoryDomain('history', this)">
       <div class="layer-color layer-color--terr" style="--c:#0ea5e9"></div>
-      <span class="layer-name">History</span>
-      <span class="layer-count">empires</span>
+      <span class="layer-name">States &amp; empires</span>
+      <span class="layer-count">written</span>
       <div class="layer-toggle"></div>
     </div>
     <div class="layer-item" data-territory-domain="archaeology" onclick="toggleTerritoryDomain('archaeology', this)">
       <div class="layer-color layer-color--terr" style="--c:#f59e0b"></div>
-      <span class="layer-name">Archaeology</span>
-      <span class="layer-count">cultures</span>
+      <span class="layer-name">Ancient cultures</span>
+      <span class="layer-count">dug up</span>
       <div class="layer-toggle"></div>
     </div>
     <div class="layer-item" data-territory-domain="linguistic" onclick="toggleTerritoryDomain('linguistic', this)">
       <div class="layer-color layer-color--terr" style="--c:#a855f7"></div>
-      <span class="layer-name">Linguistic</span>
-      <span class="layer-count">areas</span>
+      <span class="layer-name">Language areas</span>
+      <span class="layer-count">inferred</span>
       <div class="layer-toggle"></div>
     </div>
     <button type="button" class="sidebar-link-btn" onclick="event.stopPropagation(); toggleArchaeologyDisplay(true)">
-      <i class="fas fa-image"></i> Symbolism &amp; images
+      <i class="fas fa-image"></i> Ancient art &amp; writing
     </button>
   </details>
 
@@ -241,6 +241,7 @@
 <!-- First-visit guide: three ways in, shown once -->
 <section class="atlas-intro" id="atlasIntro" aria-labelledby="atlasIntroTitle" hidden>
   <h2 class="atlas-intro-title" id="atlasIntroTitle">Explore 50,000 years of languages and cultures</h2>
+  <p class="atlas-intro-lead">Each dot is a language or a cultural site. Soft colors show where language families spread; dashed outlines are states and ancient cultures as they rose and fell.</p>
   <ul class="atlas-intro-steps">
     <li><span class="atlas-intro-key" aria-hidden="true"><i class="fas fa-hand-pointer"></i></span><span><strong class="atlas-intro-verb">Click</strong> any dot to open its story.</span></li>
     <li><span class="atlas-intro-key" aria-hidden="true"><i class="fas fa-clock-rotate-left"></i></span><span><strong>Drag the timeline</strong> to travel back in time.</span></li>
@@ -294,76 +295,76 @@
 <div class="methodology-overlay" id="methodologyOverlay" onclick="if(event.target===this)toggleMethodology(false)">
   <div class="methodology-panel" onclick="event.stopPropagation()">
     <button type="button" class="methodology-close" onclick="toggleMethodology(false)" aria-label="Close"><i class="fas fa-times"></i></button>
-    <h2>Methodology &amp; sourcing</h2>
-    <p class="lead">Research-oriented layers · illustrative cartography</p>
+    <h2>How this map was made</h2>
+    <p class="lead">Where the data comes from, and how much to trust it</p>
     <h3>What this atlas is</h3>
-    <p>Selections combine linguistic typology (word order, morphology summaries, search keywords), religious-demographic summaries, and time-bounded territorial polities or cultural horizons. Figures (speaker counts, affinity scores) are pedagogical summaries, not live census data. ISO 639-3 codes name macro-languages where shown.</p>
-    <h3>Territorial shading</h3>
-    <p>Language-family and culture “washes” are hand-smoothed, illustrative spread shapes (regenerated from <code style="font-size:11px">tools/generate-extent-geojson.py</code>)—teaching schematics, not census, political, or belief maps. Their <strong>opacity tracks the main timeline</strong>: each wash is suppressed before that family&rsquo;s or tradition&rsquo;s conventional origin or founding date, then strengthens over a long schematic ramp (see in-app legend). <strong>Temporal territory</strong> polygons (History / Archaeology / Linguistic) are separately time-filtered by their own <code style="font-size:11px">startYear</code>–<code style="font-size:11px">endYear</code> ranges. The data layer bundles <strong>130+</strong> schematic extents, including <strong>deep prehistory and protohistory</strong> (continents, interaction spheres, and early states) plus teaching linguistics; you can merge more with <code style="font-size:11px">tools/append-protohistory-territories.py</code>. The timeline reaches about 50,000 BCE; resolution is coarse. Consult specialist work for boundary- or headcount-level claims.</p>
-    <h3>References in-app</h3>
-    <p>Detail panels list representative print and survey citations. Use them as entry points to the literature, not as exhaustive bibliographies.</p>
-    <h3>Linguistic identifiers (research)</h3>
-    <p>Where shown, <strong>ISO 639-3</strong> codes identify macro-languages for bibliography and corpus work. <strong>Glottolog</strong> languoid IDs link to phylogenetic and bibliographic records (not the same as ISO scope). Use <strong>Grambank</strong>, <strong>PHOIBLE</strong>, and <strong>WALS</strong> through the links in the linguistic profile for typological comparison—always verify feature definitions against primary grammars.</p>
-    <h3>History &amp; encyclopedias (online)</h3>
-    <p>Detail panels link to <strong>Wikipedia</strong>, <strong>Wikidata</strong>, <strong>Britannica</strong>, and (for some traditions) the <strong>Stanford Encyclopedia of Philosophy</strong>. These are tertiary summaries—convenient starting points, not citations for specialist claims. Cross-check dates, names, and boundaries against monographs and primary sources. Temporal territory popups include a Wikipedia search for the feature name plus any curated article URL stored in the data.</p>
-    <h3>UNESCO World Heritage (points)</h3>
-    <p>Markers show approximate anchor coordinates and official list numbers derived from a <strong>Wikidata</strong> query snapshot (<code style="font-size:11px">tools/build-unesco-geojson.py</code>), not a boundary GIS from UNESCO. For legal status, boundaries, and nomination text, use <a href="https://whc.unesco.org" target="_blank" rel="noopener noreferrer">whc.unesco.org</a>. The layer is clustered for performance; share links can store <code style="font-size:11px">unesco=0|1</code> to turn it off or on.</p>
-    <h3>General reference hubs</h3>
+    <p>A teaching map. It brings together short profiles of languages and language families, summaries of major cultures and religions, and rough outlines of historical states and archaeological cultures. Speaker counts and similarity scores are rounded summaries for comparison, not live census figures.</p>
+    <h3>The colored areas</h3>
+    <p>The soft colored areas show roughly where each language family or culture spread. They are drawn by hand to be readable, not traced from census, political or religious maps. Each one fades in after its usual starting date and grows stronger over time as you move the timeline.</p>
+    <p>The dashed outlines are historical regions: states, empires, archaeological cultures and areas where a language was spoken. Each has its own start and end year, so it only appears when it existed. There are more than 130 of them, reaching back about 50,000 years. Click one to see how certain it is. Borders are always simplified, so check specialist sources before quoting a border or a population.</p>
+    <h3>Sources in the side panel</h3>
+    <p>Each language or culture lists a few key books and surveys. They are good places to start reading, not complete bibliographies.</p>
+    <p>Where available, languages show an <strong>ISO 639-3</strong> code (the international standard code for a language) and a <strong>Glottolog</strong> ID (a catalog of the world's languages and their family trees). The language profile also links to <strong>Grambank</strong>, <strong>PHOIBLE</strong> and <strong>WALS</strong>, databases that compare grammar and sounds across languages. Check their definitions against the original grammars before citing them.</p>
+    <h3>Encyclopedia links</h3>
+    <p>Panels link to <strong>Wikipedia</strong>, <strong>Wikidata</strong>, <strong>Britannica</strong> and, for some traditions, the <strong>Stanford Encyclopedia of Philosophy</strong>. These are quick overviews. Confirm dates, names and borders in books and primary sources before citing them.</p>
+    <h3>UNESCO World Heritage sites</h3>
+    <p>Site markers use approximate coordinates and official list numbers taken from <strong>Wikidata</strong>, not UNESCO's own boundary maps. For legal status and official boundaries, see <a href="https://whc.unesco.org" target="_blank" rel="noopener noreferrer">whc.unesco.org</a>. The sites are hidden by default; turn them on in the Layers panel or with the U key.</p>
+    <h3>Good places to keep reading</h3>
     <ul class="methodology-link-list">
-      <li><a href="https://en.wikipedia.org/wiki/Main_Page" target="_blank" rel="noopener noreferrer">Wikipedia</a> — overview articles and bibliographies</li>
-      <li><a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata</a> — structured identifiers and sitelinks</li>
-      <li><a href="https://archive.org" target="_blank" rel="noopener noreferrer">Internet Archive</a> — digitized books and historical media</li>
-      <li><a href="https://www.britannica.com" target="_blank" rel="noopener noreferrer">Britannica</a> — signed encyclopedia entries</li>
-      <li><a href="https://www.worldhistory.org" target="_blank" rel="noopener noreferrer">World History Encyclopedia</a> — illustrated articles</li>
-      <li><a href="https://www.loc.gov" target="_blank" rel="noopener noreferrer">Library of Congress</a> — collections and research guides</li>
+      <li><a href="https://en.wikipedia.org/wiki/Main_Page" target="_blank" rel="noopener noreferrer">Wikipedia</a>: overview articles and reading lists</li>
+      <li><a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata</a>: structured facts and identifiers</li>
+      <li><a href="https://archive.org" target="_blank" rel="noopener noreferrer">Internet Archive</a>: scanned books and historical media</li>
+      <li><a href="https://www.britannica.com" target="_blank" rel="noopener noreferrer">Britannica</a>: signed encyclopedia entries</li>
+      <li><a href="https://www.worldhistory.org" target="_blank" rel="noopener noreferrer">World History Encyclopedia</a>: illustrated articles</li>
+      <li><a href="https://www.loc.gov" target="_blank" rel="noopener noreferrer">Library of Congress</a>: collections and research guides</li>
     </ul>
-    <h3>Good practice</h3>
+    <h3>Using it well</h3>
     <ul>
-      <li>Treat correlation sliders as heuristic, not causal proof.</li>
-      <li>Compare multiple independent sources before citing this UI in academic work.</li>
-      <li>For minority or endangered languages, prefer community and academic sources together.</li>
+      <li>The "bridges" between languages and cultures in Compare mode show what tends to go together, not what caused what.</li>
+      <li>Check more than one independent source before citing anything you find here.</li>
+      <li>For small or endangered languages, read sources from the community as well as academic ones.</li>
     </ul>
   </div>
 </div>
 
 <div class="arch-symbol-overlay" id="archaeologyDisplayOverlay" role="presentation" onclick="if (event.target === this) toggleArchaeologyDisplay(false)">
   <div class="arch-symbol-panel" role="dialog" aria-modal="true" aria-labelledby="archaeologyDialogTitle" onclick="event.stopPropagation()">
-    <button type="button" class="methodology-close" onclick="toggleArchaeologyDisplay(false)" aria-label="Close archaeology panel"><i class="fas fa-times"></i></button>
-    <h2 id="archaeologyDialogTitle">Archaeology, symbolism &amp; display</h2>
-    <p class="arch-lead">The atlas uses <strong>time-shaded</strong> territories, popups with optional <strong>Commons</strong> images, and a short <strong>symbolism</strong> blurb (material culture, art, ritual, and <strong>writing or graphic systems</strong> where it fits—still not a theology module). All photos are from Wikimedia—same licenses as Wikipedia.</p>
-    <h3>How to use it</h3>
-    <p>Turn on <strong>Archaeology</strong> and <strong>Linguistic</strong> in Territorial shading, move the <strong>timeline</strong> into the relevant range, and click the map. History, archaeology, and teaching-linguistics extents (Indus, Çatalhöyük, Latin epigraphy, Kufic Qurʾān, Maya glyphs, ogham stones, etc.) can show a lead image and a &ldquo;Symbolism &amp; display&rdquo; block. <strong>Search</strong> also matches that symbolism text.</p>
-    <h3>Material symbolism (themes)</h3>
-    <p><strong>Deep time:</strong> portable art, cave polychrome, and mammoth-ivory figurines as negotiable social knowledge—not always &ldquo;religion&rdquo; in a later sense. <strong>First villages &amp; early states:</strong> seals, weights, and monument axes as <em>legibility</em> and seasonal liturgy. <strong>Imperial theatres:</strong> processional reliefs, kiva alignments, and baray-temples as public cosmology.</p>
-    <h3>Gallery (sample media)</h3>
+    <button type="button" class="methodology-close" onclick="toggleArchaeologyDisplay(false)" aria-label="Close"><i class="fas fa-times"></i></button>
+    <h2 id="archaeologyDialogTitle">Ancient art &amp; writing</h2>
+    <p class="arch-lead">Many historical regions come with a photo from Wikimedia Commons and a short note on the art, rituals and writing people left behind. Photos carry the same open licenses as Wikipedia.</p>
+    <h3>How to find them</h3>
+    <p>Open <strong>Layers</strong>, make sure <strong>Ancient cultures</strong> and <strong>Language areas</strong> are on under Historical regions, move the timeline to the period you want, then click a dashed region. Places such as the Indus Valley, Çatalhöyük, Maya cities and Irish ogham stones show a photo and a note. Search finds words in these notes too.</p>
+    <h3>What the notes cover</h3>
+    <p><strong>Deep time:</strong> cave paintings, carved figurines and other portable art. These were ways of sharing knowledge, not always "religion" in the later sense. <strong>First villages and early states:</strong> seals, weights and monuments that made power and trade visible. <strong>Empires:</strong> carved processions, aligned buildings and temple complexes built to be seen by everyone.</p>
+    <h3>A few examples</h3>
     <div class="arch-symbol-gallery">
       <figure class="arch-symbol-tile">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/330px-G%C3%B6bekli_Tepe%2C_Urfa.jpg" width="200" height="120" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-        <figcaption>T-pillars, Göbekli Tepe (pre-agricultural display)</figcaption>
+        <figcaption>Carved pillars at Göbekli Tepe, built before farming</figcaption>
       </figure>
       <figure class="arch-symbol-tile">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Lascaux_painting.jpg/330px-Lascaux_painting.jpg" width="200" height="120" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-        <figcaption>Franco-Cantabrian cave polychrome (parietal art)</figcaption>
+        <figcaption>Cave painting at Lascaux, France</figcaption>
       </figure>
       <figure class="arch-symbol-tile">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Teotihuac%C3%A1n-5973.JPG/330px-Teotihuac%C3%A1n-5973.JPG" width="200" height="120" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-        <figcaption>Teotihuacan — civic axis &amp; pyramids</figcaption>
+        <figcaption>Teotihuacan: the main avenue and pyramids</figcaption>
       </figure>
       <figure class="arch-symbol-tile">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/330px-Stonehenge2007_07_30.jpg" width="200" height="120" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-        <figcaption>Megalithic display &amp; alignments (illustrative)</figcaption>
+        <figcaption>Stonehenge, aligned with the sun</figcaption>
       </figure>
       <figure class="arch-symbol-tile">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Kufic_Quran%2C_sura_7%2C_verses_86-87.jpg/330px-Kufic_Quran%2C_sura_7%2C_verses_86-87.jpg" width="200" height="120" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-        <figcaption>Early <strong>Kufic</strong> Qurʾān folio (Arabic graphization)</figcaption>
+        <figcaption>Early Qurʾān page in Kufic Arabic script</figcaption>
       </figure>
       <figure class="arch-symbol-tile">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/An_introduction_to_the_study_of_the_Maya_hieroglyphs_%281915%29_%2814771572622%29.jpg/330px-An_introduction_to_the_study_of_the_Maya_hieroglyphs_%281915%29_%2814771572622%29.jpg" width="200" height="120" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-        <figcaption><strong>Maya</strong> glyph plate (logosyllabic literacy)</figcaption>
+        <figcaption>Maya glyphs, which mix word signs and syllables</figcaption>
       </figure>
     </div>
-    <h3>Further viewing</h3>
-    <p class="arch-lead" style="margin-bottom:0">Add or edit images in <code style="font-size:11px">data/temporal-territories.geojson</code> (<code style="font-size:11px">image</code>, <code style="font-size:11px">imageCaption</code>, <code style="font-size:11px">symbolism</code>) or run <code style="font-size:11px">python3 tools/enrich-territory-media.py</code> to batch-merge the built-in <code style="font-size:11px">ENRICH</code> map and optional <code style="font-size:11px">data/territory-enrich-bulk.json</code> into the GeoJSON. Use only <strong>https</strong> image URLs you trust; prefer Wikimedia Commons.</p>
+    <h3>Adding your own</h3>
+    <p class="arch-lead" style="margin-bottom:0">Add or edit images in <code style="font-size:11px">data/temporal-territories.geojson</code> (<code style="font-size:11px">image</code>, <code style="font-size:11px">imageCaption</code>, <code style="font-size:11px">symbolism</code>) or run <code style="font-size:11px">python3 tools/enrich-territory-media.py</code> to batch-merge the built-in <code style="font-size:11px">ENRICH</code> map and optional <code style="font-size:11px">data/territory-enrich-bulk.json</code> into the GeoJSON. Use only <strong>https</strong> image links you trust, ideally from Wikimedia Commons.</p>
   </div>
 </div>
 
@@ -371,34 +372,34 @@
   <div class="shortcuts-panel" onclick="event.stopPropagation()">
     <button type="button" class="shortcuts-close" onclick="toggleShortcuts(false)" aria-label="Close"><i class="fas fa-times"></i></button>
     <h2>Keyboard</h2>
-    <p class="shortcuts-lead">Power-user controls</p>
+    <p class="shortcuts-lead">Shortcuts for getting around faster</p>
     <table class="shortcuts-table">
       <tr><td><kbd class="atlas-kbd">/</kbd></td><td>Focus search</td></tr>
       <tr><td><kbd class="atlas-kbd">?</kbd></td><td>Open this sheet</td></tr>
-      <tr><td><kbd class="atlas-kbd">G</kbd></td><td>Glossary of linguistic terms</td></tr>
-      <tr><td><kbd class="atlas-kbd">Esc</kbd></td><td>Close search / overlays</td></tr>
+      <tr><td><kbd class="atlas-kbd">G</kbd></td><td>Glossary of language terms</td></tr>
+      <tr><td><kbd class="atlas-kbd">Esc</kbd></td><td>Close search or any open window</td></tr>
       <tr><td><kbd class="atlas-kbd">R</kbd></td><td>Random language or culture place: flies there and opens its details</td></tr>
-      <tr><td><kbd class="atlas-kbd">J</kbd></td><td>Open Atlas Journeys (guided tours with year + view)</td></tr>
-      <tr><td><kbd class="atlas-kbd">U</kbd></td><td>Toggle UNESCO World Heritage markers</td></tr>
-      <tr><td><kbd class="atlas-kbd">Alt</kbd> + <kbd class="atlas-kbd">←</kbd> <kbd class="atlas-kbd">→</kbd></td><td>Step timeline (hold Shift for larger steps)</td></tr>
-      <tr><td colspan="2" style="font-size:11px;color:var(--text-muted);padding-top:8px">Click empty map (not a marker) for <strong>Field notebook</strong>: territories active this year, nearest lect markers, nearest culture anchors.</td></tr>
+      <tr><td><kbd class="atlas-kbd">J</kbd></td><td>Open guided tours</td></tr>
+      <tr><td><kbd class="atlas-kbd">U</kbd></td><td>Show or hide UNESCO World Heritage sites</td></tr>
+      <tr><td><kbd class="atlas-kbd">Alt</kbd> + <kbd class="atlas-kbd">←</kbd> <kbd class="atlas-kbd">→</kbd></td><td>Move the timeline (hold Shift for bigger steps)</td></tr>
+      <tr><td colspan="2" style="font-size:11px;color:var(--text-muted);padding-top:8px">Click an empty part of the map for the <strong>Field notebook</strong>: the historical regions at that spot in that year, and the nearest languages and culture places.</td></tr>
     </table>
-    <p style="font-size:11px;color:var(--text-muted);margin-top:16px;line-height:1.5">Share links include year, map position, and (when a detail card is open) the selected language or place — paste into notes or chat to reopen the same view.</p>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:16px;line-height:1.5">Share links include year, map position, and (when a detail card is open) the selected language or place. Paste one anywhere to reopen the same view.</p>
   </div>
 </div>
 
 <div class="journey-overlay" id="journeyOverlay" onclick="if(event.target===this)toggleJourney(false)">
   <div class="journey-panel" onclick="event.stopPropagation()">
     <button type="button" class="methodology-close" onclick="toggleJourney(false)" aria-label="Close"><i class="fas fa-times"></i></button>
-    <h2>Atlas Journeys</h2>
-    <p class="journey-lead">Guided teaching tours</p>
+    <h2>Guided tours</h2>
+    <p class="journey-lead">Short guided stories you can step through</p>
     <label for="journeySelect" style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:6px">Choose a journey</label>
     <select id="journeySelect" class="journey-select" title="Journey" onchange="AtlasExplorer.selectJourney(this.value)"></select>
     <p id="journeySubtitle" class="journey-sub"></p>
     <div id="journeyCaption" class="journey-caption"></div>
     <div class="journey-nav">
       <button type="button" class="icon-btn icon-btn-text" onclick="AtlasExplorer.prevStep()"><i class="fas fa-arrow-left"></i> Prev</button>
-      <span id="journeyStepIndex">—</span>
+      <span id="journeyStepIndex">&nbsp;</span>
       <button type="button" class="icon-btn icon-btn-text" onclick="AtlasExplorer.nextStep()">Next <i class="fas fa-arrow-right"></i></button>
     </div>
     <button type="button" class="icon-btn icon-btn-text" style="width:100%;margin-top:12px" onclick="AtlasExplorer.applyStep()">
