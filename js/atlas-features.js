@@ -242,7 +242,7 @@
       typeof global.getAtlasTimelineYear === 'function' ? global.getAtlasTimelineYear() : 2025;
     var c = theMap.getCenter();
     var z = theMap.getZoom();
-    var mode = global.currentMode || 'language';
+    var mode = typeof global.atlasGetMode === 'function' ? global.atlasGetMode() : 'language';
     var entry = {
       id: Date.now(),
       label: String(label).slice(0, 80),
@@ -271,16 +271,30 @@
     } catch (e) {}
   }
 
+  // Only follow links back into this site; a stored "javascript:" or foreign URL is ignored.
+  function sameSiteHref(h) {
+    if (!h || !global.location) return null;
+    try {
+      var u = new URL(String(h), global.location.href);
+      if ((u.protocol === 'https:' || u.protocol === 'http:') && u.origin === global.location.origin) return u.href;
+    } catch (e) {}
+    return null;
+  }
+
   function loadBookmark(b) {
     if (!b) return;
     var theMap = global.atlasMap || global.map;
-    if (b.href && global.location) {
-      try {
-        global.location.href = b.href;
-        return;
-      } catch (e) {}
+    var href = sameSiteHref(b.href);
+    if (href) {
+      global.location.href = href;
+      return;
     }
     if (!theMap) return;
+    var lat = Number(b.lat), lng = Number(b.lng), z = Number(b.z), year = Number(b.year);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    if (!Number.isFinite(z)) z = 4;
+    z = Math.min(Math.max(z, theMap.getMinZoom() || 0), theMap.getMaxZoom() || 14);
+    b = { lat: lat, lng: lng, z: z, year: Number.isFinite(year) ? year : 2025, mode: b.mode };
     if (typeof global.setTimelineSliderToYear === 'function') {
       global.setTimelineSliderToYear(b.year, false);
     } else {
@@ -290,7 +304,7 @@
         if (global.updateTimeline) global.updateTimeline(b.year);
       }
     }
-    if (global.setMode) global.setMode(b.mode || 'language');
+    if (global.setMode) global.setMode(b.mode === 'culture' || b.mode === 'compare' ? b.mode : 'language');
     theMap.setView([b.lat, b.lng], b.z || 4, { animation: true });
   }
 

@@ -25,10 +25,10 @@
   </defs>
 </svg>
 <link rel="manifest" href="manifest.json" />
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" />
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -43,7 +43,7 @@
     --border-light: #3b4f6b;
     --text-primary: #f1f5f9;
     --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-muted: #7d8ba1;
     --accent-blue: #3b82f6;
     --accent-purple: #8b5cf6;
     --accent-emerald: #10b981;
@@ -294,11 +294,11 @@
 
   .mode-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
   .mode-tab.active {
-    background: var(--accent-blue);
+    background: #2563eb;
     color: white;
   }
-  .mode-tab.active[data-mode="culture"] { background: var(--accent-purple); }
-  .mode-tab.active[data-mode="compare"] { background: #6366f1; }
+  .mode-tab.active[data-mode="culture"] { background: #7c3aed; }
+  .mode-tab.active[data-mode="compare"] { background: #4f46e5; }
 
   .mode-tab:focus-visible {
     outline: 2px solid var(--accent-blue);
@@ -538,9 +538,28 @@
     gap: 10px;
     padding: 8px 0;
     border-bottom: 1px solid var(--border);
-    cursor: pointer;
   }
   .bookmark-row button { flex-shrink: 0; }
+  .bookmark-row .bookmark-open {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 8px;
+    margin: -6px 0 -6px -8px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .bookmark-open:hover { background: rgba(255, 255, 255, 0.05); }
+  .bookmark-open:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 0; }
+  .bookmark-label { overflow-wrap: anywhere; }
+  .bookmark-meta { font-size: 11px; color: var(--text-muted); }
   .atlas-note-textarea {
     width: 100%;
     min-height: 72px;
@@ -2205,7 +2224,15 @@
   .atlas-intro-btn--primary { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
   .atlas-intro-btn--primary:hover { background: #2563eb; }
   .atlas-intro-btn:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .atlas-intro { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  [role="dialog"]:focus { outline: none; }
 
   /* ── Legend floating ── */
   .map-legend {
@@ -2930,6 +2957,26 @@
     font-size: 14px !important;
   }
   .leaflet-bar.atlas-view-control a:hover { background: var(--bg-hover) !important; }
+  /* Keep the scale bar clear of the basemap credit line under it. */
+  .leaflet-bottom.leaflet-left .leaflet-control-scale { margin-bottom: 28px; }
+  .loading-overlay--error .loading-spinner { display: none; }
+  .loading-overlay--error .loading-text {
+    max-width: 420px;
+    padding: 0 24px;
+    font-size: 15px;
+    line-height: 1.55;
+    text-align: center;
+    color: var(--text-primary);
+  }
+  .loading-retry {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: #93b4ff;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
   .leaflet-control-scale-line {
     background: rgba(10, 14, 23, 0.7) !important;
     color: var(--text-secondary) !important;
@@ -2988,7 +3035,8 @@
     body.atlas-sidebar-open .correlation-panel,
     body.atlas-stats-open .correlation-panel { display: none; }
     .map-legend-body { max-height: 30vh; }
-    .map-footer-notes { display: none; }
+    /* Esri and OpenStreetMap require credit on the map, phones included. */
+    .map-footer-notes { left: 8px; bottom: calc(var(--timeline-h) + 4px); font-size: 9px; max-width: calc(100vw - 160px); }
     .correlation-panel { min-width: auto; left: 8px; right: 8px; transform: none; padding: 14px; }
     .correlation-grid { grid-template-columns: repeat(2, 1fr); }
     body.atlas-stats-open #map .leaflet-right { right: 0; }
@@ -3180,7 +3228,7 @@
   <div class="stats-header">
     <i class="fas fa-chart-pie" style="color:var(--accent-purple)" id="statsHeaderIcon"></i>
     <h3 id="statsHeaderTitle">Atlas detail</h3>
-    <button class="stats-close" onclick="toggleStats()"><i class="fas fa-times"></i></button>
+    <button type="button" class="stats-close" onclick="toggleStats()" aria-label="Close details" title="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
   </div>
   <div id="statsContent">
     <div style="padding:24px;text-align:center;color:var(--text-muted)">
@@ -3390,8 +3438,28 @@
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
+<script>
+  // Without the map library (offline, or a blocked CDN) nothing else can run.
+  // Say so plainly instead of leaving the spinner up forever.
+  if (typeof L === 'undefined') {
+    (function () {
+      var o = document.getElementById('loadingOverlay');
+      var t = document.getElementById('loadingText');
+      if (o) {
+        o.setAttribute('aria-busy', 'false');
+        o.classList.add('loading-overlay--error');
+      }
+      if (t) {
+        t.innerHTML = 'The map could not load. Check your internet connection or content blocker, then ' +
+          '<button type="button" class="loading-retry" onclick="location.reload()">try again</button>.';
+      }
+      var s = document.getElementById('searchInput');
+      if (s) s.disabled = true;
+    })();
+  }
+</script>
 <script src="js/temporal-territories.js"></script>
 <script src="js/unesco-heritage.js"></script>
 <script src="js/language-polygons.js"></script>
@@ -4543,6 +4611,8 @@ const CORRELATIONS = [
 // ═══════════════════════════════════════════════════════════════
 
 let map, currentMode = 'language', playing = false, playInterval = null;
+// For modules that cannot see this script's let bindings.
+window.atlasGetMode = function () { return currentMode; };
 let languageMarkers = {}, cultureMarkers = {}, allMarkers = [];
 let languageClusterGroup = null;
 let cultureClusterGroup = null;
@@ -4626,11 +4696,13 @@ function yearToT(y) {
 
 function tToYear(t) {
   t = Math.max(0, Math.min(1, t));
+  // Deep time snaps to round numbers, so dragging shows 42,000 BCE rather than 42,033 BCE.
   if (t <= 0.12) {
-    return Math.round(lerpT(-50000, -10000, t / 0.12));
+    return Math.round(lerpT(-50000, -10000, t / 0.12) / 100) * 100;
   }
   if (t <= 0.32) {
-    return Math.round(lerpT(-10000, 0, (t - 0.12) / 0.2));
+    const y = Math.round(lerpT(-10000, 0, (t - 0.12) / 0.2) / 10) * 10;
+    return y === 0 ? 1 : y;
   }
   if (t <= 0.5) {
     return Math.round(lerpT(0, 1000, (t - 0.32) / 0.18));
@@ -4662,6 +4734,7 @@ function setTimelineSliderToYear(y, skipUpdate) {
 }
 
 function updateTimelineFromSlider() {
+  atlasStopPlayback();
   const y = getAtlasTimelineYear();
   updateTimeline(y);
 }
@@ -4953,6 +5026,10 @@ function initMap() {
   try {
     window.atlasMap = map;
   } catch (e) {}
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    map.flyTo = function (latlng, zoom) { return this.setView(latlng, zoom, { animate: false }); };
+    map.flyToBounds = function (bounds, opts) { return this.fitBounds(bounds, Object.assign({}, opts, { animate: false })); };
+  }
   // Point markers get their own pane above territory shapes (400), so a dot is always
   // clickable even when it sits inside a shaded extent. Place labels (470) draw on top.
   map.createPane('atlasPoints').style.zIndex = 460;
@@ -6303,7 +6380,7 @@ function showStats(item, parentData, type) {
     const compareStripTop = typeof atlasRenderCompareStripHtml === 'function' ? atlasRenderCompareStripHtml() : '';
     const myNotesCard = atlasDetailCard(
       'notes', 'fa-pen', 'My notes', 'Saved in this browser only',
-      '<textarea id="atlasLectNoteField" class="atlas-note-textarea" rows="3" aria-label="My notes on ' + escapeRefHtml(item.name) + '" placeholder="Lecture notes, comparisons, exam hints…" onblur="atlasSaveLectNoteFromUI()">' +
+      '<textarea id="atlasLectNoteField" class="atlas-note-textarea" rows="3" aria-label="My notes on ' + escapeRefHtml(item.name) + '" placeholder="Lecture notes, comparisons, exam hints…" oninput="atlasQueueLectNoteSave()" onblur="atlasSaveLectNoteFromUI()">' +
         escapeRefHtml(lectNote) + '</textarea>',
       !!(lectNote && String(lectNote).trim())
     );
@@ -6584,9 +6661,13 @@ function buildLegend() {
 
 function formatTimelineYearLabel(year) {
   year = parseInt(year, 10);
-  if (year >= 0) return year + ' CE';
+  if (year === 0) return '1 CE';
+  if (year > 0) return year + ' CE';
   const a = Math.abs(year);
-  if (a >= 10000) return (a / 1000) + 'k BCE';
+  if (a >= 10000) {
+    const k = Math.round(a / 100) / 10;
+    return (Number.isInteger(k) ? k : k.toFixed(1)) + 'k BCE';
+  }
   return a + ' BCE';
 }
 
@@ -6699,12 +6780,29 @@ function toggleTerritoryDomain(domain, el) {
   }
 }
 
+function atlasSetPlayButton(on) {
+  const btn = document.getElementById('timelinePlay');
+  if (!btn) return;
+  btn.innerHTML = on ? '<i class="fas fa-pause" aria-hidden="true"></i>' : '<i class="fas fa-play" aria-hidden="true"></i>';
+  btn.setAttribute('aria-label', on ? 'Pause timeline' : 'Play timeline');
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  btn.title = on ? 'Pause' : 'Play through time';
+}
+
+/** Any direct change to the year (drag, click a label, keys) takes over from playback. */
+function atlasStopPlayback() {
+  if (!playing) return;
+  playing = false;
+  clearInterval(playInterval);
+  atlasSetPlayButton(false);
+}
+
 function toggleTimeline() {
   playing = !playing;
   const btn = document.getElementById('timelinePlay');
 
   if (playing) {
-    btn.innerHTML = '<i class="fas fa-pause"></i>';
+    atlasSetPlayButton(true);
     let y = getAtlasTimelineYear();
     if (y >= TIMELINE_MAX_YEAR) y = TIMELINE_MIN_YEAR;
     playInterval = setInterval(function () {
@@ -6714,14 +6812,14 @@ function toggleTimeline() {
       if (y > TIMELINE_MAX_YEAR) {
         y = TIMELINE_MAX_YEAR;
         playing = false;
-        btn.innerHTML = '<i class="fas fa-play"></i>';
+        atlasSetPlayButton(false);
         clearInterval(playInterval);
       }
       setTimelineSliderToYear(y, true);
       updateTimeline(y);
     }, 80);
   } else {
-    btn.innerHTML = '<i class="fas fa-play"></i>';
+    atlasSetPlayButton(false);
     clearInterval(playInterval);
   }
 }
@@ -6771,6 +6869,7 @@ function stepTimelineYear(delta) {
 }
 
 function jumpToYear(y) {
+  atlasStopPlayback();
   setTimelineSliderToYear(y, false);
 }
 
@@ -6843,6 +6942,9 @@ function onSearchFocus() {
       handleSearch(v);
     };
     el.addEventListener('click', run);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(); }
+    });
   });
   re.classList.add('show');
 }
@@ -6940,7 +7042,22 @@ function atlasCompareClear() {
   }
 }
 
+// Notes save shortly after each keystroke, bound to the language they were typed for.
+var atlasNoteTimer = null;
+function atlasQueueLectNoteSave() {
+  const sel = atlasLastSelection;
+  const ta = document.getElementById('atlasLectNoteField');
+  if (typeof AtlasFeatures === 'undefined' || !sel || sel.type !== 'language' || !ta) return;
+  const value = ta.value;
+  clearTimeout(atlasNoteTimer);
+  atlasNoteTimer = setTimeout(function () {
+    AtlasFeatures.setLectNote(sel.familyKey, sel.item, value);
+  }, 300);
+}
+window.addEventListener('pagehide', function () { atlasSaveLectNoteFromUI(); });
+
 function atlasSaveLectNoteFromUI() {
+  clearTimeout(atlasNoteTimer);
   if (typeof AtlasFeatures === 'undefined' || !atlasLastSelection || atlasLastSelection.type !== 'language') return;
   const ta = document.getElementById('atlasLectNoteField');
   if (!ta) return;
@@ -6987,20 +7104,18 @@ function atlasToggleBookmarks(show) {
       if (!list.length) {
         b.innerHTML = '<p style="color:var(--text-muted);font-size:13px">No saved views yet. Use the bookmark icon in the top bar.</p>';
       } else {
+        // Saved views come from browser storage, which anything on this origin can write:
+        // every value is escaped and rows are addressed by position, never by stored ids.
         b.innerHTML = list
-          .map(function (bm) {
+          .map(function (bm, i) {
+            const y = Number(bm.year);
+            const when = Number.isFinite(y) ? formatTimelineYearLabel(y) : '';
             return (
-              '<div class="bookmark-row" data-bm-id="' +
-              bm.id +
-              '"><span>' +
-              escapeRefHtml(bm.label) +
-              '<br><span style="font-size:10px;color:var(--text-muted)">' +
-              escapeRefHtml(bm.mode) +
-              ' · ' +
-              bm.year +
-              '</span></span><button type="button" class="ling-copy-btn bookmark-del" data-bm-id="' +
-              bm.id +
-              '">Delete</button></div>'
+              '<div class="bookmark-row"><button type="button" class="bookmark-open" data-bm-idx="' + i + '">' +
+              '<span class="bookmark-label">' + escapeRefHtml(bm.label) + '</span>' +
+              '<span class="bookmark-meta">' + escapeRefHtml(String(bm.mode || 'language')) + (when ? ' · ' + escapeRefHtml(when) : '') + '</span>' +
+              '</button><button type="button" class="ling-copy-btn bookmark-del" data-bm-idx="' + i + '" aria-label="Delete saved view ' +
+              escapeRefHtml(bm.label) + '">Delete</button></div>'
             );
           })
           .join('');
@@ -7008,18 +7123,16 @@ function atlasToggleBookmarks(show) {
           btn.addEventListener('click', function (e) {
             e.stopPropagation();
             e.preventDefault();
-            AtlasFeatures.deleteBookmark(parseInt(btn.getAttribute('data-bm-id'), 10));
+            const bm = list[parseInt(btn.getAttribute('data-bm-idx'), 10)];
+            if (bm) AtlasFeatures.deleteBookmark(bm.id);
             atlasToggleBookmarks(true);
           });
         });
-        b.querySelectorAll('.bookmark-row').forEach(function (row) {
-          row.addEventListener('click', function () {
-            const id = parseInt(row.getAttribute('data-bm-id'), 10);
-            const bm = list.find(function (x) {
-              return x.id === id;
-            });
-            if (bm) AtlasFeatures.loadBookmark(bm);
+        b.querySelectorAll('.bookmark-open').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const bm = list[parseInt(btn.getAttribute('data-bm-idx'), 10)];
             atlasToggleBookmarks(false);
+            if (bm) AtlasFeatures.loadBookmark(bm);
           });
         });
       }
@@ -7464,11 +7577,6 @@ function handleSearch(query) {
   }
   results = results.slice(0, ATLAS_SEARCH_RESULT_LIMIT);
   atlasSearchResultsShown = results;
-  if (typeof AtlasFeatures !== 'undefined' && results.length) {
-    try {
-      AtlasFeatures.pushSearchHistory(rawQ);
-    } catch (e) {}
-  }
 
   if (results.length === 0) {
     resultsEl.innerHTML = '<div style="padding:12px 14px;font-size:12px;color:var(--text-muted)">No results found</div>';
@@ -7507,7 +7615,13 @@ function handleSearch(query) {
 var atlasSearchResultsShown = [];
 function atlasPickSearchResult(i) {
   const r = atlasSearchResultsShown[i];
-  if (r) handleSearchClick(r);
+  if (!r) return;
+  // History keeps what people actually chose a result for, not every half-typed prefix.
+  const input = document.getElementById('searchInput');
+  if (input && typeof AtlasFeatures !== 'undefined') {
+    try { AtlasFeatures.pushSearchHistory(input.value); } catch (e) {}
+  }
+  handleSearchClick(r);
 }
 
 function handleSearchClick(result) {
@@ -7975,11 +8089,111 @@ function onSearchKeydown(e) {
   }
 }
 
+// ── Dialogs: named, focus moves in, Tab stays inside, focus returns on close ──
+function atlasInitDialogs() {
+  const ids = ['methodologyOverlay', 'shortcutsOverlay', 'journeyOverlay', 'glossaryOverlay', 'bookmarksOverlay', 'archaeologyDisplayOverlay'];
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const visible = function (root) {
+    return Array.prototype.filter.call(root.querySelectorAll(FOCUSABLE), function (el) {
+      return el.offsetParent !== null || el.getClientRects().length > 0;
+    });
+  };
+  ids.forEach(function (id) {
+    const ov = document.getElementById(id);
+    if (!ov) return;
+    const panel = ov.querySelector('[role="dialog"]') || ov.firstElementChild;
+    if (!panel) return;
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    const h = panel.querySelector('h2');
+    if (h && !panel.hasAttribute('aria-labelledby')) {
+      if (!h.id) h.id = id + 'Title';
+      panel.setAttribute('aria-labelledby', h.id);
+    }
+    if (!panel.hasAttribute('tabindex')) panel.tabIndex = -1;
+    let returnTo = null;
+    new MutationObserver(function () {
+      const open = ov.classList.contains('show');
+      if (open && !returnTo) {
+        const a = document.activeElement;
+        // A menu item disappears with its menu, so hand focus back to the menu button.
+        returnTo = a && a.closest && a.closest('#moreMenu') ? document.getElementById('btnMore') : a || document.body;
+        setTimeout(function () {
+          if (ov.classList.contains('show') && !panel.contains(document.activeElement)) panel.focus({ preventScroll: true });
+        }, 30);
+      } else if (!open && returnTo) {
+        const back = returnTo;
+        returnTo = null;
+        const a = document.activeElement;
+        if ((a === document.body || panel.contains(a) || !a) && back && back !== document.body && document.contains(back) && back.focus) {
+          back.focus({ preventScroll: true });
+        }
+      }
+    }).observe(ov, { attributes: true, attributeFilter: ['class'] });
+    ov.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || !ov.classList.contains('show')) return;
+      const items = visible(panel);
+      if (!items.length) { e.preventDefault(); panel.focus(); return; }
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  });
+
+  // More menu: arrows, Home/End, Escape back to the button, closes when focus leaves.
+  const menu = document.getElementById('moreMenu');
+  const btn = document.getElementById('btnMore');
+  if (menu && btn) {
+    menu.addEventListener('keydown', function (e) {
+      const items = Array.prototype.slice.call(menu.querySelectorAll('.more-menu-item'));
+      const i = items.indexOf(document.activeElement);
+      let next = null;
+      if (e.key === 'ArrowDown') next = items[(i + 1) % items.length];
+      else if (e.key === 'ArrowUp') next = items[(i - 1 + items.length) % items.length];
+      else if (e.key === 'Home') next = items[0];
+      else if (e.key === 'End') next = items[items.length - 1];
+      else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleMoreMenu(false);
+        btn.focus();
+        return;
+      }
+      if (next) {
+        e.preventDefault();
+        next.focus();
+      }
+    });
+    menu.addEventListener('focusout', function (e) {
+      if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.more-menu-wrap')) {
+        if (e.relatedTarget) toggleMoreMenu(false);
+      }
+    });
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', atlasInitDialogs);
+else atlasInitDialogs();
+
 function toggleFullscreen() {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen();
-  } else {
-    document.exitFullscreen();
+  const root = document.documentElement;
+  try {
+    if (!document.fullscreenElement) {
+      if (!root.requestFullscreen) {
+        showAtlasToast('Fullscreen is not available in this browser');
+        return;
+      }
+      const p = root.requestFullscreen();
+      if (p && p.catch) p.catch(function () { showAtlasToast('Fullscreen was blocked by the browser'); });
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  } catch (e) {
+    showAtlasToast('Fullscreen is not available in this browser');
   }
 }
 
