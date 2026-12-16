@@ -99,6 +99,7 @@
       <div class="more-menu" id="moreMenu" role="menu" aria-label="More tools" onclick="onMoreMenuClick(event)">
         <div class="more-menu-group">Share &amp; save</div>
         <button type="button" role="menuitem" class="more-menu-item" id="btnCopyView" onclick="copyAtlasViewNow()"><i class="fas fa-link"></i><span>Copy link to this view</span></button>
+        <button type="button" role="menuitem" class="more-menu-item" id="btnEmbed" onclick="copyAtlasEmbedCode()"><i class="fas fa-code"></i><span>Copy embed code</span></button>
         <button type="button" role="menuitem" class="more-menu-item" id="btnSaveView" onclick="atlasPromptSaveBookmark()"><i class="fas fa-bookmark"></i><span>Save this view</span></button>
         <button type="button" role="menuitem" class="more-menu-item" id="btnBookmarks" onclick="atlasToggleBookmarks(true)"><i class="fas fa-list-ul"></i><span>Saved views</span></button>
         <div class="more-menu-group">Explore</div>
@@ -123,6 +124,8 @@
 </div>
 
 <!-- Sidebar -->
+<a class="atlas-embed-open" id="atlasEmbedOpen" href="./" target="_blank" rel="noopener" onclick="atlasOpenFullAtlas(this)"><i class="fas fa-earth-americas" aria-hidden="true"></i> Lingua Cultura Atlas <i class="fas fa-up-right-from-square atlas-embed-open-ext" aria-hidden="true"></i><span class="sr-only"> (opens the full atlas in a new tab)</span></a>
+
 <aside class="sidebar" id="sidebar" aria-label="Map layers">
   <div class="sidebar-head">
     <span class="sidebar-head-title"><i class="fas fa-layer-group"></i> Map layers</span>
@@ -388,24 +391,22 @@
   </div>
 </div>
 
-<div class="journey-overlay" id="journeyOverlay" onclick="if(event.target===this)toggleJourney(false)">
+<div class="journey-overlay" id="journeyOverlay">
   <div class="journey-panel" onclick="event.stopPropagation()">
     <button type="button" class="methodology-close" onclick="toggleJourney(false)" aria-label="Close"><i class="fas fa-times"></i></button>
     <h2>Guided tours</h2>
     <p class="journey-lead">Short guided stories you can step through</p>
-    <label for="journeySelect" style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:6px">Choose a journey</label>
-    <select id="journeySelect" class="journey-select" title="Journey" onchange="AtlasExplorer.selectJourney(this.value)"></select>
+    <label for="journeySelect" class="sr-only">Choose a tour</label>
+    <select id="journeySelect" class="journey-select" title="Choose a tour" onchange="AtlasExplorer.selectJourney(this.value)"></select>
     <p id="journeySubtitle" class="journey-sub"></p>
-    <div id="journeyCaption" class="journey-caption"></div>
+    <div id="journeyProgress" class="journey-progress" aria-hidden="true"></div>
+    <div id="journeyCaption" class="journey-caption" aria-live="polite"></div>
     <div class="journey-nav">
-      <button type="button" class="icon-btn icon-btn-text" onclick="AtlasExplorer.prevStep()"><i class="fas fa-arrow-left"></i> Prev</button>
+      <button type="button" class="icon-btn icon-btn-text" onclick="AtlasExplorer.prevStep()"><i class="fas fa-arrow-left"></i> Back</button>
       <span id="journeyStepIndex">&nbsp;</span>
       <button type="button" class="icon-btn icon-btn-text" onclick="AtlasExplorer.nextStep()">Next <i class="fas fa-arrow-right"></i></button>
     </div>
-    <button type="button" class="icon-btn icon-btn-text" style="width:100%;margin-top:12px" onclick="AtlasExplorer.applyStep()">
-      <i class="fas fa-location-crosshairs"></i> Fly to this stop
-    </button>
-    <p style="font-size:11px;color:var(--text-muted);margin-top:14px;line-height:1.5">Each stop sets the year, mode, and map view. Use <strong>Field notebook</strong>: click empty map (not a marker) to see territories at the current year, nearest lects, and nearest culture anchors.</p>
+    <p class="journey-hint">Each stop sets the year and the view. Wander off as much as you like; <button type="button" class="legend-inline-link" onclick="AtlasExplorer.applyStep()">return to this stop</button> any time. Arrow keys step through.</p>
   </div>
 </div>
 

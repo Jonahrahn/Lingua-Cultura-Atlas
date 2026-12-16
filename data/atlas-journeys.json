@@ -3,7 +3,7 @@
     {
       "id": "echoes-of-empire",
       "title": "Echoes of empire",
-      "subtitle": "Political maxima across Afro-Eurasia",
+      "subtitle": "Four empires at their largest, and the languages they spread",
       "steps": [
         {
           "year": 117,
@@ -11,7 +11,7 @@
           "lng": 12.5,
           "zoom": 4,
           "mode": "language",
-          "caption": "Trajanic Rome: Latin and imperial administration at a Mediterranean zenith — use Compare to layer faiths."
+          "caption": "Rome in 117 CE, at its largest under Emperor Trajan. Latin is the language of law and the army in the west, while Greek stays the common language in the east."
         },
         {
           "year": 750,
@@ -19,7 +19,7 @@
           "lng": 44.4,
           "zoom": 4,
           "mode": "compare",
-          "caption": "High Abbasid Caliphate: Arabic as a prestige language across a vast Islamicate sphere."
+          "caption": "Baghdad around 750 CE. The Abbasid Caliphate makes Arabic the language of government, science and religion from Spain to Central Asia. Compare mode shows the religions alongside."
         },
         {
           "year": 1250,
@@ -27,7 +27,7 @@
           "lng": 106.9,
           "zoom": 4,
           "mode": "language",
-          "caption": "Mongol moment: steppe connectivity linking Beijing to the Black Sea — temporal shading shows the schematic maximum."
+          "caption": "The Mongol Empire around 1250 CE. Traders and messengers travel from Beijing to the Black Sea. The outline shows roughly its largest reach."
         },
         {
           "year": 1913,
@@ -35,14 +35,14 @@
           "lng": 78,
           "zoom": 3,
           "mode": "compare",
-          "caption": "British imperial zenith (schematic boxes): English in law and education alongside indigenous language ecologies."
+          "caption": "The British Empire in 1913. English spreads through courts and schools, while hundreds of local languages stay in daily use."
         }
       ]
     },
     {
       "id": "americas-deep-time",
-      "title": "Americas — deep time to contact",
-      "subtitle": "Archaeology and empire in the Western Hemisphere",
+      "title": "The Americas: deep time to contact",
+      "subtitle": "Ancient cities and empires of the Western Hemisphere",
       "steps": [
         {
           "year": -2500,
@@ -50,7 +50,7 @@
           "lng": -77.5,
           "zoom": 5,
           "mode": "language",
-          "caption": "Norte Chico: among the earliest monument-building societies in the hemisphere (illustrative coastal box)."
+          "caption": "Norte Chico, Peru, around 2500 BCE. Some of the first monumental cities in the Americas rise along this coast, before people there made pottery."
         },
         {
           "year": 600,
@@ -58,7 +58,7 @@
           "lng": -90.5,
           "zoom": 4,
           "mode": "language",
-          "caption": "Classic Maya Lowlands: hieroglyphic literacy and city-states — scrub the timeline to see polygons appear/disappear."
+          "caption": "The Classic Maya around 600 CE: dozens of city-states, each with its own kings and written records. Drag the timeline to watch regions appear and disappear."
         },
         {
           "year": 1500,
@@ -66,7 +66,7 @@
           "lng": -72,
           "zoom": 4,
           "mode": "compare",
-          "caption": "Inka Tawantinsuyu: Quechua imperial networks along the Andes — pair with temporal linguistic shading."
+          "caption": "The Inka Empire around 1500 CE. Quechua spreads as a common language along the Andes, carried by roads and officials."
         },
         {
           "year": 1650,
@@ -74,14 +74,14 @@
           "lng": -56,
           "zoom": 4,
           "mode": "language",
-          "caption": "Iberian colonial South America: schematic viceroyalty-era boxes — illustrative, not treaty lines."
+          "caption": "South America around 1650. Spain and Portugal divide the continent between them. The outlines are rough, not treaty borders."
         }
       ]
     },
     {
       "id": "old-world-roots",
       "title": "Old World roots",
-      "subtitle": "States, writing, and language families",
+      "subtitle": "Early states, writing and language families",
       "steps": [
         {
           "year": -2100,
@@ -89,15 +89,15 @@
           "lng": 45,
           "zoom": 5,
           "mode": "language",
-          "caption": "Third Dynasty Ur: cuneiform bureaucracy in a Sumerian–Akkadian matrix — Mesopotamian urban core."
+          "caption": "Ur, around 2100 BCE. Scribes write Sumerian and Akkadian in cuneiform to run one of the first large bureaucracies."
         },
         {
-          "year": -250,
+          "year": -215,
           "lat": 30.6,
           "lng": 104.1,
           "zoom": 4,
           "mode": "language",
-          "caption": "Qin unification: script and standardization on the Chinese ecumene — temporal box over the Qin core."
+          "caption": "China in 215 BCE. The Qin state has just unified China and standardized its writing, coins, weights and measures."
         },
         {
           "year": 400,
@@ -105,7 +105,7 @@
           "lng": 72.6,
           "zoom": 4,
           "mode": "compare",
-          "caption": "Gupta-period Sanskrit culture: court epics and inscriptional networks across northern India."
+          "caption": "Northern India around 400 CE. Under the Gupta kings, Sanskrit flourishes in poetry, science and stone inscriptions."
         },
         {
           "year": 2025,
@@ -113,7 +113,101 @@
           "lng": 2.3,
           "zoom": 4,
           "mode": "culture",
-          "caption": "Jump to the present: culture anchors and global ecumene — click empty map for the Field notebook."
+          "caption": "Back to today. Click any empty spot on the map to open the Field notebook and see what is nearby."
+        }
+      ]
+    },
+    {
+      "id": "how-writing-began",
+      "title": "How writing began",
+      "subtitle": "Five places where people learned to write down words",
+      "steps": [
+        {
+          "year": -3200,
+          "lat": 31.3,
+          "lng": 45.6,
+          "zoom": 5,
+          "mode": "language",
+          "caption": "Uruk, southern Iraq, around 3200 BCE. Temple officials press marks into clay to count grain and sheep. Over the next centuries the marks become cuneiform, the first full writing system."
+        },
+        {
+          "year": -3100,
+          "lat": 26.2,
+          "lng": 31.9,
+          "zoom": 5,
+          "mode": "language",
+          "caption": "Abydos, Egypt, around 3100 BCE. Labels in early royal tombs carry some of the first hieroglyphs. Scholars still debate whether Egypt borrowed the idea of writing from Mesopotamia or came up with it alone."
+        },
+        {
+          "year": -1250,
+          "lat": 36.1,
+          "lng": 114.4,
+          "zoom": 5,
+          "mode": "language",
+          "caption": "Anyang, China, around 1250 BCE. Shang kings put questions to their ancestors by cracking bones and turtle shells, then write the answers on them. These oracle bones hold the oldest known Chinese characters."
+        },
+        {
+          "year": -800,
+          "lat": 33.27,
+          "lng": 35.2,
+          "zoom": 5,
+          "mode": "language",
+          "caption": "Tyre, Lebanon, around 800 BCE. Phoenician traders write with 22 letters, all consonants. The Greeks borrow them and add vowels. Through Greek and Latin this becomes the alphabet you are reading now."
+        },
+        {
+          "year": 292,
+          "lat": 17.2,
+          "lng": -89.6,
+          "zoom": 5,
+          "mode": "language",
+          "caption": "Tikal, Guatemala, 292 CE, the date carved on one of the oldest dated Maya monuments. Maya writing grew up in the Americas with no link to the Old World, and it could record anything the language could say."
+        }
+      ]
+    },
+    {
+      "id": "pacific-voyagers",
+      "title": "Pacific voyagers",
+      "subtitle": "How one language family spread from Taiwan to Madagascar and New Zealand",
+      "steps": [
+        {
+          "year": -3000,
+          "lat": 23.7,
+          "lng": 121.0,
+          "zoom": 5,
+          "mode": "language",
+          "caption": "Taiwan, around 3000 BCE. Most linguists place the homeland of the Austronesian languages here: nine of the family's ten main branches are found only on this island."
+        },
+        {
+          "year": -1500,
+          "lat": 12.9,
+          "lng": 122.0,
+          "zoom": 5,
+          "mode": "language",
+          "caption": "The Philippines, around 1500 BCE. People whose ancestors sailed from Taiwan have settled these islands and are moving on into Indonesia. Tagalog and Cebuano descend from their speech."
+        },
+        {
+          "year": -1000,
+          "lat": -17.0,
+          "lng": 176.0,
+          "zoom": 5,
+          "mode": "language",
+          "caption": "Fiji, around 1000 BCE. The Lapita people, known for their stamped pottery, reach islands where no one had lived before. Fijian, Tongan and Samoan descend from their language."
+        },
+        {
+          "year": 600,
+          "lat": -19.0,
+          "lng": 47.0,
+          "zoom": 4,
+          "mode": "language",
+          "caption": "Madagascar, around 600 CE. Sailors from Borneo cross the Indian Ocean and settle the island, more than 6,000 km from home. Malagasy's closest living relatives are still spoken in southern Borneo."
+        },
+        {
+          "year": 1250,
+          "lat": -41.0,
+          "lng": 174.0,
+          "zoom": 5,
+          "mode": "language",
+          "caption": "New Zealand, around 1250 CE. Polynesian voyagers, steering by stars, swells and birds, reach the last large habitable land on Earth. Māori is a close cousin of Hawaiian and Tahitian."
         }
       ]
     }

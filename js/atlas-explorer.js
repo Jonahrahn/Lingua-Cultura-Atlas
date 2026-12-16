@@ -256,6 +256,7 @@
       if (el) el.classList.add('show');
       const btn = document.getElementById('btnJourneys');
       if (btn) btn.classList.add('active');
+      if (typeof global.atlasSyncPanelState === 'function') global.atlasSyncPanelState();
     }
     notifyJourneyChange();
   }
@@ -308,7 +309,7 @@
     const sub = document.getElementById('journeySubtitle');
     if (!j || !j.steps || !j.steps.length) {
       if (cap) cap.innerHTML = '';
-      if (idx) idx.textContent = '0 / 0';
+      if (idx) idx.textContent = '';
       if (sub) sub.textContent = '';
       return;
     }
@@ -320,13 +321,18 @@
         esc(s.caption || '') +
         '</p>';
     }
-    if (idx) idx.textContent = stepIndex + 1 + ' / ' + j.steps.length;
+    if (idx) idx.textContent = 'Stop ' + (stepIndex + 1) + ' of ' + j.steps.length;
+    const prog = document.getElementById('journeyProgress');
+    if (prog) {
+      prog.innerHTML = j.steps.map(function (_, i) { return '<span' + (i <= stepIndex ? ' class="done"' : '') + '></span>'; }).join('');
+    }
   }
 
   function selectJourney(id) {
     currentJourneyId = id;
     stepIndex = 0;
     renderJourneyStep();
+    applyStep();
     notifyJourneyChange();
   }
 
@@ -379,12 +385,14 @@
   function openJourney() {
     const el = document.getElementById('journeyOverlay');
     if (el) el.classList.add('show');
+    if (typeof global.atlasSyncPanelState === 'function') global.atlasSyncPanelState();
     notifyJourneyChange();
   }
 
   function closeJourney() {
     const el = document.getElementById('journeyOverlay');
     if (el) el.classList.remove('show');
+    if (typeof global.atlasSyncPanelState === 'function') global.atlasSyncPanelState();
     notifyJourneyChange();
   }
 

@@ -22,6 +22,9 @@ function atlasSyncPanelState() {
   const statsOpen = !!sp && !sp.classList.contains('collapsed');
   document.body.classList.toggle('atlas-sidebar-open', sideOpen);
   document.body.classList.toggle('atlas-stats-open', statsOpen);
+  const tour = document.getElementById('journeyOverlay');
+  const tourOpen = !!tour && tour.classList.contains('show');
+  document.body.classList.toggle('atlas-tour-open', tourOpen);
   const bSide = document.getElementById('btnSidebar');
   if (bSide) {
     bSide.classList.toggle('active', sideOpen);
@@ -32,16 +35,16 @@ function atlasSyncPanelState() {
   const legend = document.getElementById('mapLegend');
   if (legend) {
     legend.classList.toggle('stats-open', statsOpen);
-    // The legend folds down while the detail panel is open (the map is narrower then),
+    // The legend folds down while the detail panel or a tour is open (the map is busier then),
     // unless the user opens it again; that choice lasts until the panel closes.
-    if (!statsOpen) delete legend.dataset.peek;
-    legend.classList.toggle('map-legend--tucked', statsOpen && !legend.dataset.peek);
+    if (!statsOpen && !tourOpen) delete legend.dataset.peek;
+    legend.classList.toggle('map-legend--tucked', (statsOpen || tourOpen) && !legend.dataset.peek);
     atlasSyncLegendAria(legend);
   }
   const corr = document.getElementById('correlationPanel');
   if (corr) {
-    if (!statsOpen) delete corr.dataset.peek;
-    corr.classList.toggle('correlation-panel--tucked', statsOpen && !corr.dataset.peek);
+    if (!statsOpen && !tourOpen) delete corr.dataset.peek;
+    corr.classList.toggle('correlation-panel--tucked', (statsOpen || tourOpen) && !corr.dataset.peek);
     atlasSyncCorrelationAria(corr);
   }
   if (typeof L !== 'undefined' && L.Popup) {
@@ -185,8 +188,9 @@ function atlasInitDialogs() {
     if (!ov) return;
     const panel = ov.querySelector('[role="dialog"]') || ov.firstElementChild;
     if (!panel) return;
+    const modal = id !== 'journeyOverlay';
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-modal', modal ? 'true' : 'false');
     const h = panel.querySelector('h2');
     if (h && !panel.hasAttribute('aria-labelledby')) {
       if (!h.id) h.id = id + 'Title';
@@ -213,7 +217,7 @@ function atlasInitDialogs() {
       }
     }).observe(ov, { attributes: true, attributeFilter: ['class'] });
     ov.addEventListener('keydown', function (e) {
-      if (e.key !== 'Tab' || !ov.classList.contains('show')) return;
+      if (!modal || e.key !== 'Tab' || !ov.classList.contains('show')) return;
       const items = visible(panel);
       if (!items.length) { e.preventDefault(); panel.focus(); return; }
       const first = items[0], last = items[items.length - 1];

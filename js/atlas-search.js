@@ -957,6 +957,8 @@ function toggleJourney(show) {
   el.classList.toggle('show', on);
   const btn = document.getElementById('btnJourneys');
   if (btn) btn.classList.toggle('active', on);
+  if (typeof atlasSyncPanelState === 'function') atlasSyncPanelState();
+  if (on && typeof AtlasExplorer !== 'undefined' && AtlasExplorer.applyStep) AtlasExplorer.applyStep();
 }
 
 function showAtlasToast(msg, ms) {
@@ -974,6 +976,22 @@ function copyAtlasViewNow() {
   syncAtlasURLToQueryImmediate();
   copyAtlasText(window.location.href);
   showAtlasToast('View link copied');
+}
+
+/** Copies an iframe snippet that shows the current view in embed mode. */
+function copyAtlasEmbedCode() {
+  const p = new URLSearchParams(buildAtlasQueryString());
+  p.set('embed', '1');
+  const src = window.location.origin + window.location.pathname + '?' + p.toString();
+  const code = '<iframe src="' + src.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" title="Lingua Cultura Atlas" width="100%" height="560" style="border:0;border-radius:12px" loading="lazy" allow="fullscreen"></iframe>';
+  copyAtlasText(code, 'Embed code copied. Paste it into any web page.');
+}
+
+/** In embed mode, points the "Open the full atlas" link at the same view without embed. */
+function atlasOpenFullAtlas(a) {
+  const p = new URLSearchParams(buildAtlasQueryString());
+  p.delete('embed');
+  a.href = window.location.pathname + '?' + p.toString();
 }
 
 // Close search on outside click
@@ -999,12 +1017,22 @@ document.addEventListener('keydown', function atlasGlobalKeys(e) {
   }
 
   const journeyOv = document.getElementById('journeyOverlay');
-  if (journeyOv && journeyOv.classList.contains('show')) {
+  if (journeyOv && journeyOv.classList.contains('show') && !(e.target && e.target.closest && e.target.closest('input, textarea, select'))) {
     if (e.key === 'Escape') {
       toggleJourney(false);
       e.preventDefault();
+      return;
     }
-    return;
+    if (e.key === 'ArrowRight' && !e.altKey) {
+      AtlasExplorer.nextStep();
+      e.preventDefault();
+      return;
+    }
+    if (e.key === 'ArrowLeft' && !e.altKey) {
+      AtlasExplorer.prevStep();
+      e.preventDefault();
+      return;
+    }
   }
 
   const _meth = document.getElementById('methodologyOverlay');

@@ -9,6 +9,9 @@
 let map, currentMode = 'language', playing = false, playInterval = null;
 // For modules that cannot see this script's let bindings.
 window.atlasGetMode = function () { return currentMode; };
+// Embed mode (?embed=1): just the map, timeline and legend, for other sites to show in an iframe.
+const ATLAS_EMBED = new URLSearchParams(window.location.search).get('embed') === '1';
+if (ATLAS_EMBED) document.documentElement.classList.add('atlas-embed');
 let languageMarkers = {}, cultureMarkers = {}, allMarkers = [];
 let languageClusterGroup = null;
 let cultureClusterGroup = null;
@@ -197,6 +200,7 @@ function buildAtlasQueryString() {
   if (typeof UnescoHeritage !== 'undefined' && UnescoHeritage.isVisible) {
     params.set('unesco', UnescoHeritage.isVisible() ? '1' : '0');
   }
+  if (ATLAS_EMBED) params.set('embed', '1');
   return params.toString();
 }
 
@@ -403,7 +407,7 @@ function initMap() {
     const sb = document.getElementById('sidebar');
     let pref = null;
     try { pref = localStorage.getItem(ATLAS_SIDEBAR_KEY); } catch (e) {}
-    const open = !atlasIsNarrow() && (pref === null ? window.innerWidth >= 1600 : pref === '1');
+    const open = !ATLAS_EMBED && !atlasIsNarrow() && (pref === null ? window.innerWidth >= 1600 : pref === '1');
     if (sb) sb.classList.toggle('collapsed', !open);
   }
   atlasSyncPanelState();
@@ -986,7 +990,7 @@ function atlasMaybeShowIntro() {
   try { seen = localStorage.getItem(ATLAS_INTRO_KEY); } catch (e) {}
   const q = new URLSearchParams(window.location.search);
   const deepLink = ['family', 'lect', 'culture', 'religion', 'site', 'place', 'journey'].some(function (k) { return q.has(k); });
-  if (seen || deepLink) return;
+  if (seen || deepLink || ATLAS_EMBED) return;
   if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
     const verb = el.querySelector('.atlas-intro-verb');
     if (verb) verb.textContent = 'Tap';

@@ -1340,32 +1340,36 @@ body.atlas-high-contrast .mode-tab {
   background: var(--bg-hover);
 }
 
+/* Tours sit beside the map, not over it, so each stop stays visible. */
 .journey-overlay {
   position: fixed;
-  inset: 0;
-  background: rgba(4, 8, 16, 0.78);
-  backdrop-filter: blur(8px);
-  z-index: 10001;
+  left: 16px;
+  bottom: calc(var(--timeline-h) + 16px);
+  z-index: 970;
   display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+  pointer-events: none;
+  transition: left 0.3s ease;
 }
 
 .journey-overlay.show {
-  display: flex;
+  display: block;
 }
 
+body.atlas-sidebar-open .journey-overlay { left: calc(var(--sidebar-w) + 16px); }
+
 .journey-panel {
-  max-width: 480px;
-  width: 100%;
-  max-height: min(85vh, 560px);
+  pointer-events: auto;
+  position: relative;
+  width: min(380px, calc(100vw - 32px));
+  max-height: calc(100vh - var(--topbar-h) - var(--timeline-h) - 120px);
   overflow-y: auto;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--surface-border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
-  padding: 22px 24px;
+  box-shadow: var(--surface-shadow);
+  padding: 16px 18px 14px;
 }
 
 .journey-panel h2 {
@@ -3072,3 +3076,53 @@ body.atlas-sidebar-open.atlas-stats-open .year-note {
 
 .methodology-panel p + p,
 .arch-symbol-panel p + p { margin-top: 10px; }
+
+/* Embed mode (?embed=1): only the map, timeline, legend and side panel. */
+.atlas-embed-open { display: none; }
+html.atlas-embed { --topbar-h: 0px; }
+html.atlas-embed .top-bar,
+html.atlas-embed .sidebar,
+html.atlas-embed .atlas-intro { display: none !important; }
+html.atlas-embed .atlas-embed-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 900;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--surface-shadow);
+  color: var(--text-primary);
+  font: 600 13px/1.2 'Inter', sans-serif;
+  text-decoration: none;
+}
+html.atlas-embed .atlas-embed-open:hover { border-color: var(--accent, #3b82f6); }
+html.atlas-embed .atlas-embed-open:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+.atlas-embed-open-ext { font-size: 10px; color: var(--text-muted); }
+html.atlas-embed .year-note { top: 56px; }
+@media (max-width: 700px) {
+  html.atlas-embed .year-note { top: 54px; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.journey-panel .methodology-close { position: absolute; top: 12px; right: 12px; }
+.journey-panel h2 { font-size: 20px; padding-right: 36px; }
+.journey-panel .journey-lead { margin-bottom: 10px; }
+.journey-caption { min-height: 0; margin-bottom: 8px; }
+.journey-progress { display: flex; gap: 4px; margin: 2px 0 12px; }
+.journey-progress span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); }
+.journey-progress span.done { background: var(--accent, #3b82f6); }
+.journey-hint { font-size: 11px; color: var(--text-muted); margin-top: 10px; line-height: 1.5; }
+@media (max-width: 700px) {
+  .journey-overlay,
+  body.atlas-sidebar-open .journey-overlay { left: 8px; right: 8px; bottom: calc(var(--timeline-h) + 8px); }
+  .journey-panel { width: 100%; max-height: 44vh; padding: 14px 14px 12px; }
+  .journey-panel .journey-lead,
+  .journey-hint { display: none; }
+  body.atlas-tour-open .map-legend,
+  body.atlas-tour-open .year-note { display: none; }
+}

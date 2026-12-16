@@ -590,6 +590,8 @@ function getMapLegendCollapsedPref() {
 }
 
 function getMapLegendCollapsed() {
+  // Embedded maps are often short: start folded there unless the viewer opened it on this page.
+  if (ATLAS_EMBED && !window._atlasLegendTouched) return window.innerWidth <= 1000 || window.innerHeight <= 640;
   const pref = getMapLegendCollapsedPref();
   if (pref !== null) return pref;
   // No saved choice: keep the legend out of the way on smaller screens.
@@ -612,6 +614,7 @@ function atlasSyncLegendAria(el) {
 }
 
 function persistMapLegendCollapsed(collapsed) {
+  window._atlasLegendTouched = true;
   try {
     localStorage.setItem(MAP_LEGEND_COLLAPSE_KEY, collapsed ? '1' : '0');
   } catch (e) {}
