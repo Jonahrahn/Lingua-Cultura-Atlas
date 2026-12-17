@@ -983,7 +983,7 @@ function copyAtlasEmbedCode() {
   const p = new URLSearchParams(buildAtlasQueryString());
   p.set('embed', '1');
   const src = window.location.origin + window.location.pathname + '?' + p.toString();
-  const code = '<iframe src="' + src.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" title="Lingua Cultura Atlas" width="100%" height="560" style="border:0;border-radius:12px" loading="lazy" allow="fullscreen"></iframe>';
+  const code = '<iframe src="' + src.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" title="Languaculture" width="100%" height="560" style="border:0;border-radius:12px" loading="lazy" allow="fullscreen"></iframe>';
   copyAtlasText(code, 'Embed code copied. Paste it into any web page.');
 }
 

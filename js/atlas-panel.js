@@ -79,7 +79,7 @@ function buildAtlasMarkdownLanguage(sel) {
     if (L.capsule) lines.push('- **Summary:** ' + L.capsule);
     lines.push('');
   }
-  lines.push('— *Lingua Cultura Atlas export · verify figures in primary sources*');
+  lines.push('_Exported from Languaculture · verify figures in primary sources_');
   lines.push('- ' + window.location.href);
   return lines.join('\n');
 }
@@ -97,7 +97,7 @@ function buildAtlasMarkdownCulture(sel) {
     '- **Emergence (conventional):** ' + cult.founded,
     '- **Key figures / origin:** ' + cult.founder,
     '',
-    '— *Lingua Cultura Atlas export · verify figures in primary sources*',
+    '_Exported from Languaculture · verify figures in primary sources_',
     '- ' + window.location.href
   ];
   return lines.join('\n');

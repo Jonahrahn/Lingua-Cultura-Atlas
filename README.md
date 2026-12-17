@@ -1,9 +1,11 @@
-# Lingua Cultura Atlas
+# Languaculture
 
 [![Smoke tests](https://github.com/Jonahrahn/Lingua-Cultura-Atlas/actions/workflows/smoke.yml/badge.svg)](https://github.com/Jonahrahn/Lingua-Cultura-Atlas/actions/workflows/smoke.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 An interactive map of how the world's languages and cultures spread across 50,000 years.
+
+The name comes from the linguistic anthropologist Michael Agar, who used *languaculture* for the idea that a language and the culture around it can't be pulled apart. This atlas tries to show the two together.
 
 **[Open the live atlas](https://jonahrahn.github.io/Lingua-Cultura-Atlas/)**
 
@@ -36,7 +38,7 @@ Open the **More** menu (the three dots) and choose **Copy embed code**. It copie
 
 ```html
 <iframe src="https://jonahrahn.github.io/Lingua-Cultura-Atlas/?year=1250&amp;lat=40&amp;lng=60&amp;z=3&amp;embed=1"
-        title="Lingua Cultura Atlas" width="100%" height="560"
+        title="Languaculture" width="100%" height="560"
         style="border:0;border-radius:12px" loading="lazy" allow="fullscreen"></iframe>
 ```
 
