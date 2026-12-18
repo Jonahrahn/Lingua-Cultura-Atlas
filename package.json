@@ -1,9 +1,9 @@
 {
-  "name": "lingua-cultura-atlas",
+  "name": "languaculture",
   "version": "1.0.0",
   "private": true,
   "description": "An interactive map of how the world's languages and cultures spread over 50,000 years.",
-  "homepage": "https://jonahrahn.github.io/Lingua-Cultura-Atlas/",
+  "homepage": "https://jonahrahn.github.io/Languaculture/",
   "license": "MIT",
   "scripts": {
     "serve": "python3 serve_local.py 8766",

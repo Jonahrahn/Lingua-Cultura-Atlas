@@ -1,6 +1,6 @@
 {
-  "name": "Lingua Cultura Atlas",
-  "short_name": "Atlas",
+  "name": "Languaculture",
+  "short_name": "Languaculture",
   "description": "An interactive map of how the world's languages and cultures spread over 50,000 years.",
   "start_url": "./index.html",
   "scope": "./",

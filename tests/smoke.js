@@ -61,7 +61,7 @@ const skipIntro = () => localStorage.setItem('atlasIntroSeen', '1');
     }));
     expect(s.marks > 50, 'expected map marks, found ' + s.marks);
     expect(s.regions, 'historical regions did not load');
-    expect(/Lingua Cultura Atlas/.test(s.title), 'unexpected title ' + s.title);
+    expect(/Languaculture/.test(s.title), 'unexpected title ' + s.title);
   });
 
   await check('First visit shows the welcome card', browser, {}, async (page) => {

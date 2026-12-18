@@ -12,7 +12,7 @@ import sys
 import urllib.parse
 import urllib.request
 
-USER_AGENT = "LinguaCulturaAtlas/1.0 (educational; https://github.com/) +https://www.wikidata.org/wiki/Wikidata:Data_access"
+USER_AGENT = "Languaculture/1.0 (educational; https://github.com/) +https://www.wikidata.org/wiki/Wikidata:Data_access"
 
 # Point( lon lat ) or Point(lon lat) with different spacing
 WKT_POINT = re.compile(
